@@ -62,7 +62,7 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      image: 'img/docusaurus-social-card.jpg',
+      image: 'img/codinglife-social-card.jpg',
       metadata: [
         {name: 'keywords', content: 'java course, learn java, java programming, java tutorial, spring boot, coding life'},
         {name: 'twitter:card', content: 'summary_large_image'},
