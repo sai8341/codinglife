@@ -15,7 +15,7 @@ keywords:
 
 # Garbage Collection in Java
 
-> **Reading Time:** 12 Minutes  
+> **Reading Time:** 12 Minutes
 > **Difficulty:** Intermediate
 
 ---
@@ -47,7 +47,7 @@ Garbage Collection (GC) is Java's automatic memory management system. Instead of
 
 ### What is Garbage Collection?
 
-In languages like C and C++, programmers must manually allocate memory (`malloc`) and free it (`free`). Forgetting to free memory causes **memory leaks** — your program uses more and more memory until it crashes.
+In languages like C and C++, programmers must manually allocate memory (`malloc`) and free it (`free`). Forgetting to free memory causes **memory leaks** - your program uses more and more memory until it crashes.
 
 Java solves this automatically. The **Garbage Collector (GC)** runs in the background, identifies objects that are no longer reachable by your program, and frees their memory. You never call `free()` in Java.
 
@@ -66,10 +66,10 @@ An object becomes eligible for garbage collection when it is **no longer reachab
 public class GCDemo {
     public static void main(String[] args) {
 
-        // Object created — NOT eligible for GC (referenced by 'obj')
+        // Object created - NOT eligible for GC (referenced by 'obj')
         Object obj = new Object();
 
-        // Now obj points elsewhere — original object has no references
+        // Now obj points elsewhere - original object has no references
         obj = null;  // original Object is NOW eligible for GC
 
         // Another example:
@@ -91,9 +91,9 @@ public class GCDemo {
 
 ---
 
-### GC Roots — Where Tracing Begins
+### GC Roots - Where Tracing Begins
 
-The GC doesn't start from nothing. It starts from **GC Roots** — known starting points that are always considered "live". Any object reachable from a GC root (directly or through a chain of references) is considered alive and will NOT be collected.
+The GC doesn't start from nothing. It starts from **GC Roots** - known starting points that are always considered "live". Any object reachable from a GC root (directly or through a chain of references) is considered alive and will NOT be collected.
 
 **GC Roots are:**
 - Local variables in active method Stack Frames
@@ -105,9 +105,9 @@ The GC doesn't start from nothing. It starts from **GC Roots** — known startin
 ```
 GC Root (local variable 'list')
     ↓
-ArrayList object (alive — reachable)
+ArrayList object (alive - reachable)
     ↓
-String "Hello" (alive — reachable through list)
+String "Hello" (alive - reachable through list)
 
 (Some other object with no path to any GC Root) ← ELIGIBLE FOR GC
 ```
@@ -123,14 +123,14 @@ Starting from all GC Roots, the GC traverses every reference chain and **marks**
 
 ```
 GC Root → Object A (MARKED) → Object B (MARKED) → Object C (MARKED)
-                            ↘ Object D (MARKED)
+                             Object D (MARKED)
 
-Object E (not reachable — NOT marked) ← will be swept
-Object F (not reachable — NOT marked) ← will be swept
+Object E (not reachable - NOT marked) ← will be swept
+Object F (not reachable - NOT marked) ← will be swept
 ```
 
 #### Phase 2: Sweep
-All objects that were NOT marked are unreachable — the GC **sweeps** (frees) their memory.
+All objects that were NOT marked are unreachable - the GC **sweeps** (frees) their memory.
 
 ```
 Before sweep: [A][B][C][D][E][F]   (E, F are unmarked)
@@ -144,7 +144,7 @@ After compact: [A][B][C][D]         (objects moved together)
 
 ---
 
-### `System.gc()` — A Request, Not a Command
+### `System.gc()` - A Request, Not a Command
 
 You can ask the GC to run with `System.gc()`, but the JVM is **not obligated** to honor it immediately (or at all).
 
@@ -160,7 +160,7 @@ Why not call it? GC pauses stop your application threads ("Stop-the-World"). Cal
 
 ---
 
-### `finalize()` — Deprecated and Dangerous
+### `finalize()` - Deprecated and Dangerous
 
 Before Java 9, you could override `finalize()` to run cleanup code before an object was GC'd. This is now **deprecated** (removed in Java 18) because:
 - Timing is unpredictable (no guarantee when finalize runs)
@@ -175,7 +175,7 @@ protected void finalize() throws Throwable {
     super.finalize();
 }
 
-// DO this instead — use try-with-resources or explicit close()
+// DO this instead - use try-with-resources or explicit close()
 try (MyResource resource = new MyResource()) {
     resource.use();
 } // resource.close() called automatically
@@ -185,7 +185,7 @@ try (MyResource resource = new MyResource()) {
 
 ### Generational Garbage Collection
 
-Modern JVMs use **Generational GC** — a strategy based on the observation:
+Modern JVMs use **Generational GC** - a strategy based on the observation:
 
 > **Most objects die young.** A temporary object created in a loop is likely unreachable within milliseconds, while a configuration object created at startup may live for hours.
 
@@ -209,13 +209,13 @@ So the Heap is divided into **generations** to collect short-lived objects quick
 │  └────────────────────────────────┘  └───────────────────────┘│
 │                                                                │
 │  ┌──────────────────────────────────────────────────────────┐ │
-│  │  Metaspace (not part of Heap — native memory)            │ │
+│  │  Metaspace (not part of Heap - native memory)            │ │
 │  │  Stores: Class metadata, method bytecode                 │ │
 │  └──────────────────────────────────────────────────────────┘ │
 └────────────────────────────────────────────────────────────────┘
 ```
 
-#### Young Generation — Where Objects Are Born
+#### Young Generation - Where Objects Are Born
 
 **Eden Space**: All new objects are allocated here.
 
@@ -252,9 +252,9 @@ Not technically part of the Heap. Stores class metadata. Collected when classes 
 ## Real-World Analogy
 
 Think of the Heap like a **hotel**:
-- **Eden** is the check-in desk — most guests (objects) check in here.
-- **Survivor spaces** are short-stay rooms — guests who stay a day or two move here.
-- **Old Generation** is the long-term suites — guests who've been there for months live here.
+- **Eden** is the check-in desk - most guests (objects) check in here.
+- **Survivor spaces** are short-stay rooms - guests who stay a day or two move here.
+- **Old Generation** is the long-term suites - guests who've been there for months live here.
 - The hotel **housekeeper** (GC) checks all rooms regularly (Minor GC for short-stay, Major GC for long-term) and cleans out rooms where guests have already left (no references).
 
 ---
@@ -274,7 +274,7 @@ public class GCEligibilityDemo {
             String temp = new String("Temporary");
             // temp used here
         }
-        // temp is out of scope — the String object is eligible for GC
+        // temp is out of scope - the String object is eligible for GC
 
         // --- Example 3: Island of Isolation ---
         Node a = new Node("A");
@@ -286,14 +286,14 @@ public class GCEligibilityDemo {
         a = null;
         b = null;
         // Both nodes reference each other but neither is reachable
-        // from any GC root — both are eligible for GC!
+        // from any GC root - both are eligible for GC!
 
         // --- Example 4: Watching object creation pressure ---
         System.out.println("Creating many short-lived objects...");
         for (int i = 0; i < 1_000_000; i++) {
             // These String objects die immediately after loop body
             String s = "Object-" + i;
-            // s goes out of scope — eligible for GC next iteration
+            // s goes out of scope - eligible for GC next iteration
         }
         System.out.println("Done! GC handled cleanup automatically.");
     }
@@ -316,10 +316,10 @@ Done! GC handled cleanup automatically.
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Calling `System.gc()` frequently in production code → ✅ **Fix**: Let the JVM manage GC timing. Manual calls can cause unnecessary Stop-the-World pauses.
-- ❌ **Mistake**: Relying on `finalize()` for resource cleanup → ✅ **Fix**: Use `try-with-resources` and implement `AutoCloseable`/`Closeable` for deterministic cleanup.
-- ❌ **Mistake**: Thinking circular references cause memory leaks in Java → ✅ **Fix**: Java's GC handles circular references. It leaks only when objects are still reachable from GC roots (e.g., stored in a static collection that's never cleared).
-- ❌ **Mistake**: Keeping references in static collections forever → ✅ **Fix**: Use `WeakReference` or `WeakHashMap` for caches, so GC can reclaim objects when memory is needed.
+- **Mistake**: Calling `System.gc()` frequently in production code →  **Fix**: Let the JVM manage GC timing. Manual calls can cause unnecessary Stop-the-World pauses.
+- **Mistake**: Relying on `finalize()` for resource cleanup →  **Fix**: Use `try-with-resources` and implement `AutoCloseable`/`Closeable` for deterministic cleanup.
+- **Mistake**: Thinking circular references cause memory leaks in Java →  **Fix**: Java's GC handles circular references. It leaks only when objects are still reachable from GC roots (e.g., stored in a static collection that's never cleared).
+- **Mistake**: Keeping references in static collections forever →  **Fix**: Use `WeakReference` or `WeakHashMap` for caches, so GC can reclaim objects when memory is needed.
 
 ---
 
@@ -335,28 +335,28 @@ Done! GC handled cleanup automatically.
 
 ## Interview Questions
 
-**Q: How does the Garbage Collector determine which objects to collect?**  
+**Q: How does the Garbage Collector determine which objects to collect?**
 A: The GC starts from GC Roots (active threads, local variables, static variables, JNI references) and traverses all object references. Objects reachable from GC roots are "live" and kept. Objects not reachable from any GC root are eligible for collection. This is called reachability analysis.
 
-**Q: What is the difference between Minor GC and Major GC?**  
-A: Minor GC collects the Young Generation (Eden + Survivor spaces). It's fast and frequent because most objects die young. Major GC (or Full GC) collects the Old Generation (and possibly Young Generation too). It's slower and less frequent. A Full GC is the most expensive — it stops all application threads and collects the entire heap.
+**Q: What is the difference between Minor GC and Major GC?**
+A: Minor GC collects the Young Generation (Eden + Survivor spaces). It's fast and frequent because most objects die young. Major GC (or Full GC) collects the Old Generation (and possibly Young Generation too). It's slower and less frequent. A Full GC is the most expensive - it stops all application threads and collects the entire heap.
 
-**Q: What is an "island of isolation" in Java GC?**  
-A: An island of isolation is a group of objects that reference each other in a cycle, but none of them are referenced from any GC root. Even though they reference each other, they are all unreachable from the program, so they are all eligible for GC. Java's GC correctly handles this — unlike reference-counting GCs.
+**Q: What is an "island of isolation" in Java GC?**
+A: An island of isolation is a group of objects that reference each other in a cycle, but none of them are referenced from any GC root. Even though they reference each other, they are all unreachable from the program, so they are all eligible for GC. Java's GC correctly handles this - unlike reference-counting GCs.
 
-**Q: Why is `finalize()` deprecated?**  
-A: `finalize()` has several problems: (1) No guarantee on when or if it runs; (2) Objects can "resurrect" themselves during finalization; (3) It causes GC overhead — finalizable objects require two GC cycles to be collected; (4) Exceptions in `finalize()` are silently ignored. Use `try-with-resources` and `AutoCloseable` instead.
+**Q: Why is `finalize()` deprecated?**
+A: `finalize()` has several problems: (1) No guarantee on when or if it runs; (2) Objects can "resurrect" themselves during finalization; (3) It causes GC overhead - finalizable objects require two GC cycles to be collected; (4) Exceptions in `finalize()` are silently ignored. Use `try-with-resources` and `AutoCloseable` instead.
 
 ---
 
 ## Quick Revision
 
-✔ GC automatically frees memory for objects no longer reachable from GC Roots  
-✔ An object is eligible when no live code holds a reference to it  
-✔ Mark-and-Sweep: mark all reachable objects, then sweep (free) the unmarked ones  
-✔ Young Generation (Eden + S0 + S1) → Minor GC (fast, frequent)  
-✔ Old Generation → Major GC (slow, infrequent)  
-✔ `System.gc()` is a suggestion; `finalize()` is deprecated — avoid both  
+ GC automatically frees memory for objects no longer reachable from GC Roots
+ An object is eligible when no live code holds a reference to it
+ Mark-and-Sweep: mark all reachable objects, then sweep (free) the unmarked ones
+ Young Generation (Eden + S0 + S1) → Minor GC (fast, frequent)
+ Old Generation → Major GC (slow, infrequent)
+ `System.gc()` is a suggestion; `finalize()` is deprecated - avoid both
 
 ---
 
@@ -370,4 +370,4 @@ A: `finalize()` has several problems: (1) No guarantee on when or if it runs; (2
 
 ## Next Lesson
 
-**Lesson 5 — GC Algorithms: Serial, Parallel, G1, ZGC, and Shenandoah**
+**Lesson 5 - GC Algorithms: Serial, Parallel, G1, ZGC, and Shenandoah**

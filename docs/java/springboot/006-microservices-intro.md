@@ -15,14 +15,14 @@ keywords:
 
 # Introduction to Microservices
 
-> **Reading Time:** 16 Minutes  
+> **Reading Time:** 16 Minutes
 > **Difficulty:** Intermediate
 
 ---
 
 ## Topic Summary
 
-As software systems grow, one giant application becomes hard to manage, scale, and deploy. Microservices is an architectural approach where you break a large application into small, independent services — each doing one thing well. Spring Cloud is the toolkit that makes building these services in Java practical. In this lesson you'll understand when and how to use microservices.
+As software systems grow, one giant application becomes hard to manage, scale, and deploy. Microservices is an architectural approach where you break a large application into small, independent services - each doing one thing well. Spring Cloud is the toolkit that makes building these services in Java practical. In this lesson you'll understand when and how to use microservices.
 
 ---
 
@@ -52,7 +52,7 @@ As software systems grow, one giant application becomes hard to manage, scale, a
 
 ### What is a Monolithic Application?
 
-A **monolith** is a single, large application where all features — user management, orders, payments, notifications, reporting — are deployed together as one unit.
+A **monolith** is a single, large application where all features - user management, orders, payments, notifications, reporting - are deployed together as one unit.
 
 ```
 Monolithic Application
@@ -76,8 +76,8 @@ Monolithic Application
 **Cons as it grows:**
 - One bug can crash the entire application
 - Hard to scale (you must scale everything, even if only one module is slow)
-- Slow deployments — changing one line requires deploying the whole app
-- Technology lock-in — can't use different languages/databases for different parts
+- Slow deployments - changing one line requires deploying the whole app
+- Technology lock-in - can't use different languages/databases for different parts
 - Large teams stepping on each other's code constantly
 
 ---
@@ -126,28 +126,28 @@ Microservices Architecture
 
 ### Benefits of Microservices
 
-1. **Independent Deployment** — Deploy the Order Service without touching User Service
-2. **Independent Scaling** — If Payment Service is slow, scale only it
-3. **Technology Flexibility** — User Service in Java, ML service in Python, Analytics in Node.js
-4. **Fault Isolation** — If Notification Service crashes, users can still place orders
-5. **Team Autonomy** — Each team owns one service completely
-6. **Faster Development** — Small, focused codebases are easier to understand
+1. **Independent Deployment** - Deploy the Order Service without touching User Service
+2. **Independent Scaling** - If Payment Service is slow, scale only it
+3. **Technology Flexibility** - User Service in Java, ML service in Python, Analytics in Node.js
+4. **Fault Isolation** - If Notification Service crashes, users can still place orders
+5. **Team Autonomy** - Each team owns one service completely
+6. **Faster Development** - Small, focused codebases are easier to understand
 
 ---
 
 ### Challenges of Microservices
 
-1. **Distributed System Complexity** — Network calls fail; you need retry logic, circuit breakers
-2. **Data Consistency** — Transactions across services are hard (no single database)
-3. **Service Discovery** — How does Order Service find Payment Service's address?
-4. **Monitoring** — Logs are scattered across 20 services; you need centralized logging
-5. **Latency** — Every inter-service call adds network overhead
-6. **Testing** — Integration testing across services is complex
-7. **Operational Overhead** — Managing 20 deployments is much harder than 1
+1. **Distributed System Complexity** - Network calls fail; you need retry logic, circuit breakers
+2. **Data Consistency** - Transactions across services are hard (no single database)
+3. **Service Discovery** - How does Order Service find Payment Service's address?
+4. **Monitoring** - Logs are scattered across 20 services; you need centralized logging
+5. **Latency** - Every inter-service call adds network overhead
+6. **Testing** - Integration testing across services is complex
+7. **Operational Overhead** - Managing 20 deployments is much harder than 1
 
 ---
 
-### Service Discovery — Eureka
+### Service Discovery - Eureka
 
 **Problem:** In a dynamic environment, services start/stop, and their IP addresses change. How does Service A find Service B?
 
@@ -256,25 +256,25 @@ public class OrderService {
     public User getUserById(Long userId) {
         // Call User Service directly
         return restTemplate.getForObject(
-            "http://user-service/api/users/" + userId, 
+            "http://user-service/api/users/" + userId,
             User.class
         );
     }
 }
 ```
 
-#### Option 2: OpenFeign (Declarative — Recommended)
+#### Option 2: OpenFeign (Declarative - Recommended)
 
 Feign lets you call another service as if it were a local Java interface:
 
 ```java
-// Define the client interface — Feign generates the implementation
+// Define the client interface - Feign generates the implementation
 @FeignClient(name = "user-service")  // name matches the service name in Eureka
 public interface UserServiceClient {
-    
+
     @GetMapping("/api/users/{id}")
     User getUserById(@PathVariable Long id);
-    
+
     @PostMapping("/api/users")
     User createUser(@RequestBody User user);
 }
@@ -310,7 +310,7 @@ public class OrderServiceApplication { ... }
 | Component | Purpose |
 |---|---|
 | **Spring Cloud Eureka** | Service discovery and registration |
-| **Spring Cloud Gateway** | API Gateway — single entry point |
+| **Spring Cloud Gateway** | API Gateway - single entry point |
 | **Spring Cloud OpenFeign** | Declarative REST client for inter-service calls |
 | **Spring Cloud Config** | Centralized configuration for all services |
 | **Spring Cloud Sleuth** | Distributed tracing (track requests across services) |
@@ -322,18 +322,18 @@ public class OrderServiceApplication { ... }
 ### When to Use Microservices
 
 **Use Microservices when:**
-- ✅ You have a large, complex system that needs to scale
-- ✅ Multiple large teams work on the same application
-- ✅ Different parts need different technology stacks
-- ✅ Parts of the system have very different load patterns
-- ✅ You need zero-downtime deployments
+- You have a large, complex system that needs to scale
+- Multiple large teams work on the same application
+- Different parts need different technology stacks
+- Parts of the system have very different load patterns
+- You need zero-downtime deployments
 
 **Stick with Monolith when:**
-- ❌ Small team (< 10 developers)
-- ❌ Early-stage product — requirements change frequently
-- ❌ Limited DevOps/infrastructure expertise
-- ❌ Simple domain with clear boundaries
-- ❌ Performance-critical app where latency matters
+- Small team (< 10 developers)
+- Early-stage product - requirements change frequently
+- Limited DevOps/infrastructure expertise
+- Simple domain with clear boundaries
+- Performance-critical app where latency matters
 
 > **Martin Fowler's rule:** Start with a monolith. Move to microservices only when the monolith's pain points are clear and real.
 
@@ -341,13 +341,13 @@ public class OrderServiceApplication { ... }
 
 ## Real-World Analogy
 
-**Monolith** is like a **Swiss Army knife** — does everything in one tool. Great for everyday use, but if the blade breaks, the whole knife is useless. Can't upgrade just the scissors.
+**Monolith** is like a **Swiss Army knife** - does everything in one tool. Great for everyday use, but if the blade breaks, the whole knife is useless. Can't upgrade just the scissors.
 
-**Microservices** are like a **professional chef's kitchen** — each tool does one job perfectly (a knife for cutting, a blender for blending, an oven for baking). If the blender breaks, the kitchen still functions. You can upgrade the oven without touching the blender. But managing 20 specialized tools requires more organization!
+**Microservices** are like a **professional chef's kitchen** - each tool does one job perfectly (a knife for cutting, a blender for blending, an oven for baking). If the blender breaks, the kitchen still functions. You can upgrade the oven without touching the blender. But managing 20 specialized tools requires more organization!
 
-**Eureka** is the **kitchen phone directory** — when the chef needs the baker, they call the directory to find out where the baker is.
+**Eureka** is the **kitchen phone directory** - when the chef needs the baker, they call the directory to find out where the baker is.
 
-**API Gateway** is the **restaurant front desk** — all guests talk to the front desk, who routes them to the right table/kitchen/bar.
+**API Gateway** is the **restaurant front desk** - all guests talk to the front desk, who routes them to the right table/kitchen/bar.
 
 ---
 
@@ -370,7 +370,7 @@ public class UserServiceApplication {
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
-    
+
     @GetMapping("/{id}")
     public Map<String, Object> getUser(@PathVariable Long id) {
         return Map.of("id", id, "name", "Alice Johnson", "email", "alice@example.com");
@@ -385,7 +385,7 @@ spring.application.name=user-service
 eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
 ```
 
-#### Order Service (port 8082) — calls User Service via Feign
+#### Order Service (port 8082) - calls User Service via Feign
 ```java
 // Feign client to call User Service
 @FeignClient(name = "user-service")
@@ -398,21 +398,21 @@ public interface UserClient {
 @RestController
 @RequestMapping("/api/orders")
 public class OrderController {
-    
+
     private final UserClient userClient;
-    
+
     public OrderController(UserClient userClient) {
         this.userClient = userClient;
     }
-    
+
     @PostMapping
     public Map<String, Object> createOrder(@RequestBody Map<String, Object> request) {
         Long userId = Long.valueOf(request.get("userId").toString());
         String product = (String) request.get("product");
-        
+
         // Call User Service to get user details
         Map<String, Object> user = userClient.getUser(userId);
-        
+
         return Map.of(
             "orderId", 101,
             "product", product,
@@ -441,53 +441,53 @@ Response:
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Starting with microservices for a small project → ✅ **Fix**: Start with a monolith; extract services only when scaling pain is real
-- ❌ **Mistake**: Sharing a single database across all microservices → ✅ **Fix**: Each service must own its own database — sharing creates tight coupling
-- ❌ **Mistake**: Synchronous calls for everything → ✅ **Fix**: For non-critical, high-volume communication, use async messaging (Kafka, RabbitMQ)
-- ❌ **Mistake**: No circuit breaker for inter-service calls → ✅ **Fix**: Use Resilience4j to prevent one failing service from cascading to others
+- **Mistake**: Starting with microservices for a small project →  **Fix**: Start with a monolith; extract services only when scaling pain is real
+- **Mistake**: Sharing a single database across all microservices →  **Fix**: Each service must own its own database - sharing creates tight coupling
+- **Mistake**: Synchronous calls for everything →  **Fix**: For non-critical, high-volume communication, use async messaging (Kafka, RabbitMQ)
+- **Mistake**: No circuit breaker for inter-service calls →  **Fix**: Use Resilience4j to prevent one failing service from cascading to others
 
 ---
 
 ## Best Practices
 
 - Design each microservice around a **business capability** (User Service, Order Service)
-- Each service should have its **own database** — no shared databases
+- Each service should have its **own database** - no shared databases
 - Use **asynchronous messaging** (Kafka/RabbitMQ) for non-time-critical communication
 - Implement **Circuit Breaker** (Resilience4j) to handle service failures gracefully
 - Centralize logging with **ELK Stack** (Elasticsearch, Logstash, Kibana)
 - Use **distributed tracing** (Spring Cloud Sleuth + Zipkin) to track requests across services
-- Each service should be **independently deployable** — avoid tightly coupled releases
+- Each service should be **independently deployable** - avoid tightly coupled releases
 
 ---
 
 ## Interview Questions
 
-**Q: What is the difference between monolithic and microservices architecture?**  
+**Q: What is the difference between monolithic and microservices architecture?**
 A: A monolith is a single deployable unit containing all application functionality, sharing one codebase and database. Microservices splits the application into small, independent services, each responsible for one capability, having its own database, and communicating via APIs. Microservices offer better scalability and fault isolation but introduce distributed system complexity.
 
-**Q: What is service discovery and why is it needed in microservices?**  
+**Q: What is service discovery and why is it needed in microservices?**
 A: In microservices, services run on dynamic IP addresses and ports that can change. Service discovery solves this: services register themselves with a registry (like Eureka) on startup. When Service A wants to call Service B, it asks the registry for Service B's current address instead of hardcoding it. This enables dynamic scaling and deployment.
 
-**Q: What is an API Gateway?**  
+**Q: What is an API Gateway?**
 A: An API Gateway is a single entry point for all client requests to a microservices system. It routes requests to the appropriate service, handles cross-cutting concerns like authentication, rate limiting, logging, and SSL termination. Clients talk to one URL instead of knowing about 10 different services. Spring Cloud Gateway is the modern implementation.
 
-**Q: What is the difference between RestTemplate and Feign Client?**  
-A: RestTemplate is the traditional imperative HTTP client where you manually build URLs and parse responses. OpenFeign is declarative — you define an interface with annotations and Spring generates the HTTP client implementation. Feign integrates with Eureka for service discovery and is much less verbose. Feign is the recommended approach in modern Spring Cloud applications.
+**Q: What is the difference between RestTemplate and Feign Client?**
+A: RestTemplate is the traditional imperative HTTP client where you manually build URLs and parse responses. OpenFeign is declarative - you define an interface with annotations and Spring generates the HTTP client implementation. Feign integrates with Eureka for service discovery and is much less verbose. Feign is the recommended approach in modern Spring Cloud applications.
 
-**Q: What is a Circuit Breaker in microservices?**  
-A: A Circuit Breaker is a pattern that prevents cascading failures. When Service A calls Service B and B is failing, without a circuit breaker, A will keep getting errors and may also fail. With a circuit breaker (like Resilience4j), after a threshold of failures, the circuit "opens" — A immediately returns a fallback response without calling B, giving B time to recover.
+**Q: What is a Circuit Breaker in microservices?**
+A: A Circuit Breaker is a pattern that prevents cascading failures. When Service A calls Service B and B is failing, without a circuit breaker, A will keep getting errors and may also fail. With a circuit breaker (like Resilience4j), after a threshold of failures, the circuit "opens" - A immediately returns a fallback response without calling B, giving B time to recover.
 
 ---
 
 ## Quick Revision
 
-✔ Monolith = one big app; Microservices = many small independent services  
-✔ Each microservice has its own database, codebase, and deployment  
-✔ Eureka = service registry; services register themselves and discover others  
-✔ API Gateway = single entry point; routes requests to correct service  
-✔ Feign Client = declarative REST client for inter-service calls  
-✔ Spring Cloud provides: Eureka, Gateway, Feign, Config, Sleuth, CircuitBreaker  
-✔ Start with monolith; move to microservices when the pain is real  
+ Monolith = one big app; Microservices = many small independent services
+ Each microservice has its own database, codebase, and deployment
+ Eureka = service registry; services register themselves and discover others
+ API Gateway = single entry point; routes requests to correct service
+ Feign Client = declarative REST client for inter-service calls
+ Spring Cloud provides: Eureka, Gateway, Feign, Config, Sleuth, CircuitBreaker
+ Start with monolith; move to microservices when the pain is real
 
 ---
 
@@ -502,4 +502,4 @@ A: A Circuit Breaker is a pattern that prevents cascading failures. When Service
 
 ## Next Lesson
 
-**JDBC — Lesson 1: Java Database Connectivity**
+**JDBC - Lesson 1: Java Database Connectivity**

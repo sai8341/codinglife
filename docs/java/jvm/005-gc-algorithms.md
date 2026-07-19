@@ -1,7 +1,7 @@
 ---
 id: gc-algorithms
 title: Garbage Collection Algorithms
-description: Compare all major Java GC algorithms — Serial, Parallel, G1 GC, ZGC, and Shenandoah — and learn when to use each and how to configure them with JVM flags.
+description: Compare all major Java GC algorithms - Serial, Parallel, G1 GC, ZGC, and Shenandoah - and learn when to use each and how to configure them with JVM flags.
 sidebar_position: 5
 keywords:
   - Java
@@ -16,7 +16,7 @@ keywords:
 
 # Garbage Collection Algorithms
 
-> **Reading Time:** 12 Minutes  
+> **Reading Time:** 12 Minutes
 > **Difficulty:** Intermediate
 
 ---
@@ -52,7 +52,7 @@ Before diving into algorithms, understand the fundamental GC trade-off:
 - **Throughput**: The percentage of total time spent doing actual work (vs. GC). A GC with high throughput runs less frequently and collects larger amounts at once.
 - **Pause Time (Latency)**: How long your application is paused during GC ("Stop-the-World"). Low pause time = more responsive application.
 
-You generally cannot maximize both — you have to choose based on your application's needs.
+You generally cannot maximize both - you have to choose based on your application's needs.
 
 ```
 Low Latency ◄────────────────────────► High Throughput
@@ -127,7 +127,7 @@ GC Threads:            [═GC═]          [═GC═]
 
 G1 is a modern, mostly concurrent GC designed to provide **predictable, low pause times** while maintaining good throughput. It's the default for most Java applications today.
 
-**Key innovation**: G1 divides the Heap into equal-sized **regions** (typically 1MB–32MB each) instead of fixed Young/Old generations. It still logically has Young and Old generations, but they are sets of regions rather than contiguous memory zones.
+**Key innovation**: G1 divides the Heap into equal-sized **regions** (typically 1MB-32MB each) instead of fixed Young/Old generations. It still logically has Young and Old generations, but they are sets of regions rather than contiguous memory zones.
 
 ```
 Heap divided into regions:
@@ -146,7 +146,7 @@ E=Eden, S=Survivor, O=Old, H=Humongous (large objects)
 4. **Full GC** (fallback): Only if concurrent marking can't keep up. Rare if tuned properly.
 
 **Use when**:
-- Most server applications (this is the default — good starting point)
+- Most server applications (this is the default - good starting point)
 - Heap sizes from 4GB to 64GB
 - You need predictable pause times (< 200ms typically)
 - Balanced latency and throughput requirements
@@ -201,12 +201,12 @@ Pause:                          [<<1ms>]              [<<1ms>]
 
 **Flag**: `-XX:+UseShenandoahGC` (available in OpenJDK, not in Oracle JDK)
 
-Similar goal to ZGC — ultra-low pause times. Shenandoah was developed by Red Hat and is available in OpenJDK distributions. Like ZGC, it does concurrent compaction.
+Similar goal to ZGC - ultra-low pause times. Shenandoah was developed by Red Hat and is available in OpenJDK distributions. Like ZGC, it does concurrent compaction.
 
 **Key difference from ZGC**:
 - Uses **Brooks pointers** (forwarding pointers) instead of colored pointers
 - Available in Java 12+ (OpenJDK)
-- Slightly different performance characteristics — comparable to ZGC
+- Slightly different performance characteristics - comparable to ZGC
 
 **Use when**:
 - Same use cases as ZGC (low latency, large heaps)
@@ -252,10 +252,10 @@ java -Xlog:gc:stdout:time MyApp                         # Java 9+
 
 Think of different GC algorithms like different cleaning staff strategies in a busy restaurant:
 
-- **Serial GC** — One cleaner stops all operations, cleans everything, then work resumes. Simple, works in a tiny café.
-- **Parallel GC** — Many cleaners all stop operations together and clean fast. Great for a banquet with a break between courses.
-- **G1 GC** — Cleaners work in sections. Most cleaning happens during breaks; they prioritize the dirtiest sections. Good for a busy buffet.
-- **ZGC/Shenandoah** — Cleaners work while the restaurant is open, so guests never notice. Perfect for a 24/7 hotel restaurant with strict service standards.
+- **Serial GC** - One cleaner stops all operations, cleans everything, then work resumes. Simple, works in a tiny café.
+- **Parallel GC** - Many cleaners all stop operations together and clean fast. Great for a banquet with a break between courses.
+- **G1 GC** - Cleaners work in sections. Most cleaning happens during breaks; they prioritize the dirtiest sections. Good for a busy buffet.
+- **ZGC/Shenandoah** - Cleaners work while the restaurant is open, so guests never notice. Perfect for a 24/7 hotel restaurant with strict service standards.
 
 ---
 
@@ -271,7 +271,7 @@ public class GCAlgorithmDemo {
         long start = System.currentTimeMillis();
 
         for (int i = 0; i < 10_000_000; i++) {
-            // Short-lived string objects — GC must collect these
+            // Short-lived string objects - GC must collect these
             String s = "Object-" + i;
         }
 
@@ -293,7 +293,7 @@ public class GCAlgorithmDemo {
 }
 ```
 
-### Output (with G1 GC — Java 9+ default)
+### Output (with G1 GC - Java 9+ default)
 ```
 GC Algorithm in use: G1 Young Generation G1 Old Generation
 Creating 10 million short-lived objects...
@@ -320,10 +320,10 @@ java -XX:+UseZGC GCAlgorithmDemo
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Using Parallel GC for a latency-sensitive REST API → ✅ **Fix**: Use G1 or ZGC for APIs where individual response time matters.
-- ❌ **Mistake**: Setting `-XX:MaxGCPauseMillis` too low (e.g., 10ms) with G1 → ✅ **Fix**: G1 treats this as a target, not a guarantee. Setting it too low may cause G1 to collect less garbage per cycle, leading to more frequent GCs.
-- ❌ **Mistake**: Not setting `-Xms` equal to `-Xmx` in production → ✅ **Fix**: Setting them equal prevents heap resizing overhead during runtime.
-- ❌ **Mistake**: Using ZGC on Java 11 (experimental) in production → ✅ **Fix**: Use ZGC only from Java 15+, where it became production-ready.
+- **Mistake**: Using Parallel GC for a latency-sensitive REST API →  **Fix**: Use G1 or ZGC for APIs where individual response time matters.
+- **Mistake**: Setting `-XX:MaxGCPauseMillis` too low (e.g., 10ms) with G1 →  **Fix**: G1 treats this as a target, not a guarantee. Setting it too low may cause G1 to collect less garbage per cycle, leading to more frequent GCs.
+- **Mistake**: Not setting `-Xms` equal to `-Xmx` in production →  **Fix**: Setting them equal prevents heap resizing overhead during runtime.
+- **Mistake**: Using ZGC on Java 11 (experimental) in production →  **Fix**: Use ZGC only from Java 15+, where it became production-ready.
 
 ---
 
@@ -339,28 +339,28 @@ java -XX:+UseZGC GCAlgorithmDemo
 
 ## Interview Questions
 
-**Q: What is the default GC in Java 8 vs Java 9+?**  
+**Q: What is the default GC in Java 8 vs Java 9+?**
 A: In Java 8, the default GC is **Parallel GC** (also called Throughput Collector). Starting Java 9, the default changed to **G1 GC** (Garbage First), which provides better balance between throughput and latency for most server applications.
 
-**Q: What is the key advantage of G1 GC over Parallel GC?**  
+**Q: What is the key advantage of G1 GC over Parallel GC?**
 A: G1 GC provides more predictable pause times by dividing the heap into small regions and collecting the regions with the most garbage first. It runs some phases concurrently with the application. Parallel GC focuses purely on throughput and can have longer, less predictable Stop-the-World pauses. G1 is better for latency-sensitive applications.
 
-**Q: How does ZGC achieve sub-millisecond pause times?**  
-A: ZGC uses colored pointers (storing GC metadata in the reference bits) and load barriers (code inserted at object reads). This allows it to perform most GC work — including object relocation — concurrently while the application runs. Only tiny initial/final mark phases require short pauses, keeping them under 1ms regardless of heap size.
+**Q: How does ZGC achieve sub-millisecond pause times?**
+A: ZGC uses colored pointers (storing GC metadata in the reference bits) and load barriers (code inserted at object reads). This allows it to perform most GC work - including object relocation - concurrently while the application runs. Only tiny initial/final mark phases require short pauses, keeping them under 1ms regardless of heap size.
 
-**Q: What JVM flag enables G1 GC and how do you set a pause time target?**  
-A: `-XX:+UseG1GC` enables G1 GC. The pause time target is set with `-XX:MaxGCPauseMillis=200` (200ms is the default target). Note this is a goal, not a hard guarantee — G1 will try to meet it but may exceed it if necessary.
+**Q: What JVM flag enables G1 GC and how do you set a pause time target?**
+A: `-XX:+UseG1GC` enables G1 GC. The pause time target is set with `-XX:MaxGCPauseMillis=200` (200ms is the default target). Note this is a goal, not a hard guarantee - G1 will try to meet it but may exceed it if necessary.
 
 ---
 
 ## Quick Revision
 
-✔ Serial GC: 1 thread, highest pauses — for small/single-core apps  
-✔ Parallel GC: multi-thread, Stop-the-World — for batch/throughput workloads (Java 8 default)  
-✔ G1 GC: regions-based, predictable pauses — for most server apps (Java 9+ default)  
-✔ ZGC: concurrent, sub-millisecond pauses — for low-latency, large heaps (Java 15+)  
-✔ Shenandoah: like ZGC, from Red Hat, available in OpenJDK  
-✔ Select GC with `-XX:+UseG1GC`, `-XX:+UseZGC`, etc.  
+ Serial GC: 1 thread, highest pauses - for small/single-core apps
+ Parallel GC: multi-thread, Stop-the-World - for batch/throughput workloads (Java 8 default)
+ G1 GC: regions-based, predictable pauses - for most server apps (Java 9+ default)
+ ZGC: concurrent, sub-millisecond pauses - for low-latency, large heaps (Java 15+)
+ Shenandoah: like ZGC, from Red Hat, available in OpenJDK
+ Select GC with `-XX:+UseG1GC`, `-XX:+UseZGC`, etc.
 
 ---
 
@@ -374,4 +374,4 @@ A: `-XX:+UseG1GC` enables G1 GC. The pause time target is set with `-XX:MaxGCPau
 
 ## Next Lesson
 
-**Lesson 6 — JVM Performance Tuning: Flags, Profiling, and Common Mistakes**
+**Lesson 6 - JVM Performance Tuning: Flags, Profiling, and Common Mistakes**

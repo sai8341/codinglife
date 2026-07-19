@@ -13,14 +13,14 @@ keywords:
 
 # Optional Class
 
-> **Reading Time:** 8 Minutes  
+> **Reading Time:** 8 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-`Optional<T>` is a container class introduced in Java 8 that may or may not hold a value. It's Java's way of saying "this value might be absent — handle it properly instead of getting a surprise NullPointerException." Think of it as a box that might be empty, and it gives you safe tools to check before opening.
+`Optional<T>` is a container class introduced in Java 8 that may or may not hold a value. It's Java's way of saying "this value might be absent - handle it properly instead of getting a surprise NullPointerException." Think of it as a box that might be empty, and it gives you safe tools to check before opening.
 
 ---
 
@@ -49,7 +49,7 @@ keywords:
 
 ```java
 String name = null;
-System.out.println(name.length()); // 💥 NullPointerException!
+System.out.println(name.length()); //  NullPointerException!
 ```
 
 Before Optional, developers guarded against this with manual null checks:
@@ -68,7 +68,7 @@ This works, but it's easy to forget, leads to deeply nested `if` checks, and mak
 
 `Optional<T>` is a wrapper/container:
 - If it **contains a value**, it's like a box with something inside
-- If it **doesn't contain a value**, it's an empty box — NOT `null`
+- If it **doesn't contain a value**, it's an empty box - NOT `null`
 
 Instead of returning `null` from a method, you return `Optional.empty()`. The caller then knows the value might be absent and must handle it.
 
@@ -76,17 +76,17 @@ Instead of returning `null` from a method, you return `Optional.empty()`. The ca
 
 ### Creating an Optional
 
-**`Optional.of(value)`** — wrap a non-null value (throws NPE if null):
+**`Optional.of(value)`** - wrap a non-null value (throws NPE if null):
 ```java
 Optional<String> opt = Optional.of("Hello");
 ```
 
-**`Optional.empty()`** — explicitly empty Optional:
+**`Optional.empty()`** - explicitly empty Optional:
 ```java
 Optional<String> opt = Optional.empty();
 ```
 
-**`Optional.ofNullable(value)`** — wrap a value that MIGHT be null:
+**`Optional.ofNullable(value)`** - wrap a value that MIGHT be null:
 ```java
 Optional<String> opt = Optional.ofNullable(null);    // empty Optional
 Optional<String> opt2 = Optional.ofNullable("Hi");   // has value
@@ -98,19 +98,19 @@ Optional<String> opt2 = Optional.ofNullable("Hi");   // has value
 
 ### Checking and Getting the Value
 
-**`isPresent()`** — returns `true` if value exists:
+**`isPresent()`** - returns `true` if value exists:
 ```java
 if (opt.isPresent()) {
     System.out.println(opt.get()); // safe to call get() now
 }
 ```
 
-**`get()`** — retrieves the value (throws `NoSuchElementException` if empty):
+**`get()`** - retrieves the value (throws `NoSuchElementException` if empty):
 ```java
 String value = opt.get(); // ONLY call after checking isPresent()
 ```
 
-**`isEmpty()`** — (Java 11+) opposite of `isPresent()`:
+**`isEmpty()`** - (Java 11+) opposite of `isPresent()`:
 ```java
 if (opt.isEmpty()) {
     System.out.println("Nothing here!");
@@ -121,45 +121,45 @@ if (opt.isEmpty()) {
 
 ### Safe Value Retrieval
 
-These methods are safer than `get()` — they handle the empty case for you:
+These methods are safer than `get()` - they handle the empty case for you:
 
-**`orElse(default)`** — return value or a default:
+**`orElse(default)`** - return value or a default:
 ```java
 String name = opt.orElse("Unknown");
 // If opt is empty → "Unknown". If has value → that value.
 ```
 
-**`orElseGet(Supplier)`** — return value or compute a default lazily:
+**`orElseGet(Supplier)`** - return value or compute a default lazily:
 ```java
 String name = opt.orElseGet(() -> "Guest_" + System.currentTimeMillis());
 // The supplier only runs if opt is empty
 ```
 
-**`orElseThrow()`** — return value or throw an exception:
+**`orElseThrow()`** - return value or throw an exception:
 ```java
 String name = opt.orElseThrow(() -> new RuntimeException("Name not found"));
 ```
 
-**`ifPresent(Consumer)`** — run code only if value exists:
+**`ifPresent(Consumer)`** - run code only if value exists:
 ```java
 opt.ifPresent(name -> System.out.println("Hello, " + name));
-// Nothing happens if empty — no NPE!
+// Nothing happens if empty - no NPE!
 ```
 
 ---
 
 ### Transforming Optional with `map()` and `filter()`
 
-**`map(Function)`** — transform the value if present:
+**`map(Function)`** - transform the value if present:
 ```java
 Optional<String> name = Optional.of("  Alice  ");
 Optional<Integer> length = name.map(String::trim).map(String::length);
 System.out.println(length.orElse(0)); // 5
 ```
 
-If the Optional is empty, `map()` just returns an empty Optional — no error.
+If the Optional is empty, `map()` just returns an empty Optional - no error.
 
-**`filter(Predicate)`** — keep value only if it matches condition:
+**`filter(Predicate)`** - keep value only if it matches condition:
 ```java
 Optional<Integer> age = Optional.of(25);
 Optional<Integer> adultAge = age.filter(a -> a >= 18);
@@ -174,8 +174,8 @@ System.out.println(childAge.isPresent()); // false
 ### `orElse` vs `orElseGet`
 
 Key difference:
-- `orElse(value)` — the default value is **always evaluated**, even if the Optional has a value
-- `orElseGet(supplier)` — the supplier is **only called** when Optional is empty (lazy)
+- `orElse(value)` - the default value is **always evaluated**, even if the Optional has a value
+- `orElseGet(supplier)` - the supplier is **only called** when Optional is empty (lazy)
 
 ```java
 // orElse evaluates "createDefault()" EVEN if opt has a value
@@ -196,7 +196,7 @@ Imagine you ordered food delivery. `Optional` is like the tracking system:
 - `Optional.empty()` = "Nothing was ordered"
 - `isPresent()` = "Is there a delivery?"
 - `orElse("Go buy snacks")` = "If no delivery, go buy snacks yourself"
-- `ifPresent(eat)` = "If food arrives, eat it — otherwise do nothing"
+- `ifPresent(eat)` = "If food arrives, eat it - otherwise do nothing"
 
 No more "expected food, got nothing, crashed."
 
@@ -257,7 +257,7 @@ Exception: Not found!
 import java.util.Optional;
 
 public class OptionalTransform {
-    // Method that might return null — wrapped in Optional
+    // Method that might return null - wrapped in Optional
     static Optional<String> findUserEmail(int userId) {
         if (userId == 1) return Optional.of("  alice@example.com  ");
         if (userId == 2) return Optional.of("");
@@ -335,19 +335,19 @@ User not found
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Using `opt.get()` without checking `isPresent()` first → ✅ **Fix**: Use `orElse()`, `orElseGet()`, or `ifPresent()` — they handle the empty case safely
-- ❌ **Mistake**: Using `Optional.of(null)` → ✅ **Fix**: Use `Optional.ofNullable(null)` — `Optional.of()` throws NPE on null
-- ❌ **Mistake**: Using Optional as a field in a class → ✅ **Fix**: Optional is designed for **return types only** — don't use it as class fields or method parameters
-- ❌ **Mistake**: Using `orElse(expensiveOperation())` — always computed → ✅ **Fix**: Use `orElseGet(() -> expensiveOperation())` for lazy evaluation
-- ❌ **Mistake**: Chaining `.get()` without isPresent check: `opt.get().toUpperCase()` → ✅ **Fix**: Use `opt.map(String::toUpperCase).orElse("default")`
+- **Mistake**: Using `opt.get()` without checking `isPresent()` first →  **Fix**: Use `orElse()`, `orElseGet()`, or `ifPresent()` - they handle the empty case safely
+- **Mistake**: Using `Optional.of(null)` →  **Fix**: Use `Optional.ofNullable(null)` - `Optional.of()` throws NPE on null
+- **Mistake**: Using Optional as a field in a class →  **Fix**: Optional is designed for **return types only** - don't use it as class fields or method parameters
+- **Mistake**: Using `orElse(expensiveOperation())` - always computed →  **Fix**: Use `orElseGet(() -> expensiveOperation())` for lazy evaluation
+- **Mistake**: Chaining `.get()` without isPresent check: `opt.get().toUpperCase()` →  **Fix**: Use `opt.map(String::toUpperCase).orElse("default")`
 
 ---
 
 ## Best Practices
 
-- Return `Optional` from methods that might not have a result — never return `null`
-- Don't use `Optional` as method parameters or class fields — it's a return type tool
-- Prefer `orElse()` or `orElseGet()` over `isPresent()` + `get()` — more readable
+- Return `Optional` from methods that might not have a result - never return `null`
+- Don't use `Optional` as method parameters or class fields - it's a return type tool
+- Prefer `orElse()` or `orElseGet()` over `isPresent()` + `get()` - more readable
 - Use `map()` and `filter()` to chain operations safely on Optional
 - Use `orElseThrow()` when a missing value truly is an error condition
 
@@ -355,30 +355,30 @@ User not found
 
 ## Interview Questions
 
-**Q: What is Optional in Java and why was it introduced?**  
+**Q: What is Optional in Java and why was it introduced?**
 A: `Optional<T>` is a container class introduced in Java 8 to represent a value that may or may not be present. It was introduced to reduce NullPointerExceptions by forcing developers to explicitly handle the absence of a value, rather than returning null.
 
-**Q: What is the difference between `Optional.of()` and `Optional.ofNullable()`?**  
-A: `Optional.of(value)` creates an Optional with a non-null value — it throws NullPointerException if the value is null. `Optional.ofNullable(value)` safely handles null values — if the value is null, it returns `Optional.empty()`.
+**Q: What is the difference between `Optional.of()` and `Optional.ofNullable()`?**
+A: `Optional.of(value)` creates an Optional with a non-null value - it throws NullPointerException if the value is null. `Optional.ofNullable(value)` safely handles null values - if the value is null, it returns `Optional.empty()`.
 
-**Q: What is the difference between `orElse()` and `orElseGet()`?**  
-A: `orElse(value)` evaluates the default value eagerly — even if the Optional has a value. `orElseGet(supplier)` is lazy — the supplier is only called when the Optional is empty. For expensive operations, `orElseGet()` is more efficient.
+**Q: What is the difference between `orElse()` and `orElseGet()`?**
+A: `orElse(value)` evaluates the default value eagerly - even if the Optional has a value. `orElseGet(supplier)` is lazy - the supplier is only called when the Optional is empty. For expensive operations, `orElseGet()` is more efficient.
 
-**Q: Can Optional be used as a method parameter?**  
+**Q: Can Optional be used as a method parameter?**
 A: Technically yes, but it's bad practice. Optional is designed as a return type to indicate a possibly-absent result. Using it as a parameter forces callers to wrap arguments in Optional unnecessarily, which is verbose and confusing.
 
-**Q: How does `map()` work on an empty Optional?**  
-A: If the Optional is empty, `map()` does nothing and returns `Optional.empty()` — no exception is thrown. This makes it safe to chain multiple `map()` calls without null checks.
+**Q: How does `map()` work on an empty Optional?**
+A: If the Optional is empty, `map()` does nothing and returns `Optional.empty()` - no exception is thrown. This makes it safe to chain multiple `map()` calls without null checks.
 
 ---
 
 ## Quick Revision
 
-✔ Optional = a container that may or may not hold a value  
-✔ `Optional.of()` → non-null value; `ofNullable()` → handles null; `empty()` → no value  
-✔ `orElse()` → default value (always evaluated); `orElseGet()` → lazy default  
-✔ `ifPresent()` → runs code only if value exists (no get() needed)  
-✔ `map()` and `filter()` transform/test the value safely — no NPE on empty  
+ Optional = a container that may or may not hold a value
+ `Optional.of()` → non-null value; `ofNullable()` → handles null; `empty()` → no value
+ `orElse()` → default value (always evaluated); `orElseGet()` → lazy default
+ `ifPresent()` → runs code only if value exists (no get() needed)
+ `map()` and `filter()` transform/test the value safely - no NPE on empty
 
 ---
 
@@ -393,4 +393,4 @@ A: If the Optional is empty, `map()` does nothing and returns `Optional.empty()`
 
 ## Next Lesson
 
-**Lesson 5 — Default and Static Interface Methods**
+**Lesson 5 - Default and Static Interface Methods**

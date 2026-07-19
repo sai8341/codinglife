@@ -15,14 +15,14 @@ keywords:
 
 # File Handling in Java
 
-> **Reading Time:** 12 Minutes  
+> **Reading Time:** 12 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-File handling in Java allows programs to **read from** and **write to** files on your computer's storage. Java provides a set of classes in the `java.io` package — `File`, `FileWriter`, `FileReader`, `BufferedWriter`, and `BufferedReader` — to work with files efficiently. Using `try-with-resources` ensures files are automatically closed after use.
+File handling in Java allows programs to **read from** and **write to** files on your computer's storage. Java provides a set of classes in the `java.io` package - `File`, `FileWriter`, `FileReader`, `BufferedWriter`, and `BufferedReader` - to work with files efficiently. Using `try-with-resources` ensures files are automatically closed after use.
 
 ---
 
@@ -45,9 +45,9 @@ File handling in Java allows programs to **read from** and **write to** files on
 
 ## Explanation
 
-### The `File` Class — Working with File Metadata
+### The `File` Class - Working with File Metadata
 
-The `File` class in `java.io` represents a **file or directory path** on your system. It does NOT read or write content — it gives you information about the file and lets you perform operations like:
+The `File` class in `java.io` represents a **file or directory path** on your system. It does NOT read or write content - it gives you information about the file and lets you perform operations like:
 
 - Check if a file/directory exists
 - Create a new empty file
@@ -61,14 +61,14 @@ The `File` class in `java.io` represents a **file or directory path** on your sy
 
 ### Writing to Files
 
-#### FileWriter — Basic Writing
+#### FileWriter - Basic Writing
 
 `FileWriter` writes text to a file character by character. It creates the file if it doesn't exist and overwrites it by default.
 
 ```java
 FileWriter writer = new FileWriter("output.txt");
 writer.write("Hello, File!");
-writer.close(); // IMPORTANT — always close!
+writer.close(); // IMPORTANT - always close!
 ```
 
 To **append** (add to existing content instead of overwriting):
@@ -76,7 +76,7 @@ To **append** (add to existing content instead of overwriting):
 FileWriter writer = new FileWriter("output.txt", true); // true = append mode
 ```
 
-#### BufferedWriter — Faster Writing
+#### BufferedWriter - Faster Writing
 
 `BufferedWriter` wraps around `FileWriter` and adds an **internal buffer** (a temporary memory block). Instead of writing one character at a time to disk (slow), it collects many characters in memory and writes them all at once (fast).
 
@@ -94,7 +94,7 @@ bw.close();
 
 ### Reading from Files
 
-#### FileReader — Basic Reading
+#### FileReader - Basic Reading
 
 `FileReader` reads characters from a file, one at a time. This works but is slow for large files.
 
@@ -109,7 +109,7 @@ reader.close();
 
 `reader.read()` returns `-1` when the end of the file is reached.
 
-#### BufferedReader — Reading Line by Line (Recommended)
+#### BufferedReader - Reading Line by Line (Recommended)
 
 `BufferedReader` wraps around `FileReader` and reads larger chunks into a buffer. The key method is `readLine()` which reads an entire line at once.
 
@@ -140,9 +140,9 @@ With buffering:
 
 ---
 
-### try-with-resources — Automatic File Closing
+### try-with-resources - Automatic File Closing
 
-Both `FileWriter`, `FileReader`, `BufferedWriter`, and `BufferedReader` implement `AutoCloseable`. Using them inside `try-with-resources` guarantees they are closed automatically — even if an exception occurs:
+Both `FileWriter`, `FileReader`, `BufferedWriter`, and `BufferedReader` implement `AutoCloseable`. Using them inside `try-with-resources` guarantees they are closed automatically - even if an exception occurs:
 
 ```java
 try (BufferedWriter bw = new BufferedWriter(new FileWriter("output.txt"))) {
@@ -152,9 +152,9 @@ try (BufferedWriter bw = new BufferedWriter(new FileWriter("output.txt"))) {
 ```
 
 Forgetting to close a file causes:
-- **Data loss** — buffered content may not be flushed to disk
-- **Resource leaks** — the file stays locked/open
-- **FileNotFoundException** — other code cannot access a locked file
+- **Data loss** - buffered content may not be flushed to disk
+- **Resource leaks** - the file stays locked/open
+- **FileNotFoundException** - other code cannot access a locked file
 
 ---
 
@@ -179,7 +179,7 @@ Forgetting to close a file causes:
 
 Think of file handling like a post office:
 
-- **`File`** class = The **envelope** — it has the address and information, but doesn't carry content yet
+- **`File`** class = The **envelope** - it has the address and information, but doesn't carry content yet
 - **`FileWriter` / `FileReader`** = A person **hand-delivering** each letter one by one (slow)
 - **`BufferedWriter` / `BufferedReader`** = A **delivery van** that collects many letters and delivers them all at once (fast and efficient)
 - **`try-with-resources`** = The post office's policy of automatically **locking the mailbox** when the delivery is done, so nothing leaks out
@@ -188,7 +188,7 @@ Think of file handling like a post office:
 
 ## Code Example
 
-### Example 1: File Class — Check, Create, Delete
+### Example 1: File Class - Check, Create, Delete
 
 ```java
 import java.io.File;
@@ -246,7 +246,7 @@ public class WriteFileDemo {
 
         String filename = "students.txt";
 
-        // try-with-resources — file closed automatically
+        // try-with-resources - file closed automatically
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(filename))) {
 
             bw.write("Student List");
@@ -339,13 +339,13 @@ Line  3: 1. Alice
 Line  4: 2. Bob
 Line  5: 3. Charlie
 Line  6: 4. Diana
-Line  7: 
+Line  7:
 Line  8: Total students: 4
 ```
 
 ---
 
-### Example 4: Complete File Handling — Write Then Read
+### Example 4: Complete File Handling - Write Then Read
 
 ```java
 import java.io.*;
@@ -402,55 +402,55 @@ File deleted: true
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Not closing the file after writing → ✅ **Fix**: Always use try-with-resources or call `close()` explicitly; unflushed data can be lost
-- ❌ **Mistake**: Using `FileWriter` without `BufferedWriter` for large files → ✅ **Fix**: Always wrap with `BufferedWriter` — it's dramatically faster
-- ❌ **Mistake**: Using `\n` instead of `bw.newLine()` → ✅ **Fix**: `newLine()` uses the correct line ending for the OS
-- ❌ **Mistake**: Not checking `file.exists()` before reading → ✅ **Fix**: The `FileReader` will throw `FileNotFoundException` — wrap in try-catch or check first
-- ❌ **Mistake**: Opening a file in write mode (overwrite) when you wanted to append → ✅ **Fix**: Use `new FileWriter(filename, true)` for append mode
+- **Mistake**: Not closing the file after writing →  **Fix**: Always use try-with-resources or call `close()` explicitly; unflushed data can be lost
+- **Mistake**: Using `FileWriter` without `BufferedWriter` for large files →  **Fix**: Always wrap with `BufferedWriter` - it's dramatically faster
+- **Mistake**: Using `\n` instead of `bw.newLine()` →  **Fix**: `newLine()` uses the correct line ending for the OS
+- **Mistake**: Not checking `file.exists()` before reading →  **Fix**: The `FileReader` will throw `FileNotFoundException` - wrap in try-catch or check first
+- **Mistake**: Opening a file in write mode (overwrite) when you wanted to append →  **Fix**: Use `new FileWriter(filename, true)` for append mode
 
 ---
 
 ## Best Practices
 
-- Always use try-with-resources for file I/O — it's safer and cleaner
+- Always use try-with-resources for file I/O - it's safer and cleaner
 - Wrap `FileReader`/`FileWriter` with `BufferedReader`/`BufferedWriter` for better performance
 - Use `readLine()` instead of character-by-character reading for text files
 - Specify absolute file paths in production code; relative paths depend on where the program is run from
-- Always handle `IOException` — file operations can fail for many reasons (permissions, disk full, file not found)
+- Always handle `IOException` - file operations can fail for many reasons (permissions, disk full, file not found)
 
 ---
 
 ## Interview Questions
 
-**Q: What is the difference between FileWriter and BufferedWriter?**  
-A: `FileWriter` writes directly to disk one character at a time — this is slow for large writes. `BufferedWriter` wraps around `FileWriter` and uses an internal buffer (8192 chars by default). It collects writes in memory and flushes them to disk in chunks, making it much faster.
+**Q: What is the difference between FileWriter and BufferedWriter?**
+A: `FileWriter` writes directly to disk one character at a time - this is slow for large writes. `BufferedWriter` wraps around `FileWriter` and uses an internal buffer (8192 chars by default). It collects writes in memory and flushes them to disk in chunks, making it much faster.
 
-**Q: What happens if you forget to close a FileWriter?**  
+**Q: What happens if you forget to close a FileWriter?**
 A: The buffered data may not be flushed to disk (data loss). The file handle stays open (resource leak). Other programs might not be able to access the file. This is why try-with-resources is so important.
 
-**Q: How do you append to an existing file instead of overwriting it?**  
+**Q: How do you append to an existing file instead of overwriting it?**
 A: Use the two-argument constructor of `FileWriter` with `true` as the second argument: `new FileWriter("file.txt", true)`. Without this, `FileWriter` overwrites the file's contents by default.
 
-**Q: What is the File class used for?**  
-A: The `File` class represents a file or directory path. It is used for file metadata operations — checking if a file exists, getting its size, creating or deleting files, listing directory contents, etc. It does NOT directly read or write file content.
+**Q: What is the File class used for?**
+A: The `File` class represents a file or directory path. It is used for file metadata operations - checking if a file exists, getting its size, creating or deleting files, listing directory contents, etc. It does NOT directly read or write file content.
 
 ---
 
 ## Quick Revision
 
-✔ `File` class — represents path/metadata; use to check exists, create, delete  
-✔ `FileWriter` + `BufferedWriter` — write text to a file; Buffered is faster  
-✔ `FileReader` + `BufferedReader` — read text; use `readLine()` for line-by-line  
-✔ `true` as second argument to `FileWriter` = append mode  
-✔ Always use try-with-resources to auto-close files and prevent leaks  
+ `File` class - represents path/metadata; use to check exists, create, delete
+ `FileWriter` + `BufferedWriter` - write text to a file; Buffered is faster
+ `FileReader` + `BufferedReader` - read text; use `readLine()` for line-by-line
+ `true` as second argument to `FileWriter` = append mode
+ Always use try-with-resources to auto-close files and prevent leaks
 
 ---
 
 ## Related Topics
 
-- Custom Exceptions (Lesson 02) — IOException handling
+- Custom Exceptions (Lesson 02) - IOException handling
 - try-with-resources and AutoCloseable
-- Java NIO (java.nio) — modern alternative for file handling
+- Java NIO (java.nio) - modern alternative for file handling
 
 ---
 

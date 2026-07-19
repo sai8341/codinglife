@@ -13,7 +13,7 @@ keywords:
 
 # ClassLoader in Java
 
-> **Reading Time:** 10 Minutes  
+> **Reading Time:** 10 Minutes
 > **Difficulty:** Intermediate
 
 ---
@@ -44,7 +44,7 @@ The ClassLoader is the part of the JVM that finds and loads `.class` files into 
 
 ### What Does a ClassLoader Do?
 
-When you run a Java program, the JVM doesn't load all classes upfront. Classes are loaded **lazily** — only when they are first needed. When a class is needed, the ClassLoader:
+When you run a Java program, the JVM doesn't load all classes upfront. Classes are loaded **lazily** - only when they are first needed. When a class is needed, the ClassLoader:
 
 1. Finds the `.class` file (on disk, in a JAR, over a network, etc.)
 2. Reads the bytecode
@@ -84,17 +84,17 @@ When you run a Java program, the JVM doesn't load all classes upfront. Classes a
 - The **root** of the hierarchy. It has no parent.
 - Loads the **core Java classes**: `java.lang.String`, `java.lang.Object`, `java.util.ArrayList`, etc.
 - These classes live in `rt.jar` (Java 8) or the JDK modules (Java 9+).
-- Written in native C/C++, not Java — so it has no corresponding Java object.
+- Written in native C/C++, not Java - so it has no corresponding Java object.
 
 #### Extension ClassLoader (Platform ClassLoader in Java 9+)
 - Child of Bootstrap ClassLoader.
-- Loads **extension libraries** — optional Java features like `javax.*`.
+- Loads **extension libraries** - optional Java features like `javax.*`.
 - Looks in `$JAVA_HOME/lib/ext` directory.
 - In Java 9+ modules, this is renamed **Platform ClassLoader**.
 
 #### Application ClassLoader (System ClassLoader)
 - Child of Extension ClassLoader.
-- Loads **your application classes** — everything you write, plus third-party JARs on the classpath.
+- Loads **your application classes** - everything you write, plus third-party JARs on the classpath.
 - This is the ClassLoader your code normally runs with.
 
 ---
@@ -184,7 +184,7 @@ public class ClassLoaderDemo {
 
 ### Custom ClassLoader
 
-You can extend `ClassLoader` to load classes from unusual places — encrypted files, databases, remote URLs, etc.
+You can extend `ClassLoader` to load classes from unusual places - encrypted files, databases, remote URLs, etc.
 
 ```java
 import java.io.*;
@@ -234,9 +234,9 @@ public class Main {
 ```
 
 Custom ClassLoaders are used by:
-- **Application Servers** (Tomcat, JBoss) — to isolate web app classes
-- **OSGi frameworks** — to load plugins dynamically
-- **Testing frameworks** — to reload classes between tests
+- **Application Servers** (Tomcat, JBoss) - to isolate web app classes
+- **OSGi frameworks** - to load plugins dynamically
+- **Testing frameworks** - to reload classes between tests
 
 ---
 
@@ -259,13 +259,13 @@ public class ClassLoaderHierarchy {
             System.out.println(loader.getClass().getName());
             loader = loader.getParent();
         }
-        System.out.println("null (Bootstrap ClassLoader — written in C/C++)");
+        System.out.println("null (Bootstrap ClassLoader - written in C/C++)");
 
         System.out.println("\n=== Different ClassLoaders ===");
-        // Core Java class — loaded by Bootstrap
+        // Core Java class - loaded by Bootstrap
         System.out.println("String: " + String.class.getClassLoader());
 
-        // Our class — loaded by Application ClassLoader
+        // Our class - loaded by Application ClassLoader
         System.out.println("This class: " +
             ClassLoaderHierarchy.class.getClassLoader());
     }
@@ -277,7 +277,7 @@ public class ClassLoaderHierarchy {
 === ClassLoader Hierarchy ===
 jdk.internal.loader.ClassLoaders$AppClassLoader
 jdk.internal.loader.ClassLoaders$PlatformClassLoader
-null (Bootstrap ClassLoader — written in C/C++)
+null (Bootstrap ClassLoader - written in C/C++)
 
 === Different ClassLoaders ===
 String: null
@@ -288,9 +288,9 @@ This class: jdk.internal.loader.ClassLoaders$AppClassLoader@...
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Assuming `getClassLoader()` returns non-null for all classes → ✅ **Fix**: Core Java classes loaded by Bootstrap ClassLoader return `null` from `getClassLoader()` because Bootstrap is not a Java object.
-- ❌ **Mistake**: Overriding `loadClass()` in a custom ClassLoader → ✅ **Fix**: Override `findClass()` instead. This preserves the delegation model automatically.
-- ❌ **Mistake**: Creating the same class with two different ClassLoaders and expecting them to be equal → ✅ **Fix**: They will NOT be equal. Same class name + different ClassLoader = different `Class` objects in JVM. This causes `ClassCastException`.
+- **Mistake**: Assuming `getClassLoader()` returns non-null for all classes →  **Fix**: Core Java classes loaded by Bootstrap ClassLoader return `null` from `getClassLoader()` because Bootstrap is not a Java object.
+- **Mistake**: Overriding `loadClass()` in a custom ClassLoader →  **Fix**: Override `findClass()` instead. This preserves the delegation model automatically.
+- **Mistake**: Creating the same class with two different ClassLoaders and expecting them to be equal →  **Fix**: They will NOT be equal. Same class name + different ClassLoader = different `Class` objects in JVM. This causes `ClassCastException`.
 
 ---
 
@@ -305,28 +305,28 @@ This class: jdk.internal.loader.ClassLoaders$AppClassLoader@...
 
 ## Interview Questions
 
-**Q: What is the parent delegation model in ClassLoader?**  
+**Q: What is the parent delegation model in ClassLoader?**
 A: When a ClassLoader receives a request to load a class, it first delegates the request to its parent ClassLoader. The parent delegates to its parent, and so on up to the Bootstrap ClassLoader. Only if the parent cannot find the class does the child attempt to load it. This ensures core Java classes are always loaded by Bootstrap, preventing class duplication or malicious replacement.
 
-**Q: Why does `String.class.getClassLoader()` return null?**  
+**Q: Why does `String.class.getClassLoader()` return null?**
 A: `String` is a core Java class loaded by the Bootstrap ClassLoader. The Bootstrap ClassLoader is written in native C/C++ code and has no Java object representation, so `getClassLoader()` returns `null` for classes loaded by it.
 
-**Q: What happens if two ClassLoaders load the same class?**  
-A: The JVM considers them different classes. Even if they have the same fully qualified name and identical bytecode, they are incompatible — assigning one to a variable of the other type will throw a `ClassCastException`.
+**Q: What happens if two ClassLoaders load the same class?**
+A: The JVM considers them different classes. Even if they have the same fully qualified name and identical bytecode, they are incompatible - assigning one to a variable of the other type will throw a `ClassCastException`.
 
-**Q: What is the difference between `loadClass()` and `findClass()` in ClassLoader?**  
+**Q: What is the difference between `loadClass()` and `findClass()` in ClassLoader?**
 A: `loadClass()` implements the full delegation model (checks parent first, then calls `findClass()`). `findClass()` is only the local lookup part. When writing a custom ClassLoader, you should override `findClass()` to add your custom loading logic while keeping the delegation model intact. Overriding `loadClass()` risks breaking the delegation model.
 
 ---
 
 ## Quick Revision
 
-✔ Bootstrap ClassLoader loads core Java classes; it's written in C/C++ and has no Java object  
-✔ Extension/Platform ClassLoader loads Java extensions  
-✔ Application ClassLoader loads your application classes from the classpath  
-✔ Parent delegation model: always ask parent first; child loads only if parent fails  
-✔ Class loading has 3 phases: Loading → Linking (Verify/Prepare/Resolve) → Initialization  
-✔ Custom ClassLoaders should override `findClass()`, not `loadClass()`  
+ Bootstrap ClassLoader loads core Java classes; it's written in C/C++ and has no Java object
+ Extension/Platform ClassLoader loads Java extensions
+ Application ClassLoader loads your application classes from the classpath
+ Parent delegation model: always ask parent first; child loads only if parent fails
+ Class loading has 3 phases: Loading → Linking (Verify/Prepare/Resolve) → Initialization
+ Custom ClassLoaders should override `findClass()`, not `loadClass()`
 
 ---
 
@@ -340,4 +340,4 @@ A: `loadClass()` implements the full delegation model (checks parent first, then
 
 ## Next Lesson
 
-**Lesson 3 — JVM Memory Areas: Heap, Stack, Method Area and More**
+**Lesson 3 - JVM Memory Areas: Heap, Stack, Method Area and More**

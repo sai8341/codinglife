@@ -1,7 +1,7 @@
 ---
 id: singleton-pattern
 title: Singleton Pattern
-description: Learn the Singleton design pattern in Java — how to ensure only one instance of a class exists using private constructors, thread-safe double-checked locking, and the best-practice Enum singleton.
+description: Learn the Singleton design pattern in Java - how to ensure only one instance of a class exists using private constructors, thread-safe double-checked locking, and the best-practice Enum singleton.
 sidebar_position: 2
 keywords:
   - Java
@@ -14,14 +14,14 @@ keywords:
 
 # Singleton Pattern
 
-> **Reading Time:** 10 Minutes  
+> **Reading Time:** 10 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-The Singleton pattern ensures that a class has **only one instance** throughout the entire application, and provides a **global access point** to that instance. It's one of the most widely used — and sometimes misused — creational design patterns.
+The Singleton pattern ensures that a class has **only one instance** throughout the entire application, and provides a **global access point** to that instance. It's one of the most widely used - and sometimes misused - creational design patterns.
 
 ---
 
@@ -46,7 +46,7 @@ The Singleton pattern ensures that a class has **only one instance** throughout 
 
 ### What is the Singleton Pattern?
 
-Sometimes you need exactly **one** instance of a class — not zero, not two — exactly one. Common examples:
+Sometimes you need exactly **one** instance of a class - not zero, not two - exactly one. Common examples:
 - **Database connection pool**: You want one pool shared everywhere, not a new pool per class.
 - **Logger**: One logging instance writes to the same log file.
 - **Configuration manager**: All parts of the app read from the same config.
@@ -67,7 +67,7 @@ public class DatabaseConnection {
     // Step 2: Static variable holds the single instance
     private static DatabaseConnection instance;
 
-    // Step 1: Private constructor — nobody can do 'new DatabaseConnection()'
+    // Step 1: Private constructor - nobody can do 'new DatabaseConnection()'
     private DatabaseConnection() {
         System.out.println("Database connection created!");
         // actual connection setup would go here
@@ -92,7 +92,7 @@ public class DatabaseConnection {
 DatabaseConnection db1 = DatabaseConnection.getInstance();
 DatabaseConnection db2 = DatabaseConnection.getInstance();
 
-System.out.println(db1 == db2);  // true — same object!
+System.out.println(db1 == db2);  // true - same object!
 db1.query("SELECT * FROM users");
 ```
 
@@ -108,7 +108,7 @@ public class DatabaseConnection {
 
     private DatabaseConnection() { }
 
-    // synchronized — only one thread can enter at a time
+    // synchronized - only one thread can enter at a time
     public static synchronized DatabaseConnection getInstance() {
         if (instance == null) {
             instance = new DatabaseConnection();
@@ -118,7 +118,7 @@ public class DatabaseConnection {
 }
 ```
 
-**Problem**: `synchronized` on the method means every call to `getInstance()` acquires a lock — even when `instance` is already created. This is unnecessarily slow in high-concurrency situations.
+**Problem**: `synchronized` on the method means every call to `getInstance()` acquires a lock - even when `instance` is already created. This is unnecessarily slow in high-concurrency situations.
 
 ---
 
@@ -159,7 +159,7 @@ Without `volatile`, one thread might see a partially constructed object due to J
 
 ### Implementation 4: Bill Pugh Singleton (Using Static Inner Class)
 
-This elegant approach leverages the JVM's class loading mechanism for thread safety — no `synchronized` keyword needed:
+This elegant approach leverages the JVM's class loading mechanism for thread safety - no `synchronized` keyword needed:
 
 ```java
 public class DatabaseConnection {
@@ -178,13 +178,13 @@ public class DatabaseConnection {
 }
 ```
 
-**Why this is brilliant**: The `SingletonHelper` class is not loaded until `getInstance()` is called. Class initialization is inherently thread-safe in Java. No `synchronized`, no `volatile`, lazy initialization — it has everything!
+**Why this is brilliant**: The `SingletonHelper` class is not loaded until `getInstance()` is called. Class initialization is inherently thread-safe in Java. No `synchronized`, no `volatile`, lazy initialization - it has everything!
 
 ---
 
-### Implementation 5: Enum Singleton (Best Practice ✅)
+### Implementation 5: Enum Singleton (Best Practice )
 
-**Josh Bloch** (author of *Effective Java*) recommends using an **enum** for Singleton — it's the simplest, safest, and most concise approach:
+**Josh Bloch** (author of *Effective Java*) recommends using an **enum** for Singleton - it's the simplest, safest, and most concise approach:
 
 ```java
 public enum Logger {
@@ -211,11 +211,11 @@ System.out.println("Full log:\n" + Logger.INSTANCE.getFullLog());
 ```
 
 **Why Enum Singleton wins**:
-- ✅ Thread-safe by default (enum instances created at class load time)
-- ✅ JVM guarantees only one instance
-- ✅ Serialization-safe (prevents creating extra instances via deserialization)
-- ✅ Prevents reflection attacks (unlike other Singleton implementations)
-- ✅ Zero boilerplate
+- Thread-safe by default (enum instances created at class load time)
+- JVM guarantees only one instance
+- Serialization-safe (prevents creating extra instances via deserialization)
+- Prevents reflection attacks (unlike other Singleton implementations)
+- Zero boilerplate
 
 **Why other implementations fail at serialization**: If a regular Singleton class implements `Serializable`, deserializing it creates a **new instance**, breaking the pattern. Enum handles this automatically.
 
@@ -228,16 +228,16 @@ Singleton is popular but has real downsides:
 1. **Hidden global state**: Everything that uses the Singleton is secretly coupled to it. Hard to test in isolation.
 2. **Difficult to unit test**: You can't easily substitute a mock Singleton for testing.
 3. **Violates Single Responsibility Principle**: The class manages both its own business logic AND its own lifecycle.
-4. **Concurrency issues**: If the Singleton holds mutable state, all threads share it — requires careful synchronization.
+4. **Concurrency issues**: If the Singleton holds mutable state, all threads share it - requires careful synchronization.
 5. **Becomes a dumping ground**: Developers often add unrelated functionality to Singleton classes because "it's accessible everywhere."
 
-**Alternatives**: Dependency Injection (Spring `@Bean @Scope("singleton")`) is often better — it gives you the same "one instance" behavior without tight coupling.
+**Alternatives**: Dependency Injection (Spring `@Bean @Scope("singleton")`) is often better - it gives you the same "one instance" behavior without tight coupling.
 
 ---
 
 ## Real-World Analogy
 
-A **country's president** is a Singleton — at any given time, there is exactly one. You don't create a new president every time you need to talk to the government. Everyone accesses the same person. They hold the position until they leave. But if the president tries to handle everything personally, it becomes a bottleneck — the same risk with an overloaded Singleton.
+A **country's president** is a Singleton - at any given time, there is exactly one. You don't create a new president every time you need to talk to the government. Everyone accesses the same person. They hold the position until they leave. But if the president tries to handle everything personally, it becomes a bottleneck - the same risk with an overloaded Singleton.
 
 ---
 
@@ -325,10 +325,10 @@ Same instance? true
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Basic Singleton without `volatile` or synchronization in multithreaded code → ✅ **Fix**: Use double-checked locking with `volatile`, or use the Bill Pugh/Enum approach.
-- ❌ **Mistake**: Making too many classes Singleton → ✅ **Fix**: Only use Singleton when you genuinely need one instance. Consider Dependency Injection instead.
-- ❌ **Mistake**: Singleton implementing `Serializable` without `readResolve()` → ✅ **Fix**: Add `protected Object readResolve() { return INSTANCE; }` or use Enum singleton (handles this automatically).
-- ❌ **Mistake**: Not considering reflection attacks — `Constructor.setAccessible(true)` can bypass private constructors → ✅ **Fix**: Use Enum singleton (immune to reflection).
+- **Mistake**: Basic Singleton without `volatile` or synchronization in multithreaded code →  **Fix**: Use double-checked locking with `volatile`, or use the Bill Pugh/Enum approach.
+- **Mistake**: Making too many classes Singleton →  **Fix**: Only use Singleton when you genuinely need one instance. Consider Dependency Injection instead.
+- **Mistake**: Singleton implementing `Serializable` without `readResolve()` →  **Fix**: Add `protected Object readResolve() { return INSTANCE; }` or use Enum singleton (handles this automatically).
+- **Mistake**: Not considering reflection attacks - `Constructor.setAccessible(true)` can bypass private constructors →  **Fix**: Use Enum singleton (immune to reflection).
 
 ---
 
@@ -337,35 +337,35 @@ Same instance? true
 - **Prefer Enum Singleton** for simplicity, thread safety, and serialization safety.
 - **If not using Enum**, use the Bill Pugh static inner class approach for lazy, thread-safe initialization.
 - Use `volatile` with double-checked locking if you must use that approach (Java 5+).
-- Consider **Dependency Injection** frameworks (Spring) as an alternative — they manage singleton lifecycle without the coupling problems.
+- Consider **Dependency Injection** frameworks (Spring) as an alternative - they manage singleton lifecycle without the coupling problems.
 - Avoid adding mutable state to Singletons used in multithreaded environments.
 
 ---
 
 ## Interview Questions
 
-**Q: How do you implement a thread-safe Singleton in Java?**  
-A: Three main approaches: (1) **Synchronized method** — simple but slow due to lock on every call; (2) **Double-checked locking** with `volatile` — fast after initialization, thread-safe; (3) **Bill Pugh (static inner class)** — lazy, thread-safe, no synchronization needed; (4) **Enum** — best practice per Effective Java, handles thread safety, serialization, and reflection automatically.
+**Q: How do you implement a thread-safe Singleton in Java?**
+A: Three main approaches: (1) **Synchronized method** - simple but slow due to lock on every call; (2) **Double-checked locking** with `volatile` - fast after initialization, thread-safe; (3) **Bill Pugh (static inner class)** - lazy, thread-safe, no synchronization needed; (4) **Enum** - best practice per Effective Java, handles thread safety, serialization, and reflection automatically.
 
-**Q: Why use `volatile` in double-checked locking?**  
+**Q: Why use `volatile` in double-checked locking?**
 A: Without `volatile`, the JVM's instruction reordering optimization can cause a thread to see a partially constructed object. `volatile` prevents reordering and ensures that when a thread reads the `instance` variable, it sees the fully constructed object. It also guarantees that writes to `instance` are immediately visible to all threads.
 
-**Q: What is the best way to implement Singleton in Java and why?**  
+**Q: What is the best way to implement Singleton in Java and why?**
 A: The Enum approach is considered best practice (per *Effective Java* by Josh Bloch). It's thread-safe by default (JVM guarantees one enum constant), serialization-safe (doesn't create duplicate instances during deserialization), and immune to reflection attacks. It also has the least boilerplate.
 
-**Q: What are the drawbacks of the Singleton pattern?**  
-A: (1) Creates hidden global state making code hard to reason about; (2) Makes unit testing difficult since you can't inject a mock; (3) Can become a code smell — a "god object" accumulating unrelated responsibilities; (4) Mutable state in a Singleton in multithreaded code requires careful synchronization; (5) Violates the Single Responsibility Principle by managing its own lifecycle.
+**Q: What are the drawbacks of the Singleton pattern?**
+A: (1) Creates hidden global state making code hard to reason about; (2) Makes unit testing difficult since you can't inject a mock; (3) Can become a code smell - a "god object" accumulating unrelated responsibilities; (4) Mutable state in a Singleton in multithreaded code requires careful synchronization; (5) Violates the Single Responsibility Principle by managing its own lifecycle.
 
 ---
 
 ## Quick Revision
 
-✔ Singleton ensures only one instance of a class exists  
-✔ Core mechanics: private constructor + static instance + `getInstance()` method  
-✔ Basic Singleton is NOT thread-safe  
-✔ Thread-safe options: synchronized method, double-checked locking with `volatile`, Bill Pugh, Enum  
-✔ **Enum Singleton is the best practice** — thread-safe, serialization-safe, reflection-proof  
-✔ Drawbacks: hidden state, hard to test, can become god object  
+ Singleton ensures only one instance of a class exists
+ Core mechanics: private constructor + static instance + `getInstance()` method
+ Basic Singleton is NOT thread-safe
+ Thread-safe options: synchronized method, double-checked locking with `volatile`, Bill Pugh, Enum
+ **Enum Singleton is the best practice** - thread-safe, serialization-safe, reflection-proof
+ Drawbacks: hidden state, hard to test, can become god object
 
 ---
 
@@ -379,4 +379,4 @@ A: (1) Creates hidden global state making code hard to reason about; (2) Makes u
 
 ## Next Lesson
 
-**Lesson 3 — Factory Pattern: Creating Objects the Smart Way**
+**Lesson 3 - Factory Pattern: Creating Objects the Smart Way**

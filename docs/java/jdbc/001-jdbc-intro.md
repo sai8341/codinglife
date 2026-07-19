@@ -1,7 +1,7 @@
 ---
 id: jdbc-intro
 title: Java Database Connectivity (JDBC)
-description: Learn JDBC fundamentals — drivers, Connection, Statement, PreparedStatement, ResultSet — and how to perform CRUD operations on MySQL safely.
+description: Learn JDBC fundamentals - drivers, Connection, Statement, PreparedStatement, ResultSet - and how to perform CRUD operations on MySQL safely.
 sidebar_position: 1
 keywords:
   - Java
@@ -14,7 +14,7 @@ keywords:
 
 # Java Database Connectivity (JDBC)
 
-> **Reading Time:** 16 Minutes  
+> **Reading Time:** 16 Minutes
 > **Difficulty:** Beginner to Intermediate
 
 ---
@@ -52,7 +52,7 @@ JDBC (Java Database Connectivity) is the standard Java API that lets your Java p
 
 JDBC is a Java API (a set of interfaces and classes in the `java.sql` package) that provides a standard way for Java programs to connect to relational databases.
 
-Without JDBC, every database vendor (MySQL, Oracle, PostgreSQL, SQLite) would require completely different Java code to connect. JDBC creates a **unified API** — you write the same Java code regardless of which database you use. Only the driver changes.
+Without JDBC, every database vendor (MySQL, Oracle, PostgreSQL, SQLite) would require completely different Java code to connect. JDBC creates a **unified API** - you write the same Java code regardless of which database you use. Only the driver changes.
 
 **JDBC's role in the Java stack:**
 
@@ -74,10 +74,10 @@ A **JDBC Driver** is the bridge between your Java code and the actual database. 
 
 | Type | Name | How It Works | Use Today? |
 |---|---|---|---|
-| Type 1 | JDBC-ODBC Bridge | Converts JDBC calls to ODBC calls | ❌ Obsolete |
-| Type 2 | Native API Driver | Uses native database client libraries | ❌ Rarely used |
-| Type 3 | Network Protocol Driver | Sends to middleware server | ❌ Rare |
-| **Type 4** | **Thin Driver (Pure Java)** | Directly talks to database over network | ✅ **Used today** |
+| Type 1 | JDBC-ODBC Bridge | Converts JDBC calls to ODBC calls |  Obsolete |
+| Type 2 | Native API Driver | Uses native database client libraries |  Rarely used |
+| Type 3 | Network Protocol Driver | Sends to middleware server |  Rare |
+| **Type 4** | **Thin Driver (Pure Java)** | Directly talks to database over network |  **Used today** |
 
 **Type 4 (Thin Driver)** is what everyone uses. For MySQL, it's the **MySQL Connector/J** JAR file.
 
@@ -97,7 +97,7 @@ Or download the JAR from [dev.mysql.com](https://dev.mysql.com/downloads/connect
 ### Core JDBC Classes
 
 #### 1. `DriverManager`
-The entry point — used to get a `Connection` to the database.
+The entry point - used to get a `Connection` to the database.
 ```java
 Connection conn = DriverManager.getConnection(url, username, password);
 ```
@@ -148,7 +148,7 @@ while (rs.next()) {  // Move to next row; returns false when no more rows
 
 ---
 
-### Statement vs PreparedStatement — SQL Injection!
+### Statement vs PreparedStatement - SQL Injection!
 
 **The danger with `Statement`:**
 
@@ -175,15 +175,15 @@ ResultSet rs = ps.executeQuery();
 ```
 
 **Why PreparedStatement is better:**
-1. **Security** — Prevents SQL injection (parameters are sanitized)
-2. **Performance** — SQL is compiled once, parameters can change (for repeated queries)
-3. **Readability** — Cleaner code with placeholders instead of string concatenation
+1. **Security** - Prevents SQL injection (parameters are sanitized)
+2. **Performance** - SQL is compiled once, parameters can change (for repeated queries)
+3. **Readability** - Cleaner code with placeholders instead of string concatenation
 
 **Rule: ALWAYS use PreparedStatement when dealing with user input or dynamic values.**
 
 ---
 
-### Closing Resources — Try-With-Resources
+### Closing Resources - Try-With-Resources
 
 Database connections are expensive resources. If you don't close them, you'll get connection leaks and your database will eventually refuse new connections.
 
@@ -205,7 +205,7 @@ try {
 }
 ```
 
-**Modern way (try-with-resources — RECOMMENDED):**
+**Modern way (try-with-resources - RECOMMENDED):**
 ```java
 // Resources are closed automatically when the try block exits!
 try (Connection conn = DriverManager.getConnection(url, user, pass);
@@ -215,7 +215,7 @@ try (Connection conn = DriverManager.getConnection(url, user, pass);
 } catch (SQLException e) {
     e.printStackTrace();
 }
-// conn, ps, rs are all closed automatically — even if exception occurs
+// conn, ps, rs are all closed automatically - even if exception occurs
 ```
 
 ---
@@ -248,9 +248,9 @@ JDBC is like a **universal adapter plug**.
 
 Imagine you have a laptop charger (your Java code) that works with one plug type. If you travel to a different country (use a different database), the socket shape is different (MySQL vs Oracle vs PostgreSQL).
 
-**JDBC** is the universal adapter in between — your charger (Java code) always connects to JDBC, and JDBC has adapters (drivers) for every socket type (database). You don't change your charger; you just swap the adapter.
+**JDBC** is the universal adapter in between - your charger (Java code) always connects to JDBC, and JDBC has adapters (drivers) for every socket type (database). You don't change your charger; you just swap the adapter.
 
-**PreparedStatement** is like a **form with labeled fields** — "Name: _____, Age: _____". No matter what the user writes in those fields, it's treated as data, not instructions. Without it (using Statement), it's like letting users write directly on the contract — they could insert clauses that change the whole meaning!
+**PreparedStatement** is like a **form with labeled fields** - "Name: _____, Age: _____". No matter what the user writes in those fields, it's treated as data, not instructions. Without it (using Statement), it's like letting users write directly on the contract - they could insert clauses that change the whole meaning!
 
 ---
 
@@ -387,7 +387,7 @@ public class StudentJdbcExample {
         }
     }
 
-    // ===== MAIN METHOD — Test all operations =====
+    // ===== MAIN METHOD - Test all operations =====
     public static void main(String[] args) {
         try {
             // 1. Display all students
@@ -457,53 +457,53 @@ Deleted student with ID: 4
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Using `Statement` with user-provided input → ✅ **Fix**: Always use `PreparedStatement` with `?` placeholders for any dynamic values — this prevents SQL injection
-- ❌ **Mistake**: Not closing `Connection`, `Statement`, `ResultSet` → ✅ **Fix**: Always use try-with-resources (`try(Connection c = ...) {}`) to auto-close resources
-- ❌ **Mistake**: Opening a new connection for every database operation → ✅ **Fix**: Use a Connection Pool (like HikariCP) to reuse connections — Spring Boot uses HikariCP by default
-- ❌ **Mistake**: Hardcoding database credentials in Java code → ✅ **Fix**: Use properties files, environment variables, or `application.properties` for credentials
-- ❌ **Mistake**: Not handling `SQLException` → ✅ **Fix**: Always catch and properly log/handle `SQLException`
+- **Mistake**: Using `Statement` with user-provided input →  **Fix**: Always use `PreparedStatement` with `?` placeholders for any dynamic values - this prevents SQL injection
+- **Mistake**: Not closing `Connection`, `Statement`, `ResultSet` →  **Fix**: Always use try-with-resources (`try(Connection c = ...) {}`) to auto-close resources
+- **Mistake**: Opening a new connection for every database operation →  **Fix**: Use a Connection Pool (like HikariCP) to reuse connections - Spring Boot uses HikariCP by default
+- **Mistake**: Hardcoding database credentials in Java code →  **Fix**: Use properties files, environment variables, or `application.properties` for credentials
+- **Mistake**: Not handling `SQLException` →  **Fix**: Always catch and properly log/handle `SQLException`
 
 ---
 
 ## Best Practices
 
-- Always use `PreparedStatement` — never `Statement` for user input
+- Always use `PreparedStatement` - never `Statement` for user input
 - Always use **try-with-resources** to ensure connections are closed
-- Use a **Connection Pool** (HikariCP, Apache DBCP) in production — don't open new connections every request
-- Keep SQL queries in **constants** or a separate configuration — don't scatter SQL strings everywhere
-- For complex apps, use **Spring Data JPA** or **MyBatis** instead of raw JDBC — they handle connection management for you
+- Use a **Connection Pool** (HikariCP, Apache DBCP) in production - don't open new connections every request
+- Keep SQL queries in **constants** or a separate configuration - don't scatter SQL strings everywhere
+- For complex apps, use **Spring Data JPA** or **MyBatis** instead of raw JDBC - they handle connection management for you
 - Always use **transactions** for operations that should either all succeed or all fail
 
 ---
 
 ## Interview Questions
 
-**Q: What is JDBC and what are its core components?**  
+**Q: What is JDBC and what are its core components?**
 A: JDBC (Java Database Connectivity) is the standard Java API for connecting to relational databases. Core components are: `DriverManager` (gets connections), `Connection` (represents a DB connection), `Statement`/`PreparedStatement` (executes SQL), and `ResultSet` (holds query results). It provides a database-independent interface so the same Java code works with any JDBC-compliant database.
 
-**Q: What is the difference between Statement and PreparedStatement?**  
-A: `Statement` executes SQL as a plain string — dangerous with user input because it's vulnerable to SQL injection. `PreparedStatement` uses parameterized queries with `?` placeholders — parameters are automatically escaped, preventing SQL injection. PreparedStatement is also more efficient for repeated queries as it's pre-compiled. You should always use PreparedStatement for any query involving user input.
+**Q: What is the difference between Statement and PreparedStatement?**
+A: `Statement` executes SQL as a plain string - dangerous with user input because it's vulnerable to SQL injection. `PreparedStatement` uses parameterized queries with `?` placeholders - parameters are automatically escaped, preventing SQL injection. PreparedStatement is also more efficient for repeated queries as it's pre-compiled. You should always use PreparedStatement for any query involving user input.
 
-**Q: What is SQL injection and how does PreparedStatement prevent it?**  
-A: SQL injection is an attack where malicious input alters the SQL query structure (e.g., inputting `' OR '1'='1` to bypass authentication). PreparedStatement prevents this by separating SQL code from data — the `?` placeholders are never interpreted as SQL code; they're always treated as data values. The database driver escapes the values before including them in the query.
+**Q: What is SQL injection and how does PreparedStatement prevent it?**
+A: SQL injection is an attack where malicious input alters the SQL query structure (e.g., inputting `' OR '1'='1` to bypass authentication). PreparedStatement prevents this by separating SQL code from data - the `?` placeholders are never interpreted as SQL code; they're always treated as data values. The database driver escapes the values before including them in the query.
 
-**Q: Why should you use try-with-resources for JDBC?**  
-A: Database connections, statements, and result sets implement `AutoCloseable`. Using try-with-resources ensures they are closed automatically when the block exits — even if an exception occurs. Without this, if an exception is thrown before `close()` is called, you get connection leaks that eventually exhaust the connection pool.
+**Q: Why should you use try-with-resources for JDBC?**
+A: Database connections, statements, and result sets implement `AutoCloseable`. Using try-with-resources ensures they are closed automatically when the block exits - even if an exception occurs. Without this, if an exception is thrown before `close()` is called, you get connection leaks that eventually exhaust the connection pool.
 
-**Q: What is a Connection Pool and why is it needed?**  
-A: Creating a new database connection is expensive (network handshake, authentication, resource allocation — can take 100ms+). A Connection Pool maintains a set of pre-created, reusable connections. When your code needs a connection, it borrows one from the pool; when done, it returns it. This dramatically improves performance. HikariCP is the most popular connection pool, used by Spring Boot by default.
+**Q: What is a Connection Pool and why is it needed?**
+A: Creating a new database connection is expensive (network handshake, authentication, resource allocation - can take 100ms+). A Connection Pool maintains a set of pre-created, reusable connections. When your code needs a connection, it borrows one from the pool; when done, it returns it. This dramatically improves performance. HikariCP is the most popular connection pool, used by Spring Boot by default.
 
 ---
 
 ## Quick Revision
 
-✔ JDBC = Java API for database connectivity; uses drivers to talk to specific databases  
-✔ JDBC Driver Type 4 (Pure Java/Thin) is what everyone uses today  
-✔ `DriverManager.getConnection(url, user, pass)` → opens a DB connection  
-✔ `Statement` for static SQL, `PreparedStatement` for dynamic/user-input SQL  
-✔ `ResultSet` → holds SELECT results; iterate with `while(rs.next())`  
-✔ `PreparedStatement` + `?` parameters = SQL injection prevention  
-✔ Always use try-with-resources to auto-close Connection, Statement, ResultSet  
+ JDBC = Java API for database connectivity; uses drivers to talk to specific databases
+ JDBC Driver Type 4 (Pure Java/Thin) is what everyone uses today
+ `DriverManager.getConnection(url, user, pass)` → opens a DB connection
+ `Statement` for static SQL, `PreparedStatement` for dynamic/user-input SQL
+ `ResultSet` → holds SELECT results; iterate with `while(rs.next())`
+ `PreparedStatement` + `?` parameters = SQL injection prevention
+ Always use try-with-resources to auto-close Connection, Statement, ResultSet
 
 ---
 
@@ -518,4 +518,4 @@ A: Creating a new database connection is expensive (network handshake, authentic
 
 ## Next Section
 
-**Interview Preparation — Top 100 Java Interview Questions**
+**Interview Preparation - Top 100 Java Interview Questions**

@@ -14,7 +14,7 @@ keywords:
 
 # Custom Exceptions
 
-> **Reading Time:** 10 Minutes  
+> **Reading Time:** 10 Minutes
 > **Difficulty:** Beginner
 
 ---
@@ -37,7 +37,7 @@ Java allows you to create your own **custom exception classes** for business-spe
 
 ## Prerequisites
 
-- Exception Handling basics — try, catch, finally (Lesson 01)
+- Exception Handling basics - try, catch, finally (Lesson 01)
 - Java classes and inheritance
 
 ---
@@ -46,16 +46,16 @@ Java allows you to create your own **custom exception classes** for business-spe
 
 ### Why Create Custom Exceptions?
 
-Java has many built-in exceptions — `NullPointerException`, `IllegalArgumentException`, `IOException`, etc. But sometimes none of them describe your specific business problem clearly.
+Java has many built-in exceptions - `NullPointerException`, `IllegalArgumentException`, `IOException`, etc. But sometimes none of them describe your specific business problem clearly.
 
 Consider a banking application. When someone tries to withdraw more than their balance, you could throw:
-- `RuntimeException("Insufficient funds")` — works, but generic
-- `InsufficientFundsException("Balance: 500, Attempted: 1000")` — specific, meaningful, professional
+- `RuntimeException("Insufficient funds")` - works, but generic
+- `InsufficientFundsException("Balance: 500, Attempted: 1000")` - specific, meaningful, professional
 
 Custom exceptions make your code:
-- **Self-documenting** — the exception name tells you exactly what went wrong
-- **Easier to catch** — callers can catch your specific exception separately from others
-- **Better for logging and debugging** — more context is available
+- **Self-documenting** - the exception name tells you exactly what went wrong
+- **Easier to catch** - callers can catch your specific exception separately from others
+- **Better for logging and debugging** - more context is available
 
 ---
 
@@ -72,12 +72,12 @@ When creating a custom exception, you must extend either `Exception` or `Runtime
 - Good for programming errors or conditions that are unlikely to be recoverable
 
 ```java
-// Checked — caller MUST handle this
+// Checked - caller MUST handle this
 public class InvalidAgeException extends Exception {
     // ...
 }
 
-// Unchecked — caller doesn't have to handle this
+// Unchecked - caller doesn't have to handle this
 public class InvalidAgeException extends RuntimeException {
     // ...
 }
@@ -128,7 +128,7 @@ Key points:
 
 ### try-with-resources
 
-`try-with-resources` is a special syntax introduced in Java 7 that automatically closes resources (like files, database connections) when the try block ends — even if an exception occurs.
+`try-with-resources` is a special syntax introduced in Java 7 that automatically closes resources (like files, database connections) when the try block ends - even if an exception occurs.
 
 To use try-with-resources, the resource class must implement the `AutoCloseable` interface (which has a single `close()` method). All standard I/O classes already implement this.
 
@@ -141,7 +141,7 @@ try (ResourceType resource = new ResourceType()) {
 // resource.close() is called automatically here
 ```
 
-Without try-with-resources, you would need a `finally` block to close the resource — and forgetting to do so causes **resource leaks**.
+Without try-with-resources, you would need a `finally` block to close the resource - and forgetting to do so causes **resource leaks**.
 
 ---
 
@@ -150,7 +150,7 @@ Without try-with-resources, you would need a `finally` block to close the resour
 A well-written custom exception typically has:
 1. A **no-argument constructor** (with a default message)
 2. A **message constructor** (takes a `String` message)
-3. A **cause constructor** (takes another exception as the root cause — useful for wrapping)
+3. A **cause constructor** (takes another exception as the root cause - useful for wrapping)
 
 ```java
 public class MyException extends Exception {
@@ -174,7 +174,7 @@ public class MyException extends Exception {
 
 Imagine a hospital receptionist checking patient ages before allowing blood donation. The hospital has a rule: donors must be between 18 and 65.
 
-Java's built-in `IllegalArgumentException` would be like a generic rejection stamp that says "INVALID". A custom `InvalidDonorAgeException` is like a specific rejection letter that says "Rejected: donor age 15 is below minimum age of 18". 
+Java's built-in `IllegalArgumentException` would be like a generic rejection stamp that says "INVALID". A custom `InvalidDonorAgeException` is like a specific rejection letter that says "Rejected: donor age 15 is below minimum age of 18".
 
 The second is much clearer for the patient (caller) to understand and respond to appropriately. Custom exceptions are about **clarity and communication**.
 
@@ -295,7 +295,7 @@ public class TryWithResourcesDemo {
 
         System.out.println("\n--- Multiple resources ---");
 
-        // Multiple resources — closed in REVERSE order
+        // Multiple resources - closed in REVERSE order
         try (DatabaseConnection conn1 = new DatabaseConnection("db1");
              DatabaseConnection conn2 = new DatabaseConnection("db2")) {
             conn1.query("SELECT * FROM orders");
@@ -327,7 +327,7 @@ Closing connection to: db1
 ### Example 3: Unchecked Custom Exception
 
 ```java
-// Unchecked — extends RuntimeException (no 'throws' needed)
+// Unchecked - extends RuntimeException (no 'throws' needed)
 class InsufficientFundsException extends RuntimeException {
 
     private double balance;
@@ -368,7 +368,7 @@ public class BankDemo {
 
         try {
             account.withdraw(200.00);  // OK
-            account.withdraw(400.00);  // Fails — only 300 left
+            account.withdraw(400.00);  // Fails - only 300 left
         } catch (InsufficientFundsException e) {
             System.out.println("Transaction failed: " + e.getMessage());
             System.out.printf("Your balance is: %.2f%n", e.getBalance());
@@ -388,10 +388,10 @@ Your balance is: 300.00
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Confusing `throw` and `throws` → ✅ **Fix**: `throw` (no 's') goes INSIDE a method to trigger; `throws` goes on the method signature to declare
-- ❌ **Mistake**: Not calling `super(message)` in the custom exception constructor → ✅ **Fix**: Always call `super(message)` so `getMessage()` works correctly
-- ❌ **Mistake**: Extending `Exception` when `RuntimeException` is more appropriate → ✅ **Fix**: Use `RuntimeException` for programming errors; `Exception` for conditions the caller should explicitly handle
-- ❌ **Mistake**: Forgetting to close resources in finally blocks → ✅ **Fix**: Use try-with-resources for anything that implements `AutoCloseable`
+- **Mistake**: Confusing `throw` and `throws` →  **Fix**: `throw` (no 's') goes INSIDE a method to trigger; `throws` goes on the method signature to declare
+- **Mistake**: Not calling `super(message)` in the custom exception constructor →  **Fix**: Always call `super(message)` so `getMessage()` works correctly
+- **Mistake**: Extending `Exception` when `RuntimeException` is more appropriate →  **Fix**: Use `RuntimeException` for programming errors; `Exception` for conditions the caller should explicitly handle
+- **Mistake**: Forgetting to close resources in finally blocks →  **Fix**: Use try-with-resources for anything that implements `AutoCloseable`
 
 ---
 
@@ -407,27 +407,27 @@ Your balance is: 300.00
 
 ## Interview Questions
 
-**Q: What is the difference between `throw` and `throws`?**  
+**Q: What is the difference between `throw` and `throws`?**
 A: `throw` is a statement inside a method body used to actually throw an exception object: `throw new MyException()`. `throws` is a keyword in the method signature that declares that the method might throw a checked exception, warning callers to handle it: `public void foo() throws MyException`.
 
-**Q: When should you extend Exception vs RuntimeException for a custom exception?**  
-A: Extend `Exception` (checked) when the caller is expected to handle the condition — like invalid user input or a business rule violation. Extend `RuntimeException` (unchecked) for programming errors or conditions that most callers cannot reasonably recover from. In modern Java, many prefer unchecked custom exceptions to avoid forcing callers to add boilerplate try-catch code.
+**Q: When should you extend Exception vs RuntimeException for a custom exception?**
+A: Extend `Exception` (checked) when the caller is expected to handle the condition - like invalid user input or a business rule violation. Extend `RuntimeException` (unchecked) for programming errors or conditions that most callers cannot reasonably recover from. In modern Java, many prefer unchecked custom exceptions to avoid forcing callers to add boilerplate try-catch code.
 
-**Q: What is try-with-resources and why is it important?**  
+**Q: What is try-with-resources and why is it important?**
 A: `try-with-resources` (Java 7+) automatically calls `close()` on any `AutoCloseable` resource declared in the try parentheses, even if an exception is thrown. This prevents resource leaks (file handles left open, database connections not released) which were a common bug when developers forgot to close resources in `finally` blocks.
 
-**Q: Can you have a custom exception with additional fields?**  
-A: Yes. Since a custom exception is just a Java class, you can add any fields, constructors, and methods you want. This is useful for storing context like an error code, a balance amount, or a user ID — information the catch block might need to handle the error appropriately.
+**Q: Can you have a custom exception with additional fields?**
+A: Yes. Since a custom exception is just a Java class, you can add any fields, constructors, and methods you want. This is useful for storing context like an error code, a balance amount, or a user ID - information the catch block might need to handle the error appropriately.
 
 ---
 
 ## Quick Revision
 
-✔ Custom exceptions extend `Exception` (checked) or `RuntimeException` (unchecked)  
-✔ `throw` — fires the exception; `throws` — declares it in the method signature  
-✔ Always call `super(message)` in custom exception constructors  
-✔ try-with-resources auto-closes `AutoCloseable` resources — no more leaks  
-✔ Name exceptions clearly to make code self-documenting  
+ Custom exceptions extend `Exception` (checked) or `RuntimeException` (unchecked)
+ `throw` - fires the exception; `throws` - declares it in the method signature
+ Always call `super(message)` in custom exception constructors
+ try-with-resources auto-closes `AutoCloseable` resources - no more leaks
+ Name exceptions clearly to make code self-documenting
 
 ---
 
@@ -435,7 +435,7 @@ A: Yes. Since a custom exception is just a Java class, you can add any fields, c
 
 - Exception Handling (Lesson 01)
 - File Handling (heavy use of exceptions)
-- Java Interface — AutoCloseable
+- Java Interface - AutoCloseable
 
 ---
 

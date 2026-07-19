@@ -14,14 +14,14 @@ keywords:
 
 # Inheritance
 
-> **Reading Time:** 10 Minutes  
+> **Reading Time:** 10 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-**Inheritance** is one of the four pillars of OOP. It lets a new class (child) automatically get all the fields and methods of an existing class (parent), and then add or change things on top. It's the ultimate code reuse mechanism — write something once in the parent, and all children get it for free.
+**Inheritance** is one of the four pillars of OOP. It lets a new class (child) automatically get all the fields and methods of an existing class (parent), and then add or change things on top. It's the ultimate code reuse mechanism - write something once in the parent, and all children get it for free.
 
 ---
 
@@ -87,9 +87,9 @@ class Dog extends Animal {  // Child class (subclass)
 ### The IS-A Relationship
 
 Inheritance models an **IS-A** relationship:
-- A Dog IS-A Animal ✅
-- A GoldenRetriever IS-A Dog ✅
-- A Car IS-A Animal ❌ (doesn't make sense — don't extend it!)
+- A Dog IS-A Animal
+- A GoldenRetriever IS-A Dog
+- A Car IS-A Animal  (doesn't make sense - don't extend it!)
 
 The rule: only use inheritance when the child truly "IS A" more specific version of the parent.
 
@@ -110,11 +110,11 @@ The rule: only use inheritance when the child truly "IS A" more specific version
 
 ### Single Inheritance in Java
 
-Java supports **single inheritance** — a class can extend only ONE parent class. This avoids the "diamond problem" seen in languages like C++.
+Java supports **single inheritance** - a class can extend only ONE parent class. This avoids the "diamond problem" seen in languages like C++.
 
 ```java
-class A extends B, C { } // COMPILE ERROR — not allowed in Java!
-class A extends B { }    // OK — single inheritance only
+class A extends B, C { } // COMPILE ERROR - not allowed in Java!
+class A extends B { }    // OK - single inheritance only
 ```
 
 However, a class can implement multiple **interfaces** (covered in Lesson 10).
@@ -145,9 +145,9 @@ In Java, every class automatically extends `Object` (from `java.lang`) if no par
 
 Think of **family inheritance**.
 
-Your grandfather established a business. Your parent inherited the business (and all its assets). You inherit from your parent — getting the business, the assets, AND anything new your parent added. Each generation adds their own thing on top of what they inherited.
+Your grandfather established a business. Your parent inherited the business (and all its assets). You inherit from your parent - getting the business, the assets, AND anything new your parent added. Each generation adds their own thing on top of what they inherited.
 
-In Java, that's exactly how class inheritance works — each child gets everything above it in the family tree, and adds its own specialization.
+In Java, that's exactly how class inheritance works - each child gets everything above it in the family tree, and adds its own specialization.
 
 ---
 
@@ -205,7 +205,7 @@ class GoldenRetriever extends Dog {
     }
 
     void swim() {
-        System.out.println(name + " is swimming — Golden Retrievers love water!");
+        System.out.println(name + " is swimming - Golden Retrievers love water!");
     }
 
     @Override
@@ -242,7 +242,7 @@ Buddy is eating.
 Buddy is breathing.
 Buddy says: Woof! Woof!
 Buddy fetched the ball!
-Buddy is swimming — Golden Retrievers love water!
+Buddy is swimming - Golden Retrievers love water!
 Name: Buddy, Age: 3
 Breed: Golden Retriever, Fur: Golden
 ```
@@ -251,42 +251,42 @@ Breed: Golden Retriever, Fur: Golden
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Extending a class just to reuse code when there's no real IS-A relationship → ✅ **Fix**: Only extend when the child truly IS-A type of the parent. Use composition (has-a) otherwise.
-- ❌ **Mistake**: Forgetting to call `super(...)` in the child constructor → ✅ **Fix**: If the parent has a parameterized constructor, the child MUST call `super(...)` as the first statement.
-- ❌ **Mistake**: Trying to extend multiple classes → ✅ **Fix**: Java only allows single inheritance. Use interfaces for multiple type contracts.
+- **Mistake**: Extending a class just to reuse code when there's no real IS-A relationship →  **Fix**: Only extend when the child truly IS-A type of the parent. Use composition (has-a) otherwise.
+- **Mistake**: Forgetting to call `super(...)` in the child constructor →  **Fix**: If the parent has a parameterized constructor, the child MUST call `super(...)` as the first statement.
+- **Mistake**: Trying to extend multiple classes →  **Fix**: Java only allows single inheritance. Use interfaces for multiple type contracts.
 
 ---
 
 ## Best Practices
 
 - Use inheritance only for true IS-A relationships (a `Dog` IS-A `Animal`)
-- Prefer shallow inheritance hierarchies — deep chains become hard to follow
+- Prefer shallow inheritance hierarchies - deep chains become hard to follow
 - If you find yourself duplicating code across unrelated classes, that's when inheritance (or composition) helps
-- Use `@Override` annotation when overriding methods — it helps the compiler catch errors
+- Use `@Override` annotation when overriding methods - it helps the compiler catch errors
 
 ---
 
 ## Interview Questions
 
-**Q: What is inheritance in Java?**  
+**Q: What is inheritance in Java?**
 A: Inheritance is an OOP mechanism where a child class (subclass) acquires the fields and methods of a parent class (superclass) using the `extends` keyword. It enables code reuse and represents an IS-A relationship.
 
-**Q: Does Java support multiple inheritance?**  
-A: Java does NOT support multiple inheritance through classes (a class can only extend one class). This avoids the "diamond problem." However, Java supports multiple inheritance through interfaces — a class can implement multiple interfaces.
+**Q: Does Java support multiple inheritance?**
+A: Java does NOT support multiple inheritance through classes (a class can only extend one class). This avoids the "diamond problem." However, Java supports multiple inheritance through interfaces - a class can implement multiple interfaces.
 
-**Q: What is the difference between IS-A and HAS-A relationships?**  
-A: IS-A (inheritance): Dog IS-A Animal — `class Dog extends Animal`. HAS-A (composition): Car HAS-A Engine — `class Car { Engine engine; }`. IS-A is implemented through inheritance; HAS-A is implemented by making one class a field of another.
+**Q: What is the difference between IS-A and HAS-A relationships?**
+A: IS-A (inheritance): Dog IS-A Animal - `class Dog extends Animal`. HAS-A (composition): Car HAS-A Engine - `class Car { Engine engine; }`. IS-A is implemented through inheritance; HAS-A is implemented by making one class a field of another.
 
 ---
 
 ## Quick Revision
 
-✔ Inheritance: child class gets all public/protected fields and methods from parent  
-✔ Use `extends` keyword — only one class allowed (single inheritance)  
-✔ Models IS-A relationship: Dog IS-A Animal  
-✔ Constructors are NOT inherited — use `super()` to call parent constructor  
-✔ Multi-level inheritance is allowed: `A → B → C`  
-✔ All Java classes implicitly extend `Object`  
+ Inheritance: child class gets all public/protected fields and methods from parent
+ Use `extends` keyword - only one class allowed (single inheritance)
+ Models IS-A relationship: Dog IS-A Animal
+ Constructors are NOT inherited - use `super()` to call parent constructor
+ Multi-level inheritance is allowed: `A → B → C`
+ All Java classes implicitly extend `Object`
 
 ---
 

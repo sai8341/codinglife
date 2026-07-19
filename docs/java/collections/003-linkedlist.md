@@ -1,7 +1,7 @@
 ---
 id: linkedlist
 title: LinkedList in Java
-description: Learn Java LinkedList — doubly-linked list, key methods, ArrayList vs LinkedList comparison, and Queue operations.
+description: Learn Java LinkedList - doubly-linked list, key methods, ArrayList vs LinkedList comparison, and Queue operations.
 sidebar_position: 3
 keywords:
   - Java
@@ -14,7 +14,7 @@ keywords:
 
 # LinkedList in Java
 
-> **Reading Time:** 10 Minutes  
+> **Reading Time:** 10 Minutes
 > **Difficulty:** Beginner
 
 ---
@@ -59,9 +59,9 @@ HEAD                                          TAIL
 [null | "Alice" | ●]→[● | "Bob" | ●]→[● | "Charlie" | null]
 ```
 
-To add a new node at the beginning: just update the head pointer and link the new node to the old head. No shifting of other elements required — O(1).
+To add a new node at the beginning: just update the head pointer and link the new node to the old head. No shifting of other elements required - O(1).
 
-To access element at index 5: Start from head and follow `next` pointers 5 times — O(n).
+To access element at index 5: Start from head and follow `next` pointers 5 times - O(n).
 
 ---
 
@@ -70,10 +70,10 @@ To access element at index 5: Start from head and follow `next` pointers 5 times
 | Feature | ArrayList | LinkedList |
 |---|---|---|
 | Internal structure | Dynamic array | Doubly-linked list |
-| `get(index)` — Random access | ⚡ O(1) | 🐢 O(n) |
+| `get(index)` - Random access |  O(1) |  O(n) |
 | `add(end)` | O(1) amortized | O(1) |
-| `add(beginning/middle)` | 🐢 O(n) shifting | ⚡ O(1) at known node |
-| `remove(beginning/middle)` | 🐢 O(n) shifting | ⚡ O(1) at known node |
+| `add(beginning/middle)` |  O(n) shifting |  O(1) at known node |
+| `remove(beginning/middle)` |  O(n) shifting |  O(1) at known node |
 | Memory overhead | Low | Higher (next/prev pointers per node) |
 | Cache performance | Better (contiguous memory) | Worse (scattered in memory) |
 | Implements | List | List, Deque, Queue |
@@ -120,9 +120,9 @@ Returns (but does NOT remove) the last element.
 ### LinkedList as a Queue (FIFO)
 
 `LinkedList` implements the `Queue` interface. For Queue operations, use:
-- `offer(element)` — add to tail
-- `poll()` — remove from head (returns `null` if empty)
-- `peek()` — look at head without removing
+- `offer(element)` - add to tail
+- `poll()` - remove from head (returns `null` if empty)
+- `peek()` - look at head without removing
 
 This gives you FIFO (First In, First Out) behaviour.
 
@@ -131,8 +131,8 @@ This gives you FIFO (First In, First Out) behaviour.
 ### LinkedList as a Deque (Double-Ended Queue)
 
 `LinkedList` also implements `Deque` (Double-Ended Queue). A Deque allows adding and removing elements from BOTH ends efficiently. This is useful for:
-- Implementing stacks (LIFO) — add/remove from same end
-- Implementing queues (FIFO) — add to one end, remove from other
+- Implementing stacks (LIFO) - add/remove from same end
+- Implementing queues (FIFO) - add to one end, remove from other
 - Sliding window problems
 - Undo/redo functionality
 
@@ -145,7 +145,7 @@ Imagine a **train** where each carriage is a node:
 - Adding a new carriage at the **front** = just attach to the engine → instant (O(1))
 - Getting carriage number 50 = you have to walk through 50 carriages to find it → slow (O(n))
 
-`ArrayList` is more like a **numbered seat chart** on paper — you can instantly jump to seat 50 (O(1)), but inserting a new seat in the middle means renumbering everything after it (O(n)).
+`ArrayList` is more like a **numbered seat chart** on paper - you can instantly jump to seat 50 (O(1)), but inserting a new seat in the middle means renumbering everything after it (O(n)).
 
 ---
 
@@ -183,7 +183,7 @@ public class LinkedListDemo {
         System.out.println("Removed last: " + last);    // E
         System.out.println("Remaining: " + list);       // [B, C, D]
 
-        // Standard List access (slower — O(n))
+        // Standard List access (slower - O(n))
         System.out.println("Element at index 1: " + list.get(1)); // C
     }
 }
@@ -224,7 +224,7 @@ public class QueueDemo {
         System.out.println("Queue: " + serviceQueue);
         System.out.println("Queue size: " + serviceQueue.size());
 
-        // Serve customers (poll removes from head — FIFO)
+        // Serve customers (poll removes from head - FIFO)
         System.out.println("\nServing customers:");
         while (!serviceQueue.isEmpty()) {
             String customer = serviceQueue.poll();
@@ -269,7 +269,7 @@ import java.util.LinkedList;
 public class DequeDemo {
     public static void main(String[] args) {
 
-        // Browser history — recent pages at front
+        // Browser history - recent pages at front
         Deque<String> browserHistory = new LinkedList<>();
 
         browserHistory.addFirst("google.com");
@@ -286,7 +286,7 @@ public class DequeDemo {
         System.out.println("\nGoing back from: " + browserHistory.removeFirst());
         System.out.println("Current page: " + browserHistory.peekFirst());
 
-        // Using as Stack (LIFO) — push/pop at same end
+        // Using as Stack (LIFO) - push/pop at same end
         System.out.println("\n--- Using as Stack ---");
         Deque<String> stack = new LinkedList<>();
         stack.push("Item 1");  // push = addFirst
@@ -321,45 +321,45 @@ Stack after pop: [Item 2, Item 1]
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Using LinkedList when mostly doing `get(index)` → ✅ **Fix**: Use ArrayList — `get(index)` is O(1) for ArrayList but O(n) for LinkedList
-- ❌ **Mistake**: Calling `removeFirst()` on an empty LinkedList (throws `NoSuchElementException`) → ✅ **Fix**: Use `pollFirst()` which returns `null` instead
-- ❌ **Mistake**: Defaulting to LinkedList thinking it's always "better" than ArrayList → ✅ **Fix**: ArrayList is usually faster due to CPU cache; use LinkedList only for specific patterns
-- ❌ **Mistake**: Not using LinkedList as a Queue when you need FIFO → ✅ **Fix**: `LinkedList` implements `Queue` — use `offer()`/`poll()`/`peek()` for proper queue semantics
+- **Mistake**: Using LinkedList when mostly doing `get(index)` →  **Fix**: Use ArrayList - `get(index)` is O(1) for ArrayList but O(n) for LinkedList
+- **Mistake**: Calling `removeFirst()` on an empty LinkedList (throws `NoSuchElementException`) →  **Fix**: Use `pollFirst()` which returns `null` instead
+- **Mistake**: Defaulting to LinkedList thinking it's always "better" than ArrayList →  **Fix**: ArrayList is usually faster due to CPU cache; use LinkedList only for specific patterns
+- **Mistake**: Not using LinkedList as a Queue when you need FIFO →  **Fix**: `LinkedList` implements `Queue` - use `offer()`/`poll()`/`peek()` for proper queue semantics
 
 ---
 
 ## Best Practices
 
-- Use `Queue<T> queue = new LinkedList<>()` (not `LinkedList<T>`) when using for queue operations — program to interface
+- Use `Queue<T> queue = new LinkedList<>()` (not `LinkedList<T>`) when using for queue operations - program to interface
 - Use `pollFirst()` / `peekFirst()` (null-safe) over `removeFirst()` / `getFirst()` (exception-throwing) when list might be empty
-- Prefer `ArrayDeque` over `LinkedList` for pure stack/queue operations — it's faster (no node object overhead)
+- Prefer `ArrayDeque` over `LinkedList` for pure stack/queue operations - it's faster (no node object overhead)
 - Only use `LinkedList` when you're doing a mix of List, Queue, and Deque operations
 
 ---
 
 ## Interview Questions
 
-**Q: What is the difference between ArrayList and LinkedList?**  
-A: ArrayList uses a dynamic array — O(1) random access by index, but O(n) for insertions/deletions in the middle (due to shifting). LinkedList uses a doubly-linked list — O(n) for random access (must traverse), but O(1) for insertions/deletions at the head/tail or at a known node. ArrayList is generally faster for most use cases due to better CPU cache utilization.
+**Q: What is the difference between ArrayList and LinkedList?**
+A: ArrayList uses a dynamic array - O(1) random access by index, but O(n) for insertions/deletions in the middle (due to shifting). LinkedList uses a doubly-linked list - O(n) for random access (must traverse), but O(1) for insertions/deletions at the head/tail or at a known node. ArrayList is generally faster for most use cases due to better CPU cache utilization.
 
-**Q: What interfaces does LinkedList implement?**  
-A: LinkedList implements `List`, `Deque`, and `Queue` interfaces. This makes it versatile — it can be used as a list, a stack (via Deque), a queue (via Queue), or a double-ended queue (via Deque).
+**Q: What interfaces does LinkedList implement?**
+A: LinkedList implements `List`, `Deque`, and `Queue` interfaces. This makes it versatile - it can be used as a list, a stack (via Deque), a queue (via Queue), or a double-ended queue (via Deque).
 
-**Q: When would you choose LinkedList over ArrayList?**  
+**Q: When would you choose LinkedList over ArrayList?**
 A: Choose LinkedList when: (1) You frequently add/remove elements from the beginning (O(1) vs O(n) for ArrayList), (2) You need Queue or Deque operations, (3) You don't need frequent random access by index. In most other situations, ArrayList is preferable.
 
-**Q: What is the difference between `remove()` and `poll()` in LinkedList?**  
+**Q: What is the difference between `remove()` and `poll()` in LinkedList?**
 A: Both remove the head element. `remove()` and `removeFirst()` throw `NoSuchElementException` if the list is empty. `poll()` and `pollFirst()` return `null` if the list is empty. For safer code, prefer `poll()` when there's a chance the list could be empty.
 
 ---
 
 ## Quick Revision
 
-✔ LinkedList = doubly-linked nodes; each node has prev + data + next references  
-✔ O(1) add/remove at head/tail; O(n) random access by index  
-✔ Implements List + Deque + Queue — very versatile  
-✔ Use `offer()`/`poll()`/`peek()` for Queue operations (null-safe)  
-✔ Prefer `ArrayDeque` for pure stack/queue — LinkedList has more object overhead  
+ LinkedList = doubly-linked nodes; each node has prev + data + next references
+ O(1) add/remove at head/tail; O(n) random access by index
+ Implements List + Deque + Queue - very versatile
+ Use `offer()`/`poll()`/`peek()` for Queue operations (null-safe)
+ Prefer `ArrayDeque` for pure stack/queue - LinkedList has more object overhead
 
 ---
 

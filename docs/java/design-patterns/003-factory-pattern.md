@@ -1,7 +1,7 @@
 ---
 id: factory-pattern
 title: Factory Pattern
-description: Learn the Factory Method and Abstract Factory design patterns in Java — how to create objects without specifying the exact class, with a Shape factory and notification factory example.
+description: Learn the Factory Method and Abstract Factory design patterns in Java - how to create objects without specifying the exact class, with a Shape factory and notification factory example.
 sidebar_position: 3
 keywords:
   - Java
@@ -14,14 +14,14 @@ keywords:
 
 # Factory Pattern
 
-> **Reading Time:** 10 Minutes  
+> **Reading Time:** 10 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-The Factory pattern is a creational design pattern that provides a way to create objects without specifying their exact class. Instead of using `new SomeClass()` everywhere, you ask a "factory" to create the right object for you. This makes your code more flexible — you can add new types without changing the code that uses them.
+The Factory pattern is a creational design pattern that provides a way to create objects without specifying their exact class. Instead of using `new SomeClass()` everywhere, you ask a "factory" to create the right object for you. This makes your code more flexible - you can add new types without changing the code that uses them.
 
 ---
 
@@ -150,7 +150,7 @@ public class Triangle implements Shape {
 ```java
 public class ShapeFactory {
 
-    // The factory method — creates the right shape based on the type string
+    // The factory method - creates the right shape based on the type string
     public static Shape createShape(String type) {
         switch (type.toLowerCase()) {
             case "circle":
@@ -218,7 +218,7 @@ The client code (`FactoryDemo`) doesn't change at all! This is the **Open/Closed
 
 The Abstract Factory is like a "factory of factories." Instead of one factory creating one type of object, an Abstract Factory creates a **suite of related objects** that work together.
 
-**Real-world example**: A UI toolkit factory. A Windows factory creates Windows-style buttons and checkboxes. A Mac factory creates Mac-style buttons and checkboxes. The app asks the factory for a button — and gets the right style automatically.
+**Real-world example**: A UI toolkit factory. A Windows factory creates Windows-style buttons and checkboxes. A Mac factory creates Mac-style buttons and checkboxes. The app asks the factory for a button - and gets the right style automatically.
 
 ```java
 // Abstract products
@@ -316,14 +316,14 @@ app.renderUI();
 
 ## Real-World Analogy
 
-Think of a **car dealership** as a factory. You walk in and say "I want an SUV." You don't know or care which factory built it, what specific assembly line was used, or which workers assembled it. The dealership (factory) figures it out and hands you the right car. If the dealership adds a new car model, they just add it to their catalog — you don't change how you request a car.
+Think of a **car dealership** as a factory. You walk in and say "I want an SUV." You don't know or care which factory built it, what specific assembly line was used, or which workers assembled it. The dealership (factory) figures it out and hands you the right car. If the dealership adds a new car model, they just add it to their catalog - you don't change how you request a car.
 
 ---
 
 ## Code Example
 
 ```java
-// Notification Factory — full example
+// Notification Factory - full example
 interface Notification {
     void send(String message, String recipient);
     String getType();
@@ -389,9 +389,9 @@ public class FactoryPatternDemo {
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Returning concrete types from the factory instead of the interface → ✅ **Fix**: Always return the interface/abstract type (`Shape`, not `Circle`). This maintains the decoupling.
-- ❌ **Mistake**: Putting business logic inside factory methods → ✅ **Fix**: Factories should only create and configure objects, not process them.
-- ❌ **Mistake**: Using Factory for simple, stable object creation → ✅ **Fix**: If you only ever create one type with no variation, `new` is fine. Use Factory when the type varies.
+- **Mistake**: Returning concrete types from the factory instead of the interface →  **Fix**: Always return the interface/abstract type (`Shape`, not `Circle`). This maintains the decoupling.
+- **Mistake**: Putting business logic inside factory methods →  **Fix**: Factories should only create and configure objects, not process them.
+- **Mistake**: Using Factory for simple, stable object creation →  **Fix**: If you only ever create one type with no variation, `new` is fine. Use Factory when the type varies.
 
 ---
 
@@ -407,25 +407,25 @@ public class FactoryPatternDemo {
 
 ## Interview Questions
 
-**Q: What is the Factory Method pattern and why is it useful?**  
-A: The Factory Method pattern defines an interface for creating an object but lets a factory method decide which concrete class to instantiate. It's useful because it decouples object creation from usage — the client code works with the interface and doesn't need to know or import concrete classes. Adding new types only requires adding to the factory, not modifying client code.
+**Q: What is the Factory Method pattern and why is it useful?**
+A: The Factory Method pattern defines an interface for creating an object but lets a factory method decide which concrete class to instantiate. It's useful because it decouples object creation from usage - the client code works with the interface and doesn't need to know or import concrete classes. Adding new types only requires adding to the factory, not modifying client code.
 
-**Q: What is the difference between Factory Method and Abstract Factory?**  
+**Q: What is the difference between Factory Method and Abstract Factory?**
 A: Factory Method creates **one type of object** through a single factory method and is simpler. Abstract Factory creates **families of related objects** through multiple factory methods and ensures the created objects work together. Example: Factory Method creates a `Button`; Abstract Factory creates a `Button + Checkbox + Menu` that all have consistent Windows or Mac styling.
 
-**Q: Where is the Factory pattern used in the Java standard library?**  
+**Q: Where is the Factory pattern used in the Java standard library?**
 A: Many places: `Calendar.getInstance()` returns the right `Calendar` subclass for the locale. `NumberFormat.getInstance()` returns a locale-specific formatter. `java.util.Collections.singletonList()`, `List.of()`, `Map.of()` are factory methods. JDBC's `DriverManager.getConnection()` is a factory for database connections.
 
 ---
 
 ## Quick Revision
 
-✔ Factory pattern creates objects without specifying the exact class  
-✔ Client uses the interface, factory decides which concrete class to instantiate  
-✔ Adding new types: add to factory + new class; no change in client code  
-✔ Factory Method: one factory, one product type  
-✔ Abstract Factory: one factory, a family of related products  
-✔ Always return interface/abstract type from factory methods, not concrete types  
+ Factory pattern creates objects without specifying the exact class
+ Client uses the interface, factory decides which concrete class to instantiate
+ Adding new types: add to factory + new class; no change in client code
+ Factory Method: one factory, one product type
+ Abstract Factory: one factory, a family of related products
+ Always return interface/abstract type from factory methods, not concrete types
 
 ---
 
@@ -439,4 +439,4 @@ A: Many places: `Calendar.getInstance()` returns the right `Calendar` subclass f
 
 ## Next Lesson
 
-**Lesson 4 — Builder Pattern: Constructing Complex Objects Step by Step**
+**Lesson 4 - Builder Pattern: Constructing Complex Objects Step by Step**

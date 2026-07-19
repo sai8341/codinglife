@@ -13,14 +13,14 @@ keywords:
 
 # The var Keyword
 
-> **Reading Time:** 6 Minutes  
+> **Reading Time:** 6 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-Introduced in **Java 10**, the `var` keyword allows the compiler to **automatically infer** (figure out) the type of a local variable from its assigned value. Instead of writing `ArrayList<String> list = new ArrayList<>()`, you write `var list = new ArrayList<String>()`. The code becomes shorter, but the type safety remains exactly the same — `var` is NOT a dynamic type like JavaScript's `var`.
+Introduced in **Java 10**, the `var` keyword allows the compiler to **automatically infer** (figure out) the type of a local variable from its assigned value. Instead of writing `ArrayList<String> list = new ArrayList<>()`, you write `var list = new ArrayList<String>()`. The code becomes shorter, but the type safety remains exactly the same - `var` is NOT a dynamic type like JavaScript's `var`.
 
 ---
 
@@ -51,12 +51,12 @@ Introduced in **Java 10**, the `var` keyword allows the compiler to **automatica
 ArrayList<String> names = new ArrayList<String>();
 Map<String, List<Integer>> map = new HashMap<String, List<Integer>>();
 
-// With var — much shorter
+// With var - much shorter
 var names = new ArrayList<String>();
 var map = new HashMap<String, List<Integer>>();
 ```
 
-The type is inferred **at compile time** — this is NOT dynamic typing. The variable `names` is still `ArrayList<String>` after the compiler processes it. At runtime, there is zero difference.
+The type is inferred **at compile time** - this is NOT dynamic typing. The variable `names` is still `ArrayList<String>` after the compiler processes it. At runtime, there is zero difference.
 
 ---
 
@@ -71,54 +71,54 @@ var name = "Alice";   // inferred as String
 var list = new ArrayList<String>();  // inferred as ArrayList<String>
 ```
 
-The type is locked at the point of declaration — you can't reassign a `var` variable to a different type:
+The type is locked at the point of declaration - you can't reassign a `var` variable to a different type:
 
 ```java
 var count = 10;
-count = 20;       // ✅ OK — still int
-count = "hello";  // ❌ Compile error — can't assign String to int
+count = 20;       //  OK - still int
+count = "hello";  //  Compile error - can't assign String to int
 ```
 
 ---
 
 ### Rules for Using `var`
 
-**1. Only for local variables** — inside methods, constructors, or initialization blocks:
+**1. Only for local variables** - inside methods, constructors, or initialization blocks:
 ```java
-var x = 5; // ✅ inside method
+var x = 5; //  inside method
 ```
 
-**2. Must be initialized at declaration** — the compiler needs the right-hand side to infer type:
+**2. Must be initialized at declaration** - the compiler needs the right-hand side to infer type:
 ```java
-var x;       // ❌ Cannot infer type — no initializer
-var x = null; // ❌ Cannot infer type from null alone
+var x;       //  Cannot infer type - no initializer
+var x = null; //  Cannot infer type from null alone
 ```
 
 **3. Cannot be null without a cast**:
 ```java
-var x = (String) null; // ✅ inferred as String (rare use case)
+var x = (String) null; //  inferred as String (rare use case)
 ```
 
 **4. Cannot be used for method parameters**:
 ```java
-void process(var data) { } // ❌ NOT allowed
+void process(var data) { } //  NOT allowed
 ```
 
 **5. Cannot be used for fields (class-level variables)**:
 ```java
 class MyClass {
-    var count = 0; // ❌ NOT allowed for fields
+    var count = 0; //  NOT allowed for fields
 }
 ```
 
 **6. Cannot be used for return types**:
 ```java
-var getCount() { return 5; } // ❌ NOT allowed
+var getCount() { return 5; } //  NOT allowed
 ```
 
 **7. Cannot be used in lambda parameter types** (Java 11 allows it in certain cases):
 ```java
-Consumer<String> c = (var s) -> System.out.println(s); // ✅ Java 11+
+Consumer<String> c = (var s) -> System.out.println(s); //  Java 11+
 ```
 
 ---
@@ -139,10 +139,10 @@ Consumer<String> c = (var s) -> System.out.println(s); // ✅ Java 11+
 `var` works great with complex generic types:
 
 ```java
-// Old — verbose
+// Old - verbose
 Map<String, List<Integer>> studentScores = new HashMap<String, List<Integer>>();
 
-// With var — cleaner right side
+// With var - cleaner right side
 var studentScores = new HashMap<String, List<Integer>>();
 ```
 
@@ -150,30 +150,30 @@ Be careful: if you use the diamond operator `<>` with `var`, the compiler may in
 
 ```java
 var list = new ArrayList<>(); // inferred as ArrayList<Object>! Not ideal
-var list = new ArrayList<String>(); // ✅ inferred as ArrayList<String>
+var list = new ArrayList<String>(); //  inferred as ArrayList<String>
 ```
 
 ---
 
 ### When to Use `var`
 
-✅ **Use var when:**
+ **Use var when:**
 - The type is obvious from the right-hand side: `var name = "Alice"`
 - The type is very long and repetitive: `var map = new HashMap<String, List<String>>()`
 - In for-each loops: `for (var student : students)`
 - When using Builder pattern with long chains
 
-❌ **Avoid var when:**
-- The type isn't obvious: `var result = getValue()` — what does `getValue()` return?
-- It reduces readability: `var x = process(y, z)` — what type is x?
+ **Avoid var when:**
+- The type isn't obvious: `var result = getValue()` - what does `getValue()` return?
+- It reduces readability: `var x = process(y, z)` - what type is x?
 - The code is part of a public API (though var can't be used in public method signatures anyway)
-- For beginners learning type systems — explicit types are educational
+- For beginners learning type systems - explicit types are educational
 
 ---
 
 ## Real-World Analogy
 
-`var` is like saying "you know what I mean" to the compiler. Instead of saying "Give me a red, 2-door, manual transmission Honda Civic" every time, you point to one and say "give me one of those." The compiler knows exactly what you mean by looking at what you're pointing at — and it locks in that understanding permanently.
+`var` is like saying "you know what I mean" to the compiler. Instead of saying "Give me a red, 2-door, manual transmission Honda Civic" every time, you point to one and say "give me one of those." The compiler knows exactly what you mean by looking at what you're pointing at - and it locks in that understanding permanently.
 
 ---
 
@@ -281,19 +281,19 @@ Scanner ready
 
 ```java
 public class VarMistakes {
-    // var count = 0; // ❌ NOT allowed as class field
+    // var count = 0; //  NOT allowed as class field
 
     public static void main(String[] args) {
-        // ✅ Good — type is obvious
+        //  Good - type is obvious
         var message = "Hello World";
 
-        // ⚠️ Questionable — what type is result?
+        //  Questionable - what type is result?
         var result = compute(); // hard to tell without checking compute()
 
-        // ❌ This gives ArrayList<Object> — not what you probably want
+        //  This gives ArrayList<Object> - not what you probably want
         var list = new ArrayList<>(); // use ArrayList<String>() instead
 
-        // ✅ Better
+        //  Better
         var typedList = new ArrayList<String>();
         typedList.add("Java");
 
@@ -317,11 +317,11 @@ Hello World
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Using `var` without initialization: `var x;` → ✅ **Fix**: Always provide a value: `var x = 5;`
-- ❌ **Mistake**: Using `var x = null;` expecting type inference → ✅ **Fix**: Compiler can't infer type from null alone — use explicit type or cast: `var x = (String) null`
-- ❌ **Mistake**: Using `var` in method parameters or return types → ✅ **Fix**: `var` is only for local variables — not parameters, fields, or return types
-- ❌ **Mistake**: Using `var list = new ArrayList<>()` without specifying generic type → ✅ **Fix**: Use `var list = new ArrayList<String>()` so the inferred type is `ArrayList<String>` not `ArrayList<Object>`
-- ❌ **Mistake**: Overusing `var` and making code unreadable → ✅ **Fix**: If the type isn't obvious from the right-hand side, use an explicit type
+- **Mistake**: Using `var` without initialization: `var x;` →  **Fix**: Always provide a value: `var x = 5;`
+- **Mistake**: Using `var x = null;` expecting type inference →  **Fix**: Compiler can't infer type from null alone - use explicit type or cast: `var x = (String) null`
+- **Mistake**: Using `var` in method parameters or return types →  **Fix**: `var` is only for local variables - not parameters, fields, or return types
+- **Mistake**: Using `var list = new ArrayList<>()` without specifying generic type →  **Fix**: Use `var list = new ArrayList<String>()` so the inferred type is `ArrayList<String>` not `ArrayList<Object>`
+- **Mistake**: Overusing `var` and making code unreadable →  **Fix**: If the type isn't obvious from the right-hand side, use an explicit type
 
 ---
 
@@ -329,36 +329,36 @@ Hello World
 
 - Use `var` when the type is obvious and the right-hand side clearly shows what it is
 - Avoid `var` when the method/constructor name doesn't make the type obvious
-- Use `var` freely in for-each loops — it almost always improves readability
-- Don't use `var` for primitive types like `int`, `double` in simple cases — explicit types are fine and clear
+- Use `var` freely in for-each loops - it almost always improves readability
+- Don't use `var` for primitive types like `int`, `double` in simple cases - explicit types are fine and clear
 - Code reviews: if a teammate can't tell the type of a `var` variable in 2 seconds, use an explicit type
 
 ---
 
 ## Interview Questions
 
-**Q: What is `var` in Java 10?**  
-A: `var` is a reserved type name in Java 10 that enables local variable type inference. The compiler infers the variable's type from its initializer expression. It is not dynamic typing — the type is fixed at compile time.
+**Q: What is `var` in Java 10?**
+A: `var` is a reserved type name in Java 10 that enables local variable type inference. The compiler infers the variable's type from its initializer expression. It is not dynamic typing - the type is fixed at compile time.
 
-**Q: Where can `var` NOT be used?**  
+**Q: Where can `var` NOT be used?**
 A: `var` cannot be used for: class fields, method parameters, method return types, or variables without an initializer. It's only for local variables inside methods, constructors, and initializer blocks.
 
-**Q: What is the difference between Java's `var` and JavaScript's `var`?**  
-A: They are completely different. Java's `var` uses **compile-time type inference** — the type is determined by the compiler and is fixed. Once a `var` variable is declared as `int`, it stays `int`. JavaScript's `var` is truly dynamic — the same variable can hold different types at runtime.
+**Q: What is the difference between Java's `var` and JavaScript's `var`?**
+A: They are completely different. Java's `var` uses **compile-time type inference** - the type is determined by the compiler and is fixed. Once a `var` variable is declared as `int`, it stays `int`. JavaScript's `var` is truly dynamic - the same variable can hold different types at runtime.
 
-**Q: Can you use `var` with generics?**  
+**Q: Can you use `var` with generics?**
 A: Yes, but be careful. `var list = new ArrayList<String>()` correctly infers `ArrayList<String>`. But `var list = new ArrayList<>()` infers `ArrayList<Object>` because the diamond operator alone doesn't specify the type.
 
 ---
 
 ## Quick Revision
 
-✔ `var` = local variable type inference — introduced in Java 10  
-✔ Compiler figures out type from right-hand side at compile time  
-✔ Type is locked — `var` is NOT dynamic typing  
-✔ Rules: only local variables, must be initialized, cannot be null alone  
-✔ Cannot use on fields, parameters, or return types  
-✔ Use when type is obvious; avoid when type is unclear from context  
+ `var` = local variable type inference - introduced in Java 10
+ Compiler figures out type from right-hand side at compile time
+ Type is locked - `var` is NOT dynamic typing
+ Rules: only local variables, must be initialized, cannot be null alone
+ Cannot use on fields, parameters, or return types
+ Use when type is obvious; avoid when type is unclear from context
 
 ---
 
@@ -373,4 +373,4 @@ A: Yes, but be careful. `var list = new ArrayList<String>()` correctly infers `A
 
 ## Next Lesson
 
-**Lesson 9 — Records**
+**Lesson 9 - Records**

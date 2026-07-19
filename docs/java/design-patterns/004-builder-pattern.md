@@ -1,7 +1,7 @@
 ---
 id: builder-pattern
 title: Builder Pattern
-description: Learn the Builder design pattern in Java — constructing complex objects step by step using an inner static Builder class, with optional fields, method chaining, and a mention of Lombok @Builder.
+description: Learn the Builder design pattern in Java - constructing complex objects step by step using an inner static Builder class, with optional fields, method chaining, and a mention of Lombok @Builder.
 sidebar_position: 4
 keywords:
   - Java
@@ -14,7 +14,7 @@ keywords:
 
 # Builder Pattern
 
-> **Reading Time:** 10 Minutes  
+> **Reading Time:** 10 Minutes
 > **Difficulty:** Beginner
 
 ---
@@ -46,7 +46,7 @@ The Builder pattern is a creational design pattern that lets you construct compl
 
 ### The Problem: Constructor with Too Many Parameters
 
-Suppose you're creating a `Person` object with many fields — some required, some optional:
+Suppose you're creating a `Person` object with many fields - some required, some optional:
 
 ```java
 // This constructor is a nightmare
@@ -107,7 +107,7 @@ The Builder pattern solves all of this elegantly.
 
 ```java
 public class Person {
-    // All fields are final — Person is immutable once built
+    // All fields are final - Person is immutable once built
     private final String firstName;   // required
     private final String lastName;    // required
     private final int age;            // required
@@ -117,7 +117,7 @@ public class Person {
     private final String city;        // optional
     private final String country;     // optional
 
-    // Private constructor — only Builder can create Person
+    // Private constructor - only Builder can create Person
     private Person(Builder builder) {
         this.firstName = builder.firstName;
         this.lastName = builder.lastName;
@@ -129,7 +129,7 @@ public class Person {
         this.country = builder.country;
     }
 
-    // Getters (no setters — immutable)
+    // Getters (no setters - immutable)
     public String getFirstName() { return firstName; }
     public String getLastName() { return lastName; }
     public int getAge() { return age; }
@@ -148,7 +148,7 @@ public class Person {
             "}";
     }
 
-    // Static factory method — entry point for the builder
+    // Static factory method - entry point for the builder
     public static Builder builder() {
         return new Builder();
     }
@@ -161,16 +161,16 @@ public class Person {
         private int age;
         private String email;
 
-        // Optional fields — initialized to null/defaults
+        // Optional fields - initialized to null/defaults
         private String phone;
         private String address;
         private String city;
         private String country;
 
-        // Private constructor — only accessible via Person.builder()
+        // Private constructor - only accessible via Person.builder()
         private Builder() {}
 
-        // Each setter returns 'this' (the Builder) — enables chaining
+        // Each setter returns 'this' (the Builder) - enables chaining
         public Builder firstName(String firstName) {
             this.firstName = firstName;
             return this;    // ← key for method chaining
@@ -240,7 +240,7 @@ public class Person {
 public class BuilderDemo {
     public static void main(String[] args) {
 
-        // Full person with all fields — clean and readable
+        // Full person with all fields - clean and readable
         Person alice = Person.builder()
             .firstName("Alice")
             .lastName("Johnson")
@@ -252,7 +252,7 @@ public class BuilderDemo {
             .country("USA")
             .build();
 
-        // Minimal person — only required fields
+        // Minimal person - only required fields
         Person bob = Person.builder()
             .firstName("Bob")
             .lastName("Smith")
@@ -263,7 +263,7 @@ public class BuilderDemo {
         System.out.println(alice);
         System.out.println(bob);
 
-        // This will throw IllegalStateException — missing required fields
+        // This will throw IllegalStateException - missing required fields
         try {
             Person invalid = Person.builder()
                 .firstName("Charlie")
@@ -284,7 +284,7 @@ Caught: lastName is required
 
 ---
 
-### Lombok @Builder — Automatic Builder Generation
+### Lombok @Builder - Automatic Builder Generation
 
 In real projects, manually writing builder classes is repetitive. **Lombok** is a Java library that generates builder code automatically with a single annotation:
 
@@ -306,7 +306,7 @@ public class Person {
 }
 ```
 
-With Lombok, you get the SAME clean builder syntax for free — no boilerplate:
+With Lombok, you get the SAME clean builder syntax for free - no boilerplate:
 
 ```java
 Person person = Person.builder()
@@ -327,7 +327,7 @@ Lombok generates the `Builder` inner class, all setter methods, and `build()` at
 
 | Aspect | Constructor | Builder |
 |---|---|---|
-| Readability | Poor for 5+ params | Excellent — self-documenting |
+| Readability | Poor for 5+ params | Excellent - self-documenting |
 | Optional fields | Must pass null | Just don't call that setter |
 | Field order | Fixed by constructor | Any order |
 | Immutability | Can have it | Natural fit (final fields) |
@@ -339,7 +339,7 @@ Lombok generates the `Builder` inner class, all setter methods, and `build()` at
 
 ## Real-World Analogy
 
-Building a `Person` object is like **ordering a custom burger**. You tell the cashier (builder) step by step: "I want a beef patty, add cheese, skip the pickles, add extra sauce." You don't have to specify every possible ingredient — just the ones you want. When you're done specifying (`build()`), they make your burger (object) exactly as you described.
+Building a `Person` object is like **ordering a custom burger**. You tell the cashier (builder) step by step: "I want a beef patty, add cheese, skip the pickles, add extra sauce." You don't have to specify every possible ingredient - just the ones you want. When you're done specifying (`build()`), they make your burger (object) exactly as you described.
 
 ---
 
@@ -402,7 +402,7 @@ public class HttpRequest {
 
 public class HttpBuilderDemo {
     public static void main(String[] args) {
-        // GET request — minimal
+        // GET request - minimal
         HttpRequest getRequest = HttpRequest.builder("https://api.example.com/users", "GET")
             .header("Accept", "application/json")
             .header("Authorization", "Bearer token123")
@@ -412,7 +412,7 @@ public class HttpBuilderDemo {
         System.out.println("=== GET Request ===");
         System.out.println(getRequest);
 
-        // POST request — with body
+        // POST request - with body
         HttpRequest postRequest = HttpRequest.builder("https://api.example.com/users", "POST")
             .header("Content-Type", "application/json")
             .header("Authorization", "Bearer token123")
@@ -444,17 +444,17 @@ POST https://api.example.com/users
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Forgetting to return `this` in Builder setter methods → ✅ **Fix**: Every setter in the Builder must `return this;` to enable method chaining.
-- ❌ **Mistake**: Making Builder's fields have the same names as the target class's fields but making them non-private → ✅ **Fix**: Builder fields should be private; only expose them via setter methods.
-- ❌ **Mistake**: Not validating required fields in `build()` → ✅ **Fix**: Always validate mandatory fields in `build()` and throw `IllegalStateException` with a clear message.
-- ❌ **Mistake**: Using Builder for simple 2–3 field objects → ✅ **Fix**: Builders add complexity. Use them only when you have 4+ fields, especially with optional ones.
+- **Mistake**: Forgetting to return `this` in Builder setter methods →  **Fix**: Every setter in the Builder must `return this;` to enable method chaining.
+- **Mistake**: Making Builder's fields have the same names as the target class's fields but making them non-private →  **Fix**: Builder fields should be private; only expose them via setter methods.
+- **Mistake**: Not validating required fields in `build()` →  **Fix**: Always validate mandatory fields in `build()` and throw `IllegalStateException` with a clear message.
+- **Mistake**: Using Builder for simple 2-3 field objects →  **Fix**: Builders add complexity. Use them only when you have 4+ fields, especially with optional ones.
 
 ---
 
 ## Best Practices
 
 - Use Lombok `@Builder` in real projects to eliminate builder boilerplate.
-- Make the built object **immutable** — use `final` fields and no setters on the target class.
+- Make the built object **immutable** - use `final` fields and no setters on the target class.
 - Validate all required fields in `build()` before constructing the object.
 - Provide defaults for optional fields directly in the Builder class.
 - Name the entry-point method `builder()` or `newBuilder()` for consistency.
@@ -464,28 +464,28 @@ POST https://api.example.com/users
 
 ## Interview Questions
 
-**Q: What problem does the Builder pattern solve?**  
-A: The Builder pattern solves the problem of constructors with many parameters — often called the "telescoping constructor" anti-pattern. When a class has many fields (some mandatory, some optional), a constructor becomes hard to read and use. Builder provides a fluent, step-by-step way to construct complex objects with clarity and safety.
+**Q: What problem does the Builder pattern solve?**
+A: The Builder pattern solves the problem of constructors with many parameters - often called the "telescoping constructor" anti-pattern. When a class has many fields (some mandatory, some optional), a constructor becomes hard to read and use. Builder provides a fluent, step-by-step way to construct complex objects with clarity and safety.
 
-**Q: How does method chaining work in the Builder pattern?**  
+**Q: How does method chaining work in the Builder pattern?**
 A: Each setter method in the Builder class sets a field and then returns `this` (the Builder object itself). This allows consecutive method calls to be chained: `builder.name("Alice").age(25).email("alice@test.com")`. The chain ends with `.build()` which validates and constructs the target object.
 
-**Q: What is the difference between Builder pattern and Factory pattern?**  
-A: Factory pattern focuses on **what** to create — deciding which class to instantiate. Builder pattern focuses on **how** to create — constructing a complex object step by step with many configuration options. Factory hides the class selection; Builder hides the complexity of construction. They can be used together: a factory that returns a builder.
+**Q: What is the difference between Builder pattern and Factory pattern?**
+A: Factory pattern focuses on **what** to create - deciding which class to instantiate. Builder pattern focuses on **how** to create - constructing a complex object step by step with many configuration options. Factory hides the class selection; Builder hides the complexity of construction. They can be used together: a factory that returns a builder.
 
-**Q: Why should the built object be immutable?**  
+**Q: Why should the built object be immutable?**
 A: Immutability (using `final` fields and no setters) makes objects thread-safe, prevents accidental modification after construction, and makes code easier to reason about. Once you call `build()`, the object's state is fixed. If you need a modification, create a new object using the builder again.
 
 ---
 
 ## Quick Revision
 
-✔ Builder pattern constructs complex objects step by step  
-✔ Core structure: target class with private constructor + inner static Builder class  
-✔ Builder setters return `this` to enable method chaining  
-✔ `build()` validates required fields and returns the final immutable object  
-✔ Great for classes with many optional fields  
-✔ Lombok `@Builder` eliminates all boilerplate in real projects  
+ Builder pattern constructs complex objects step by step
+ Core structure: target class with private constructor + inner static Builder class
+ Builder setters return `this` to enable method chaining
+ `build()` validates required fields and returns the final immutable object
+ Great for classes with many optional fields
+ Lombok `@Builder` eliminates all boilerplate in real projects
 
 ---
 
@@ -499,4 +499,4 @@ A: Immutability (using `final` fields and no setters) makes objects thread-safe,
 
 ## Next Lesson
 
-**Lesson 5 — Observer Pattern: Subject Notifies All Observers**
+**Lesson 5 - Observer Pattern: Subject Notifies All Observers**

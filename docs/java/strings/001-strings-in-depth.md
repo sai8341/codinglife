@@ -1,7 +1,7 @@
 ---
 id: strings-in-depth
 title: Strings In Depth
-description: Master Java Strings — immutability, String pool, all key methods, and why StringBuilder beats String for performance.
+description: Master Java Strings - immutability, String pool, all key methods, and why StringBuilder beats String for performance.
 sidebar_position: 1
 keywords:
   - Java
@@ -14,14 +14,14 @@ keywords:
 
 # Strings In Depth
 
-> **Reading Time:** 12 Minutes  
+> **Reading Time:** 12 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-A `String` in Java is a sequence of characters used to store text like names, messages, or sentences. Strings in Java are **immutable** — once created, they cannot be changed. Java also uses a special memory area called the **String Pool** to save memory by reusing String objects.
+A `String` in Java is a sequence of characters used to store text like names, messages, or sentences. Strings in Java are **immutable** - once created, they cannot be changed. Java also uses a special memory area called the **String Pool** to save memory by reusing String objects.
 
 ---
 
@@ -56,7 +56,7 @@ Java creates a `String` object that holds the characters `A`, `l`, `i`, `c`, `e`
 
 ---
 
-### Immutability — What Does It Mean?
+### Immutability - What Does It Mean?
 
 **Immutable** means "cannot be changed". Once a String object is created in memory, its value can never be modified. If you try to "change" a String, Java actually creates a **brand new String object** and leaves the old one in memory.
 
@@ -66,7 +66,7 @@ s = s + " World";
 // "Hello" is still in memory, Java created a new String "Hello World"
 ```
 
-This behaviour is by design — it makes Strings **thread-safe** and **predictable**.
+This behaviour is by design - it makes Strings **thread-safe** and **predictable**.
 
 ---
 
@@ -79,7 +79,7 @@ Java has a special area inside the **Heap memory** called the **String Constant 
 
 ```java
 String a = "Java";   // Created in pool
-String b = "Java";   // Reused from pool — same reference!
+String b = "Java";   // Reused from pool - same reference!
 String c = new String("Java"); // Created in heap, NOT pool
 ```
 
@@ -87,7 +87,7 @@ This is why `a == b` is `true` but `a == c` is `false` (they point to different 
 
 ---
 
-### `==` vs `.equals()` — The Most Common Mistake
+### `==` vs `.equals()` - The Most Common Mistake
 
 - `==` compares **memory addresses** (references)
 - `.equals()` compares **actual content**
@@ -98,39 +98,39 @@ Always use `.equals()` when comparing String values. Use `==` only when you inte
 
 ### Key String Methods
 
-#### 1. `length()` — Count Characters
+#### 1. `length()` - Count Characters
 Returns the number of characters in the String.
 
-#### 2. `charAt(index)` — Get Character at Position
+#### 2. `charAt(index)` - Get Character at Position
 Returns the character at a specific index (0-based).
 
-#### 3. `substring(start)` / `substring(start, end)` — Extract Part
+#### 3. `substring(start)` / `substring(start, end)` - Extract Part
 Extracts a portion of the String. The `end` index is exclusive.
 
-#### 4. `indexOf(str)` — Find Position
+#### 4. `indexOf(str)` - Find Position
 Returns the index of the first occurrence of the given character or substring. Returns `-1` if not found.
 
-#### 5. `contains(str)` — Check If Present
+#### 5. `contains(str)` - Check If Present
 Returns `true` if the String contains the specified sequence of characters.
 
-#### 6. `replace(old, new)` — Replace Characters
+#### 6. `replace(old, new)` - Replace Characters
 Replaces all occurrences of a character or substring with another.
 
-#### 7. `toUpperCase()` / `toLowerCase()` — Change Case
+#### 7. `toUpperCase()` / `toLowerCase()` - Change Case
 Converts all characters to upper or lower case.
 
-#### 8. `trim()` — Remove Extra Spaces
+#### 8. `trim()` - Remove Extra Spaces
 Removes leading and trailing whitespace from the String.
 
-#### 9. `split(delimiter)` — Break Into Array
+#### 9. `split(delimiter)` - Break Into Array
 Splits the String around matches of the given delimiter, returning a String array.
 
-#### 10. `equals(str)` / `equalsIgnoreCase(str)` — Compare
+#### 10. `equals(str)` / `equalsIgnoreCase(str)` - Compare
 `equals()` is case-sensitive. `equalsIgnoreCase()` ignores case differences.
 
 ---
 
-### StringBuilder vs String — Performance
+### StringBuilder vs String - Performance
 
 Every time you concatenate Strings using `+`, Java creates a new String object. Do this thousands of times (in a loop) and your program slows down because of repeated object creation and garbage collection.
 
@@ -138,8 +138,8 @@ Every time you concatenate Strings using `+`, Java creates a new String object. 
 
 | Feature | String | StringBuilder |
 |---|---|---|
-| Mutable | ❌ No | ✅ Yes |
-| Thread-safe | ✅ Yes | ❌ No |
+| Mutable |  No |  Yes |
+| Thread-safe |  Yes |  No |
 | Performance | Slower in loops | Much faster |
 | Use case | Fixed text | Building dynamic text |
 
@@ -229,10 +229,10 @@ Item1 Item2 Item3 Item4 Item5
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Using `==` to compare String values → ✅ **Fix**: Always use `.equals()` or `.equalsIgnoreCase()`
-- ❌ **Mistake**: Concatenating Strings in a loop with `+` (very slow) → ✅ **Fix**: Use `StringBuilder.append()` inside loops
-- ❌ **Mistake**: Calling `.length()` on a `null` String → ✅ **Fix**: Always null-check first: `if (str != null)`
-- ❌ **Mistake**: `substring(2, 5)` thinking end is inclusive → ✅ **Fix**: The end index is exclusive — `substring(2, 5)` returns characters at index 2, 3, 4
+- **Mistake**: Using `==` to compare String values →  **Fix**: Always use `.equals()` or `.equalsIgnoreCase()`
+- **Mistake**: Concatenating Strings in a loop with `+` (very slow) →  **Fix**: Use `StringBuilder.append()` inside loops
+- **Mistake**: Calling `.length()` on a `null` String →  **Fix**: Always null-check first: `if (str != null)`
+- **Mistake**: `substring(2, 5)` thinking end is inclusive →  **Fix**: The end index is exclusive - `substring(2, 5)` returns characters at index 2, 3, 4
 
 ---
 
@@ -248,27 +248,27 @@ Item1 Item2 Item3 Item4 Item5
 
 ## Interview Questions
 
-**Q: Why is String immutable in Java?**  
-A: String is immutable for three main reasons: (1) **Security** — Strings are used for file paths, network URLs, database credentials. Making them immutable prevents tampering. (2) **String Pool** — Immutability allows multiple references to safely share the same pool object. (3) **Thread Safety** — Immutable objects are inherently thread-safe without synchronization.
+**Q: Why is String immutable in Java?**
+A: String is immutable for three main reasons: (1) **Security** - Strings are used for file paths, network URLs, database credentials. Making them immutable prevents tampering. (2) **String Pool** - Immutability allows multiple references to safely share the same pool object. (3) **Thread Safety** - Immutable objects are inherently thread-safe without synchronization.
 
-**Q: What is the String constant pool?**  
+**Q: What is the String constant pool?**
 A: The String constant pool is a special region in Java heap memory where String literals are stored. When you create a String literal, Java checks the pool first. If the same value exists, it reuses the reference rather than creating a new object. This saves memory. Strings created with `new String("...")` bypass the pool.
 
-**Q: What is the difference between `==` and `.equals()` for Strings?**  
+**Q: What is the difference between `==` and `.equals()` for Strings?**
 A: `==` compares object references (memory addresses) while `.equals()` compares the actual character content. Two different String objects can have the same content but different references, so `==` would return `false` while `.equals()` returns `true`.
 
-**Q: When should you use StringBuilder over String?**  
+**Q: When should you use StringBuilder over String?**
 A: Use `StringBuilder` when you need to perform many modifications to a String, especially in loops. String concatenation with `+` creates a new object each time, which is O(n²) in a loop. StringBuilder is O(n) because it modifies the same buffer in place.
 
 ---
 
 ## Quick Revision
 
-✔ Strings are immutable — changes create new objects, not modify existing ones  
-✔ The String pool reuses String literals to save memory  
-✔ Always use `.equals()` for content comparison, never `==`  
-✔ `substring(start, end)` — end index is EXCLUSIVE  
-✔ `StringBuilder` is faster for repeated concatenations  
+ Strings are immutable - changes create new objects, not modify existing ones
+ The String pool reuses String literals to save memory
+ Always use `.equals()` for content comparison, never `==`
+ `substring(start, end)` - end index is EXCLUSIVE
+ `StringBuilder` is faster for repeated concatenations
 
 ---
 

@@ -16,7 +16,7 @@ keywords:
 
 # JVM Performance Tuning
 
-> **Reading Time:** 12 Minutes  
+> **Reading Time:** 12 Minutes
 > **Difficulty:** Intermediate
 
 ---
@@ -50,7 +50,7 @@ Performance tuning is about making your Java application run faster, use less me
 
 JVM flags control how much memory the JVM uses and how it behaves. Here are the most important ones:
 
-#### `-Xms` — Initial Heap Size
+#### `-Xms` - Initial Heap Size
 Sets the **starting size** of the Heap when the JVM launches.
 
 ```bash
@@ -59,7 +59,7 @@ java -Xms512m MyApp   # Start with 512 MB heap
 
 If not set, the JVM starts with a small default (usually 1/64 of RAM). It will grow as needed, but that resizing has a cost.
 
-#### `-Xmx` — Maximum Heap Size
+#### `-Xmx` - Maximum Heap Size
 Sets the **maximum size** the Heap can grow to. If your app needs more, it throws `OutOfMemoryError`.
 
 ```bash
@@ -72,7 +72,7 @@ java -Xmx2g MyApp    # Max 2 GB heap
 java -Xms2g -Xmx2g MyApp    # Fixed 2 GB heap (no resizing overhead)
 ```
 
-#### `-Xss` — Thread Stack Size
+#### `-Xss` - Thread Stack Size
 Sets the **stack size per thread**. Increasing this allows deeper recursion without `StackOverflowError`.
 
 ```bash
@@ -142,7 +142,7 @@ Java has automatic GC, but **memory leaks still happen**! In Java, a memory leak
 **1. Static Collections that grow forever**
 ```java
 public class LeakExample {
-    // This list is static — lives forever, GC can never collect its items
+    // This list is static - lives forever, GC can never collect its items
     private static final List<byte[]> cache = new ArrayList<>();
 
     public void addData() {
@@ -154,12 +154,12 @@ public class LeakExample {
 
 **2. Unclosed Resources**
 ```java
-// BAD — connection never closed = resource leak
+// BAD - connection never closed = resource leak
 Connection conn = dataSource.getConnection();
 // ... use conn ...
 // forgot conn.close()!
 
-// GOOD — try-with-resources auto-closes
+// GOOD - try-with-resources auto-closes
 try (Connection conn = dataSource.getConnection()) {
     // use conn safely
 } // conn.close() called automatically
@@ -167,11 +167,11 @@ try (Connection conn = dataSource.getConnection()) {
 
 **3. Listeners/Observers Not Removed**
 ```java
-// BAD — EventBus/listeners hold references to objects
+// BAD - EventBus/listeners hold references to objects
 eventBus.register(myListener);
 // if myListener is never unregistered, it's never GC'd
 
-// GOOD — always unregister when done
+// GOOD - always unregister when done
 eventBus.register(myListener);
 try {
     // use
@@ -243,13 +243,13 @@ java -Dcom.sun.management.jmxremote \
 #### Mistake 1: String Concatenation in Loops
 
 ```java
-// BAD — creates a new String object on every iteration! O(n²) memory
+// BAD - creates a new String object on every iteration! O(n²) memory
 String result = "";
 for (int i = 0; i < 10000; i++) {
     result += "item-" + i;  // creates a new String each time
 }
 
-// GOOD — StringBuilder reuses internal buffer
+// GOOD - StringBuilder reuses internal buffer
 StringBuilder sb = new StringBuilder();
 for (int i = 0; i < 10000; i++) {
     sb.append("item-").append(i);
@@ -264,40 +264,40 @@ The `+` operator on Strings creates a new `String` object every time. In a loop,
 #### Mistake 2: Unnecessary Autoboxing
 
 ```java
-// BAD — autoboxes int → Integer on every iteration
+// BAD - autoboxes int → Integer on every iteration
 Long sum = 0L;  // Long (wrapper) instead of long (primitive)
 for (int i = 0; i < 1_000_000; i++) {
     sum += i;  // each += creates a new Long object!
 }
 
-// GOOD — use primitives for calculations
+// GOOD - use primitives for calculations
 long sum = 0L;
 for (int i = 0; i < 1_000_000; i++) {
     sum += i;  // no boxing, just primitive math
 }
 ```
 
-Autoboxing (int ↔ Integer, long ↔ Long, etc.) creates wrapper objects on the Heap. In tight loops, this generates millions of short-lived objects.
+Autoboxing (int  Integer, long  Long, etc.) creates wrapper objects on the Heap. In tight loops, this generates millions of short-lived objects.
 
 ---
 
 #### Mistake 3: String Interning
 
-The JVM has a **String Pool** — a cache of string literals. String interning ensures that identical string values share one object in memory.
+The JVM has a **String Pool** - a cache of string literals. String interning ensures that identical string values share one object in memory.
 
 ```java
 // String literals automatically go to the pool
 String s1 = "hello";
 String s2 = "hello";
-System.out.println(s1 == s2);  // true — same object from pool
+System.out.println(s1 == s2);  // true - same object from pool
 
 // new String() bypasses the pool
 String s3 = new String("hello");
-System.out.println(s1 == s3);  // false — different objects
+System.out.println(s1 == s3);  // false - different objects
 
 // intern() puts it back in the pool
 String s4 = new String("hello").intern();
-System.out.println(s1 == s4);  // true — now using pool version
+System.out.println(s1 == s4);  // true - now using pool version
 
 // Use case: intern when you have many duplicate strings (e.g., country codes)
 String country = getUserCountry().intern(); // saves memory if many duplicates
@@ -308,21 +308,21 @@ String country = getUserCountry().intern(); // saves memory if many duplicates
 #### Mistake 4: Creating Objects Inside Loops Unnecessarily
 
 ```java
-// BAD — creates a new Random object on every call
+// BAD - creates a new Random object on every call
 public int getRandom() {
     return new Random().nextInt(100);  // wasteful!
 }
 
-// GOOD — create once, reuse
+// GOOD - create once, reuse
 private final Random random = new Random();
 public int getRandom() {
     return random.nextInt(100);
 }
 
-// BAD — creates Pattern object on every call to matches()
+// BAD - creates Pattern object on every call to matches()
 if (email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) { ... }
 
-// GOOD — compile Pattern once
+// GOOD - compile Pattern once
 private static final Pattern EMAIL_PATTERN =
     Pattern.compile("^[A-Za-z0-9+_.-]+@(.+)$");
 
@@ -334,13 +334,13 @@ if (EMAIL_PATTERN.matcher(email).matches()) { ... }
 #### Mistake 5: Not Sizing Collections
 
 ```java
-// BAD — ArrayList starts with capacity 10, resizes many times
+// BAD - ArrayList starts with capacity 10, resizes many times
 List<String> list = new ArrayList<>();
 for (int i = 0; i < 100_000; i++) {
     list.add("item-" + i);  // many resize operations!
 }
 
-// GOOD — preallocate capacity if you know the size
+// GOOD - preallocate capacity if you know the size
 List<String> list = new ArrayList<>(100_000);
 for (int i = 0; i < 100_000; i++) {
     list.add("item-" + i);  // no resizing!
@@ -352,8 +352,8 @@ for (int i = 0; i < 100_000; i++) {
 ## Real-World Analogy
 
 JVM performance tuning is like setting up a new office:
-- **`-Xms`/`-Xmx`** are like booking office space: book too little and you overflow; book too much and you waste rent. Setting them equal is like a fixed lease — no surprise mid-year expansions.
-- **Memory leaks** are like employees who never throw away their mail — their desk fills up until there's no room to work.
+- **`-Xms`/`-Xmx`** are like booking office space: book too little and you overflow; book too much and you waste rent. Setting them equal is like a fixed lease - no surprise mid-year expansions.
+- **Memory leaks** are like employees who never throw away their mail - their desk fills up until there's no room to work.
 - **Autoboxing in loops** is like wrapping every sheet of paper in a box, using the box once, and throwing it away. Efficient people just pass the papers directly.
 - **VisualVM** is like a building manager who can show you exactly which office is overflowing and who's been hoarding.
 
@@ -433,7 +433,7 @@ public class PerformanceDemo {
 }
 ```
 
-### Output (approximate — varies by machine)
+### Output (approximate - varies by machine)
 ```
 === String Concatenation ===
 String +: 4821ms
@@ -449,10 +449,10 @@ Primitive (long): 3ms, result: 499999500000
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Setting `-Xmx` very high "just in case" → ✅ **Fix**: Size your heap based on actual profiling. An oversized heap means longer GC scan times and more wasted memory.
-- ❌ **Mistake**: Ignoring `OutOfMemoryError` types — not all OOM errors mean heap is full → ✅ **Fix**: Read the full message: `Java heap space` = heap full; `Metaspace` = class metadata full; `unable to create new native thread` = too many threads.
-- ❌ **Mistake**: Using `String +=` in any loop → ✅ **Fix**: Always use `StringBuilder` in loops.
-- ❌ **Mistake**: Using wrapper types (Integer, Long) for simple arithmetic variables → ✅ **Fix**: Use primitives (int, long) for arithmetic; wrappers only when needed (collections, generics, nullable).
+- **Mistake**: Setting `-Xmx` very high "just in case" →  **Fix**: Size your heap based on actual profiling. An oversized heap means longer GC scan times and more wasted memory.
+- **Mistake**: Ignoring `OutOfMemoryError` types - not all OOM errors mean heap is full →  **Fix**: Read the full message: `Java heap space` = heap full; `Metaspace` = class metadata full; `unable to create new native thread` = too many threads.
+- **Mistake**: Using `String +=` in any loop →  **Fix**: Always use `StringBuilder` in loops.
+- **Mistake**: Using wrapper types (Integer, Long) for simple arithmetic variables →  **Fix**: Use primitives (int, long) for arithmetic; wrappers only when needed (collections, generics, nullable).
 
 ---
 
@@ -464,35 +464,35 @@ Primitive (long): 3ms, result: 499999500000
 - Pre-size collections when you know the expected size.
 - Always use `try-with-resources` for connections, streams, and other resources.
 - Use `-XX:+HeapDumpOnOutOfMemoryError` in production to capture memory snapshots.
-- Profile before optimizing — don't guess; measure with VisualVM or JFR.
+- Profile before optimizing - don't guess; measure with VisualVM or JFR.
 
 ---
 
 ## Interview Questions
 
-**Q: What is the difference between `-Xms` and `-Xmx`?**  
-A: `-Xms` sets the initial heap size — how much memory the JVM requests from the OS when it starts. `-Xmx` sets the maximum heap size — the JVM will never exceed this. Setting `-Xms` equal to `-Xmx` prevents heap resizing overhead at runtime, which is recommended for production servers.
+**Q: What is the difference between `-Xms` and `-Xmx`?**
+A: `-Xms` sets the initial heap size - how much memory the JVM requests from the OS when it starts. `-Xmx` sets the maximum heap size - the JVM will never exceed this. Setting `-Xms` equal to `-Xmx` prevents heap resizing overhead at runtime, which is recommended for production servers.
 
-**Q: What causes a Java memory leak and how do you detect it?**  
+**Q: What causes a Java memory leak and how do you detect it?**
 A: Java memory leaks happen when objects are still reachable from GC roots but are no longer needed. Common causes: objects stored in static collections that are never removed, unclosed resources, event listeners never unregistered, inner classes holding outer class references. Detection: enable `-XX:+HeapDumpOnOutOfMemoryError`, then analyze the heap dump with Eclipse MAT or VisualVM to find objects occupying disproportionate memory.
 
-**Q: Why is `String +=` in a loop bad? What should you use?**  
-A: Each `+=` on a String creates a new `String` object because Strings are immutable in Java. In a loop with N iterations, this creates O(N) String objects and copies O(N²) characters total. Use `StringBuilder.append()` instead — it maintains an internal mutable buffer and creates only one final String object, making it O(N) overall.
+**Q: Why is `String +=` in a loop bad? What should you use?**
+A: Each `+=` on a String creates a new `String` object because Strings are immutable in Java. In a loop with N iterations, this creates O(N) String objects and copies O(N²) characters total. Use `StringBuilder.append()` instead - it maintains an internal mutable buffer and creates only one final String object, making it O(N) overall.
 
-**Q: What is autoboxing and why can it cause performance problems?**  
+**Q: What is autoboxing and why can it cause performance problems?**
 A: Autoboxing is the automatic conversion between Java primitives (int, long, etc.) and their wrapper types (Integer, Long, etc.). The problem occurs in tight loops: `Long sum = 0L; sum += i;` creates a new `Long` object on every iteration because `Long` is immutable. With a million iterations, you create a million temporary objects. Fix: use the primitive type `long sum = 0L;`.
 
 ---
 
 ## Quick Revision
 
-✔ `-Xms` = initial heap; `-Xmx` = max heap; `-Xss` = per-thread stack size  
-✔ Set `-Xms` = `-Xmx` in production to avoid heap resizing  
-✔ Memory leaks in Java: objects still referenced but never needed again  
-✔ Common leak causes: static collections, unclosed resources, unremoved listeners  
-✔ Use `StringBuilder` in loops — never `String +=`  
-✔ Use primitives (int, long) not wrappers (Integer, Long) for arithmetic  
-✔ Pre-size collections, reuse expensive objects, compile Patterns once  
+ `-Xms` = initial heap; `-Xmx` = max heap; `-Xss` = per-thread stack size
+ Set `-Xms` = `-Xmx` in production to avoid heap resizing
+ Memory leaks in Java: objects still referenced but never needed again
+ Common leak causes: static collections, unclosed resources, unremoved listeners
+ Use `StringBuilder` in loops - never `String +=`
+ Use primitives (int, long) not wrappers (Integer, Long) for arithmetic
+ Pre-size collections, reuse expensive objects, compile Patterns once
 
 ---
 
@@ -506,4 +506,4 @@ A: Autoboxing is the automatic conversion between Java primitives (int, long, et
 
 ## Next Lesson
 
-**Phase 7, Lesson 1 — Introduction to Design Patterns**
+**Phase 7, Lesson 1 - Introduction to Design Patterns**

@@ -14,14 +14,14 @@ keywords:
 
 # Variables in Java
 
-> **Reading Time:** 10 Minutes  
+> **Reading Time:** 10 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-In programming, we need to store information so we can use it later. A **variable** is a container (a memory location) that stores a data value. 
+In programming, we need to store information so we can use it later. A **variable** is a container (a memory location) that stores a data value.
 
 In Java, every variable has a specific **data type** (which determines what kind of value it can hold) and a **name** (identifier) that we use to reference it in our code.
 
@@ -119,7 +119,7 @@ If you don't want others (or your own code) to change a variable's value, use th
 
 ```java
 final double PI = 3.14159;
-// PI = 3.14; // ❌ Compilation Error: Cannot assign a value to final variable 'PI'
+// PI = 3.14; //  Compilation Error: Cannot assign a value to final variable 'PI'
 ```
 
 ---
@@ -178,16 +178,16 @@ Declared with the `static` keyword inside a class but outside any method.
 
 ## Common Mistakes
 
-- ❌ **Using uninitialized local variables**:
+- **Using uninitialized local variables**:
   ```java
   int number;
-  System.out.println(number); // ❌ Compile Error: variable number might not have been initialized
+  System.out.println(number); //  Compile Error: variable number might not have been initialized
   ```
-- ❌ **Starting names with numbers**:
+- **Starting names with numbers**:
   ```java
-  int 1stPlace = 100; // ❌ Compile Error
+  int 1stPlace = 100; //  Compile Error
   ```
-- ❌ **Reassigning a constant**: Trying to write a new value to a variable marked `final`.
+- **Reassigning a constant**: Trying to write a new value to a variable marked `final`.
 
 ---
 
@@ -231,4 +231,4 @@ We use `static` when we want a single variable to be shared among all instances 
 
 ## Next Lesson
 
-**Lesson 009 — Data Types**
+**Lesson 009 - Data Types**

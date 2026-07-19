@@ -1,7 +1,7 @@
 ---
 id: generics
 title: Generics in Java
-description: Learn Java Generics — type safety, generic classes, generic methods, bounded type parameters, wildcards, and the Pair example.
+description: Learn Java Generics - type safety, generic classes, generic methods, bounded type parameters, wildcards, and the Pair example.
 sidebar_position: 1
 keywords:
   - Java
@@ -14,7 +14,7 @@ keywords:
 
 # Generics in Java
 
-> **Reading Time:** 12 Minutes  
+> **Reading Time:** 12 Minutes
 > **Difficulty:** Intermediate
 
 ---
@@ -54,17 +54,17 @@ Before Java 5, collections stored items as `Object`. This forced you to cast eve
 // Without generics (Java 1.4 and before)
 List list = new ArrayList();
 list.add("Hello");
-list.add(42);          // No error — but dangerous!
+list.add(42);          // No error - but dangerous!
 
 String s = (String) list.get(0);  // Works
 String s2 = (String) list.get(1); // ClassCastException at RUNTIME!
 ```
 
-The bug appears only when the program runs — potentially in production. Generics fix this by making the compiler catch type errors **before** the program runs.
+The bug appears only when the program runs - potentially in production. Generics fix this by making the compiler catch type errors **before** the program runs.
 
 ---
 
-### The Solution — Generics
+### The Solution - Generics
 
 With generics, you tell Java exactly what type a container holds:
 
@@ -72,7 +72,7 @@ With generics, you tell Java exactly what type a container holds:
 // With generics
 List<String> list = new ArrayList<String>();
 list.add("Hello");
-list.add(42);          // COMPILE ERROR — caught before running!
+list.add(42);          // COMPILE ERROR - caught before running!
 
 String s = list.get(0); // No cast needed!
 ```
@@ -81,7 +81,7 @@ Now the compiler guarantees that only Strings go in, and you never need to cast 
 
 ---
 
-### Generic Class Syntax — `<T>`
+### Generic Class Syntax - `<T>`
 
 A **type parameter** like `<T>` is a placeholder for an actual type. When you create an instance, you specify the actual type. `T` can be any name (T = Type, E = Element, K = Key, V = Value are conventions).
 
@@ -133,7 +133,7 @@ This single method works with `Integer[]`, `String[]`, `Double[]`, and any other
 
 Sometimes you want to restrict what types can be used. **Bounded type parameters** add constraints:
 
-**Upper bound** — `<T extends Number>` means T can be `Number` or any subclass (`Integer`, `Double`, `Float`, `Long`).
+**Upper bound** - `<T extends Number>` means T can be `Number` or any subclass (`Integer`, `Double`, `Float`, `Long`).
 
 ```java
 public <T extends Number> double sum(T a, T b) {
@@ -143,15 +143,15 @@ public <T extends Number> double sum(T a, T b) {
 
 Now `sum(3, 4)` works, `sum(3.14, 2.71)` works, but `sum("hello", "world")` gives a compile error.
 
-**Multiple bounds** — `<T extends Comparable<T> & Serializable>` — T must extend `Comparable` AND implement `Serializable`.
+**Multiple bounds** - `<T extends Comparable<T> & Serializable>` - T must extend `Comparable` AND implement `Serializable`.
 
 ---
 
-### Wildcards — `?`, `? extends`, `? super`
+### Wildcards - `?`, `? extends`, `? super`
 
 A **wildcard** `?` represents an **unknown type**. Wildcards are used mainly in method parameters when you want to accept collections of different types.
 
-**Unbounded Wildcard — `?`**
+**Unbounded Wildcard - `?`**
 Accepts a collection of ANY type. You can read from it as `Object`, but cannot add anything (except `null`).
 ```java
 public void printList(List<?> list) {
@@ -161,8 +161,8 @@ public void printList(List<?> list) {
 }
 ```
 
-**Upper Bounded Wildcard — `? extends Type`**
-Accepts a collection of `Type` or any subclass. Used when you want to **read** values (producer — "PECS: Producer Extends").
+**Upper Bounded Wildcard - `? extends Type`**
+Accepts a collection of `Type` or any subclass. Used when you want to **read** values (producer - "PECS: Producer Extends").
 ```java
 public double sumNumbers(List<? extends Number> list) {
     double total = 0;
@@ -174,8 +174,8 @@ public double sumNumbers(List<? extends Number> list) {
 // Accepts List<Integer>, List<Double>, List<Float>...
 ```
 
-**Lower Bounded Wildcard — `? super Type`**
-Accepts a collection of `Type` or any superclass. Used when you want to **write/add** values (consumer — "PECS: Consumer Super").
+**Lower Bounded Wildcard - `? super Type`**
+Accepts a collection of `Type` or any superclass. Used when you want to **write/add** values (consumer - "PECS: Consumer Super").
 ```java
 public void addNumbers(List<? super Integer> list) {
     list.add(1);
@@ -196,25 +196,25 @@ public void addNumbers(List<? super Integer> list) {
 Java Generics are a **compile-time feature only**. After compilation, all type parameters are erased and replaced with `Object` (or the bound type). This is called **type erasure**. At runtime, `List<String>` and `List<Integer>` are both just `List`.
 
 This means you cannot do:
-- `new T()` — cannot instantiate a type parameter
-- `instanceof T` — type checking on generics doesn't work at runtime
-- Create a generic array: `T[] arr = new T[10]` — not allowed
+- `new T()` - cannot instantiate a type parameter
+- `instanceof T` - type checking on generics doesn't work at runtime
+- Create a generic array: `T[] arr = new T[10]` - not allowed
 
 ---
 
 ## Real-World Analogy
 
-Generics are like **labelled containers at a warehouse**. 
+Generics are like **labelled containers at a warehouse**.
 
-Without generics: You have plain unlabelled boxes. You can put anything in any box — but when you want to retrieve a banana, you might accidentally grab a wrench (ClassCastException). You won't know until you open the box.
+Without generics: You have plain unlabelled boxes. You can put anything in any box - but when you want to retrieve a banana, you might accidentally grab a wrench (ClassCastException). You won't know until you open the box.
 
-With generics: Each box has a clear label: "FRUIT ONLY" or "TOOLS ONLY". The warehouse manager (compiler) will stop you from putting a wrench in the fruit box before it even happens. When you open the fruit box, you're guaranteed to find fruit — no surprise, no error, no casting needed.
+With generics: Each box has a clear label: "FRUIT ONLY" or "TOOLS ONLY". The warehouse manager (compiler) will stop you from putting a wrench in the fruit box before it even happens. When you open the fruit box, you're guaranteed to find fruit - no surprise, no error, no casting needed.
 
 ---
 
 ## Code Example
 
-### Example 1: Generic Class — Box
+### Example 1: Generic Class - Box
 
 ```java
 // Generic class with type parameter T
@@ -253,7 +253,7 @@ public class GenericBoxDemo {
         // Type safety in action:
         stringBox.setValue("Updated value");
         System.out.println(stringBox.getValue().toUpperCase()); // UPDATED VALUE
-        // intBox.getValue().toUpperCase(); // COMPILE ERROR — Integer doesn't have toUpperCase
+        // intBox.getValue().toUpperCase(); // COMPILE ERROR - Integer doesn't have toUpperCase
     }
 }
 ```
@@ -273,7 +273,7 @@ UPDATED VALUE
 ```java
 public class GenericMethodDemo {
 
-    // Generic method — works with any array type
+    // Generic method - works with any array type
     public static <T> void printArray(T[] array) {
         System.out.print("[ ");
         for (T element : array) {
@@ -282,12 +282,12 @@ public class GenericMethodDemo {
         System.out.println("]");
     }
 
-    // Bounded type — T must extend Number
+    // Bounded type - T must extend Number
     public static <T extends Number> double sum(T a, T b) {
         return a.doubleValue() + b.doubleValue();
     }
 
-    // Find maximum — T must be Comparable
+    // Find maximum - T must be Comparable
     public static <T extends Comparable<T>> T findMax(T a, T b, T c) {
         T max = a;
         if (b.compareTo(max) > 0) max = b;
@@ -330,7 +330,7 @@ Max of strings = elephant
 
 ---
 
-### Example 3: Real-World Generic Class — Pair\<K, V\>
+### Example 3: Real-World Generic Class - Pair\<K, V\>
 
 ```java
 // Generic class with two type parameters
@@ -401,10 +401,10 @@ Grades:
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Using raw types like `Box` instead of `Box<String>` → ✅ **Fix**: Always specify type parameters; raw types lose all type safety
-- ❌ **Mistake**: Trying to create a generic array: `T[] arr = new T[10]` → ✅ **Fix**: Use `(T[]) new Object[10]` or use `ArrayList<T>` instead
-- ❌ **Mistake**: Trying to instantiate a type parameter: `new T()` → ✅ **Fix**: Pass a `Class<T>` and use `clazz.newInstance()` or change design
-- ❌ **Mistake**: Confusing `? extends T` and `? super T` → ✅ **Fix**: Remember PECS: Extends for reading (Producer), Super for writing (Consumer)
+- **Mistake**: Using raw types like `Box` instead of `Box<String>` →  **Fix**: Always specify type parameters; raw types lose all type safety
+- **Mistake**: Trying to create a generic array: `T[] arr = new T[10]` →  **Fix**: Use `(T[]) new Object[10]` or use `ArrayList<T>` instead
+- **Mistake**: Trying to instantiate a type parameter: `new T()` →  **Fix**: Pass a `Class<T>` and use `clazz.newInstance()` or change design
+- **Mistake**: Confusing `? extends T` and `? super T` →  **Fix**: Remember PECS: Extends for reading (Producer), Super for writing (Consumer)
 
 ---
 
@@ -412,7 +412,7 @@ Grades:
 
 - Use meaningful type parameter names: `T` (Type), `E` (Element), `K` (Key), `V` (Value), `N` (Number)
 - Use bounded types `<T extends Number>` whenever you need to call type-specific methods
-- Prefer `List<String>` over raw `List` — always parameterize generics
+- Prefer `List<String>` over raw `List` - always parameterize generics
 - Remember PECS when using wildcards: Producer Extends, Consumer Super
 - For utility methods that should accept various collection types, use wildcards
 
@@ -420,27 +420,27 @@ Grades:
 
 ## Interview Questions
 
-**Q: What are Java Generics and why were they introduced?**  
+**Q: What are Java Generics and why were they introduced?**
 A: Generics allow classes, interfaces, and methods to be parameterized by type. They were introduced in Java 5 to provide type safety at compile time, eliminating the need for unsafe casts and catching type errors before runtime. Before generics, collections stored everything as `Object`, leading to potential `ClassCastException` at runtime.
 
-**Q: What is type erasure in Java Generics?**  
+**Q: What is type erasure in Java Generics?**
 A: Type erasure is the process by which the Java compiler removes all generic type information after compiling. At runtime, `List<String>` and `List<Integer>` are both just `List`. This was done to maintain backward compatibility with pre-generics Java code. As a result, you cannot use generics with `instanceof`, create arrays of generic types, or use type parameters in static contexts.
 
-**Q: What is the difference between `<? extends T>` and `<? super T>`?**  
-A: `? extends T` is an upper-bounded wildcard — it accepts `T` or any subclass. Used when you need to READ from a collection (producer). `? super T` is a lower-bounded wildcard — it accepts `T` or any superclass. Used when you need to WRITE to a collection (consumer). Remember PECS: Producer Extends, Consumer Super.
+**Q: What is the difference between `<? extends T>` and `<? super T>`?**
+A: `? extends T` is an upper-bounded wildcard - it accepts `T` or any subclass. Used when you need to READ from a collection (producer). `? super T` is a lower-bounded wildcard - it accepts `T` or any superclass. Used when you need to WRITE to a collection (consumer). Remember PECS: Producer Extends, Consumer Super.
 
-**Q: Can you use primitives as type parameters in Generics?**  
+**Q: Can you use primitives as type parameters in Generics?**
 A: No. Generics work only with reference types (objects). You cannot write `Box<int>`. You must use wrapper classes: `Box<Integer>`, `Box<Double>`, etc. Java's autoboxing handles the conversion between `int` and `Integer` automatically.
 
 ---
 
 ## Quick Revision
 
-✔ Generics provide compile-time type safety — errors caught before runtime  
-✔ `<T>` is a type parameter placeholder — replaced by actual type when used  
-✔ Bounded types: `<T extends Number>` restricts what types are allowed  
-✔ Wildcards: `?` (any), `? extends T` (read/producer), `? super T` (write/consumer)  
-✔ PECS: Producer Extends, Consumer Super — the wildcard golden rule  
+ Generics provide compile-time type safety - errors caught before runtime
+ `<T>` is a type parameter placeholder - replaced by actual type when used
+ Bounded types: `<T extends Number>` restricts what types are allowed
+ Wildcards: `?` (any), `? extends T` (read/producer), `? super T` (write/consumer)
+ PECS: Producer Extends, Consumer Super - the wildcard golden rule
 
 ---
 

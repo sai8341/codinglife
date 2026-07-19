@@ -15,14 +15,14 @@ keywords:
 
 # Spring Security Basics
 
-> **Reading Time:** 18 Minutes  
+> **Reading Time:** 18 Minutes
 > **Difficulty:** Intermediate
 
 ---
 
 ## Topic Summary
 
-Security is not optional — any real-world API needs to control who can access it and what they can do. Spring Security is the most powerful and widely used security framework for Java applications. It handles authentication (who are you?) and authorization (what are you allowed to do?) with a highly configurable filter chain. In this lesson you'll learn how to protect your REST API endpoints.
+Security is not optional - any real-world API needs to control who can access it and what they can do. Spring Security is the most powerful and widely used security framework for Java applications. It handles authentication (who are you?) and authorization (what are you allowed to do?) with a highly configurable filter chain. In this lesson you'll learn how to protect your REST API endpoints.
 
 ---
 
@@ -50,7 +50,7 @@ Security is not optional — any real-world API needs to control who can access 
 
 ### Authentication vs Authorization
 
-These two terms are often confused — they are completely different:
+These two terms are often confused - they are completely different:
 
 | | Authentication | Authorization |
 |---|---|---|
@@ -68,7 +68,7 @@ These two terms are often confused — they are completely different:
 
 ### How Spring Security Works (The Filter Chain)
 
-Spring Security intercepts **every HTTP request** through a chain of filters — this is called the **Security Filter Chain**. Each filter does one job:
+Spring Security intercepts **every HTTP request** through a chain of filters - this is called the **Security Filter Chain**. Each filter does one job:
 
 ```
 Incoming Request
@@ -105,7 +105,7 @@ Every request to your API returns 401 Unauthorized unless you authenticate.
 
 ---
 
-### Configuring Spring Security — `SecurityFilterChain`
+### Configuring Spring Security - `SecurityFilterChain`
 
 In modern Spring Boot (3.x), you configure security by creating a `SecurityFilterChain` bean:
 
@@ -127,7 +127,7 @@ public class SecurityConfig {
             )
             // Enable HTTP Basic Authentication
             .httpBasic(Customizer.withDefaults())
-            // Disable CSRF (needed for REST APIs — stateless)
+            // Disable CSRF (needed for REST APIs - stateless)
             .csrf(csrf -> csrf.disable());
 
         return http.build();
@@ -221,7 +221,7 @@ You must enable this with `@EnableMethodSecurity` on your config class.
 
 ### CORS (Cross-Origin Resource Sharing)
 
-**CORS** is a browser security mechanism. By default, a web page at `http://localhost:3000` (React frontend) **cannot** call an API at `http://localhost:8080` (Spring Boot backend) — browsers block cross-origin requests.
+**CORS** is a browser security mechanism. By default, a web page at `http://localhost:3000` (React frontend) **cannot** call an API at `http://localhost:8080` (Spring Boot backend) - browsers block cross-origin requests.
 
 Configure CORS in Spring Security:
 
@@ -260,7 +260,7 @@ public class StudentController { ... }
 
 ---
 
-### JWT — JSON Web Token (High-Level Introduction)
+### JWT - JSON Web Token (High-Level Introduction)
 
 **JWT** is the modern standard for securing REST APIs. Instead of sending username+password with every request (Basic Auth), the client:
 
@@ -272,7 +272,7 @@ public class StudentController { ... }
    ```
 4. **Server** validates the token on each request (no database lookup needed!)
 
-**JWT Structure** — a JWT has three Base64-encoded parts separated by dots:
+**JWT Structure** - a JWT has three Base64-encoded parts separated by dots:
 ```
 eyJhbGciOiJIUzI1NiJ9         ← Header (algorithm)
 .
@@ -282,10 +282,10 @@ SflKxwRJSMeKKF2QT4fwpMeJf36P    ← Signature (verifies authenticity)
 ```
 
 **Why JWT is better than Basic Auth for REST APIs:**
-- Stateless — server doesn't store session data
-- Self-contained — token has user info (roles, expiry) inside it
-- Scalable — works great for microservices
-- Secure — signature prevents tampering
+- Stateless - server doesn't store session data
+- Self-contained - token has user info (roles, expiry) inside it
+- Scalable - works great for microservices
+- Secure - signature prevents tampering
 
 ---
 
@@ -335,16 +335,16 @@ public class SecurityConfig {
             // CORS configuration
             .cors(Customizer.withDefaults())
 
-            // Disable CSRF (REST APIs are stateless — no CSRF needed)
+            // Disable CSRF (REST APIs are stateless - no CSRF needed)
             .csrf(csrf -> csrf.disable())
 
             // URL-based authorization
             .authorizeHttpRequests(auth -> auth
-                // Public endpoints — no login needed
+                // Public endpoints - no login needed
                 .requestMatchers("/api/public/**", "/health").permitAll()
                 // Admin-only endpoints
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                // Student endpoints — any authenticated user
+                // Student endpoints - any authenticated user
                 .requestMatchers("/api/students/**").hasAnyRole("USER", "ADMIN")
                 // Everything else requires authentication
                 .anyRequest().authenticated()
@@ -398,10 +398,10 @@ import java.util.Map;
 @RequestMapping("/api")
 public class DemoController {
 
-    // Public endpoint — anyone can access (no auth needed)
+    // Public endpoint - anyone can access (no auth needed)
     @GetMapping("/public/hello")
     public String publicHello() {
-        return "This is public — no login needed!";
+        return "This is public - no login needed!";
     }
 
     // Authenticated users only
@@ -419,7 +419,7 @@ public class DemoController {
         );
     }
 
-    // Admin only — normal users get 403 Forbidden
+    // Admin only - normal users get 403 Forbidden
     @DeleteMapping("/students/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public String deleteStudent(@PathVariable Long id) {
@@ -449,19 +449,19 @@ public class DemoController {
 ### Test Outputs
 
 ```bash
-# Public endpoint — works without credentials
+# Public endpoint - works without credentials
 curl http://localhost:8080/api/public/hello
-# Response: This is public — no login needed!
+# Response: This is public - no login needed!
 
-# Without credentials — 401 Unauthorized
+# Without credentials - 401 Unauthorized
 curl http://localhost:8080/api/students
 # Response: {"status":401,"error":"Unauthorized"}
 
-# With USER credentials — 200 OK
+# With USER credentials - 200 OK
 curl -u john:john123 http://localhost:8080/api/students
 # Response: [{"id":1,"name":"Alice"},{"id":2,"name":"Bob"}]
 
-# USER tries admin action — 403 Forbidden
+# USER tries admin action - 403 Forbidden
 curl -u john:john123 -X DELETE http://localhost:8080/api/students/1
 # Response: {"status":403,"error":"Forbidden"}
 
@@ -478,53 +478,53 @@ curl -u john:john123 http://localhost:8080/api/me
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Using plain-text passwords → ✅ **Fix**: Always use `BCryptPasswordEncoder` — never store plain passwords
-- ❌ **Mistake**: Keeping CSRF enabled for REST APIs → ✅ **Fix**: Disable CSRF for stateless REST APIs — CSRF protection is for browser-based form submissions
-- ❌ **Mistake**: Forgetting `@EnableMethodSecurity` → ✅ **Fix**: Add it to your config class or `@PreAuthorize` annotations will be silently ignored
-- ❌ **Mistake**: Roles with and without "ROLE_" prefix confusion → ✅ **Fix**: When using `hasRole("ADMIN")`, Spring automatically adds `ROLE_` prefix. Store roles as `ROLE_ADMIN` in DB but check with `hasRole("ADMIN")`
-- ❌ **Mistake**: Not disabling CORS for local development → ✅ **Fix**: Configure CORS explicitly when your frontend is on a different port
+- **Mistake**: Using plain-text passwords →  **Fix**: Always use `BCryptPasswordEncoder` - never store plain passwords
+- **Mistake**: Keeping CSRF enabled for REST APIs →  **Fix**: Disable CSRF for stateless REST APIs - CSRF protection is for browser-based form submissions
+- **Mistake**: Forgetting `@EnableMethodSecurity` →  **Fix**: Add it to your config class or `@PreAuthorize` annotations will be silently ignored
+- **Mistake**: Roles with and without "ROLE_" prefix confusion →  **Fix**: When using `hasRole("ADMIN")`, Spring automatically adds `ROLE_` prefix. Store roles as `ROLE_ADMIN` in DB but check with `hasRole("ADMIN")`
+- **Mistake**: Not disabling CORS for local development →  **Fix**: Configure CORS explicitly when your frontend is on a different port
 
 ---
 
 ## Best Practices
 
-- Always hash passwords with `BCryptPasswordEncoder` — never MD5 or SHA1
+- Always hash passwords with `BCryptPasswordEncoder` - never MD5 or SHA1
 - Use JWT for stateless REST API authentication in production
 - Keep `permitAll()` endpoints to the minimum necessary
 - Use method-level security (`@PreAuthorize`) for fine-grained control
-- Never commit credentials to source code — use environment variables
+- Never commit credentials to source code - use environment variables
 - Test your security configuration with unit tests using `@WithMockUser`
 
 ---
 
 ## Interview Questions
 
-**Q: What is the difference between authentication and authorization?**  
+**Q: What is the difference between authentication and authorization?**
 A: Authentication verifies WHO you are (e.g., login with username/password). Authorization determines WHAT you're allowed to do after you've been authenticated (e.g., can this user access the admin panel?). Authentication always happens first.
 
-**Q: What is a Security Filter Chain in Spring Security?**  
-A: The Security Filter Chain is a series of servlet filters that every HTTP request passes through before reaching your controller. Each filter handles one security concern — authentication, authorization, CSRF protection, etc. In Spring Boot 3.x, you configure it by creating a `SecurityFilterChain` bean.
+**Q: What is a Security Filter Chain in Spring Security?**
+A: The Security Filter Chain is a series of servlet filters that every HTTP request passes through before reaching your controller. Each filter handles one security concern - authentication, authorization, CSRF protection, etc. In Spring Boot 3.x, you configure it by creating a `SecurityFilterChain` bean.
 
-**Q: What is CSRF and why is it disabled for REST APIs?**  
+**Q: What is CSRF and why is it disabled for REST APIs?**
 A: CSRF (Cross-Site Request Forgery) is an attack where a malicious site tricks an authenticated user's browser into making unauthorized requests. Spring Security adds CSRF tokens by default to protect browser-based form submissions. For stateless REST APIs, CSRF is not needed because: (1) REST clients (mobile, Postman) don't use browser cookies, (2) JWT/token-based auth is inherently CSRF-safe.
 
-**Q: What is JWT and how does it work?**  
+**Q: What is JWT and how does it work?**
 A: JWT (JSON Web Token) is a compact, self-contained token for securely transmitting information. It has three Base64-encoded parts: Header (algorithm), Payload (user data, roles, expiry), and Signature (verifies the token wasn't tampered with). The client gets a JWT on login and sends it in the `Authorization: Bearer <token>` header with each request. The server validates the signature without needing a database lookup.
 
-**Q: What does `@PreAuthorize("hasRole('ADMIN')")` do?**  
+**Q: What does `@PreAuthorize("hasRole('ADMIN')")` do?**
 A: It's a method-level security annotation that restricts access to the annotated method to users with the ADMIN role. If a user without this role calls the endpoint, Spring Security returns 403 Forbidden before the method is even executed. It requires `@EnableMethodSecurity` to be active.
 
 ---
 
 ## Quick Revision
 
-✔ Authentication = WHO are you? (identity check) | Authorization = WHAT can you do? (permissions)  
-✔ Spring Security uses a Filter Chain — every request passes through multiple security filters  
-✔ `SecurityFilterChain` bean is where you configure URL rules and auth methods  
-✔ Basic Auth = username:password in every request header (simple but limited)  
-✔ `@PreAuthorize("hasRole('ADMIN')")` = method-level authorization  
-✔ CORS = browser security; must configure explicitly for cross-origin frontend requests  
-✔ JWT = stateless, self-contained token — the modern standard for REST API security  
+ Authentication = WHO are you? (identity check) | Authorization = WHAT can you do? (permissions)
+ Spring Security uses a Filter Chain - every request passes through multiple security filters
+ `SecurityFilterChain` bean is where you configure URL rules and auth methods
+ Basic Auth = username:password in every request header (simple but limited)
+ `@PreAuthorize("hasRole('ADMIN')")` = method-level authorization
+ CORS = browser security; must configure explicitly for cross-origin frontend requests
+ JWT = stateless, self-contained token - the modern standard for REST API security
 
 ---
 
@@ -539,4 +539,4 @@ A: It's a method-level security annotation that restricts access to the annotate
 
 ## Next Lesson
 
-**Lesson 6 — Introduction to Microservices**
+**Lesson 6 - Introduction to Microservices**

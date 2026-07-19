@@ -1,7 +1,7 @@
 ---
 id: date-time-api
 title: Date and Time API
-description: Master Java 8's new Date-Time API with LocalDate, LocalDateTime, ZonedDateTime, DateTimeFormatter, Period, and Duration — replacing the broken old API.
+description: Master Java 8's new Date-Time API with LocalDate, LocalDateTime, ZonedDateTime, DateTimeFormatter, Period, and Duration - replacing the broken old API.
 sidebar_position: 7
 keywords:
   - Java
@@ -16,7 +16,7 @@ keywords:
 
 # Date and Time API
 
-> **Reading Time:** 10 Minutes  
+> **Reading Time:** 10 Minutes
 > **Difficulty:** Beginner
 
 ---
@@ -50,14 +50,14 @@ Java 8 introduced a completely new Date and Time API (`java.time` package) to re
 
 The old `java.util.Date` and `java.util.Calendar` had several problems:
 
-- **Month indexing starts at 0**: January = 0, December = 11 — constant source of bugs
-- **Not immutable**: Date objects could be modified — dangerous in multi-threaded apps
+- **Month indexing starts at 0**: January = 0, December = 11 - constant source of bugs
+- **Not immutable**: Date objects could be modified - dangerous in multi-threaded apps
 - **Not thread-safe**: Multiple threads accessing a Calendar was problematic
-- **Poor design**: `Date` also stores time, but the name implies only date — confusing
+- **Poor design**: `Date` also stores time, but the name implies only date - confusing
 - **Time zones**: Handling was a nightmare with the old API
 
 ```java
-// Old API — confusing and error-prone
+// Old API - confusing and error-prone
 Calendar cal = Calendar.getInstance();
 cal.set(2024, 0, 15); // January is 0, not 1! Easy to get wrong
 Date date = cal.getTime();
@@ -71,7 +71,7 @@ Java 8's new API is in `java.time`. Key classes:
 
 | Class | What it represents |
 |-------|-------------------|
-| `LocalDate` | Date only (year, month, day) — no time, no timezone |
+| `LocalDate` | Date only (year, month, day) - no time, no timezone |
 | `LocalTime` | Time only (hour, minute, second, nanosecond) |
 | `LocalDateTime` | Date + Time, no timezone |
 | `ZonedDateTime` | Date + Time + Timezone |
@@ -178,7 +178,7 @@ String iso = date.format(DateTimeFormatter.ISO_LOCAL_DATE); // "2025-03-15"
 
 ---
 
-### Period — Date Differences
+### Period - Date Differences
 
 `Period` measures time in years, months, and days (between dates).
 
@@ -193,7 +193,7 @@ System.out.println("Age: " + age.getYears() + " years, "
 
 ---
 
-### Duration — Time Differences
+### Duration - Time Differences
 
 `Duration` measures time in hours, minutes, seconds (between times/datetimes).
 
@@ -210,7 +210,7 @@ System.out.println("Work minutes: " + workDay.toMinutes());  // 510
 
 ## Real-World Analogy
 
-The old Date API was like a **Swiss Army knife with no labels** — confusing, everything was in one messy tool. The new `java.time` API is like a **professional toolkit where every tool has a clear purpose**: `LocalDate` is your calendar page, `LocalTime` is your clock, `LocalDateTime` is your appointment diary, `ZonedDateTime` is an international meeting scheduler.
+The old Date API was like a **Swiss Army knife with no labels** - confusing, everything was in one messy tool. The new `java.time` API is like a **professional toolkit where every tool has a clear purpose**: `LocalDate` is your calendar page, `LocalTime` is your clock, `LocalDateTime` is your appointment diary, `ZonedDateTime` is an international meeting scheduler.
 
 ---
 
@@ -314,7 +314,7 @@ import java.time.*;
 
 public class DurationAndZones {
     public static void main(String[] args) {
-        // Duration — work hours
+        // Duration - work hours
         LocalTime workStart = LocalTime.of(9, 0);
         LocalTime workEnd = LocalTime.of(18, 30);
         Duration workDuration = Duration.between(workStart, workEnd);
@@ -345,11 +345,11 @@ New York time: 04:15:22
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Using `new Date()` or `Calendar` in new code → ✅ **Fix**: Always use the new `java.time` API — it's cleaner, immutable, and thread-safe
-- ❌ **Mistake**: Confusing `Period` and `Duration` → ✅ **Fix**: `Period` is for date differences (days/months/years); `Duration` is for time differences (hours/minutes/seconds)
-- ❌ **Mistake**: Thinking `LocalDate.now()` returns a different value each time it's called in the same second → ✅ **Fix**: It does return today's date — just note it depends on system clock
-- ❌ **Mistake**: Forgetting that all `java.time` objects are **immutable** — `date.plusDays(1)` doesn't change `date` → ✅ **Fix**: Always assign the result: `date = date.plusDays(1)`
-- ❌ **Mistake**: Using wrong pattern letter in `DateTimeFormatter` (e.g., `YYYY` instead of `yyyy`) → ✅ **Fix**: `yyyy` = calendar year, `YYYY` = week-based year — use `yyyy` for standard dates
+- **Mistake**: Using `new Date()` or `Calendar` in new code →  **Fix**: Always use the new `java.time` API - it's cleaner, immutable, and thread-safe
+- **Mistake**: Confusing `Period` and `Duration` →  **Fix**: `Period` is for date differences (days/months/years); `Duration` is for time differences (hours/minutes/seconds)
+- **Mistake**: Thinking `LocalDate.now()` returns a different value each time it's called in the same second →  **Fix**: It does return today's date - just note it depends on system clock
+- **Mistake**: Forgetting that all `java.time` objects are **immutable** - `date.plusDays(1)` doesn't change `date` →  **Fix**: Always assign the result: `date = date.plusDays(1)`
+- **Mistake**: Using wrong pattern letter in `DateTimeFormatter` (e.g., `YYYY` instead of `yyyy`) →  **Fix**: `yyyy` = calendar year, `YYYY` = week-based year - use `yyyy` for standard dates
 
 ---
 
@@ -357,7 +357,7 @@ New York time: 04:15:22
 
 - Use `LocalDate` when you only care about the date (no time component needed)
 - Use `LocalDateTime` for date + time but no timezone; use `ZonedDateTime` for timezone-aware apps
-- Always use `DateTimeFormatter.ofPattern()` to format — don't string-concatenate date parts manually
+- Always use `DateTimeFormatter.ofPattern()` to format - don't string-concatenate date parts manually
 - Store dates as `LocalDate`/`LocalDateTime` in code; convert to string only for display
 - Use `ChronoUnit.DAYS.between(d1, d2)` for simple day-count differences
 
@@ -365,28 +365,28 @@ New York time: 04:15:22
 
 ## Interview Questions
 
-**Q: What problems did the old Java `Date` API have?**  
+**Q: What problems did the old Java `Date` API have?**
 A: Months were 0-indexed (January = 0), `Date` was mutable and not thread-safe, date and time were mixed in one class, and timezone handling was confusing. `Calendar` was overly complex. The new `java.time` API in Java 8 fixed all of these issues.
 
-**Q: What is the difference between `LocalDate`, `LocalDateTime`, and `ZonedDateTime`?**  
+**Q: What is the difference between `LocalDate`, `LocalDateTime`, and `ZonedDateTime`?**
 A: `LocalDate` has only date (year, month, day). `LocalDateTime` has date and time but no timezone. `ZonedDateTime` has date, time, and timezone information. Use the simplest one that meets your needs.
 
-**Q: What is the difference between `Period` and `Duration`?**  
+**Q: What is the difference between `Period` and `Duration`?**
 A: `Period` represents an amount of time in date units (years, months, days) and is used between two `LocalDate` objects. `Duration` represents time in seconds and nanoseconds (hours, minutes, seconds) and is used between `LocalTime` or `LocalDateTime` objects.
 
-**Q: How do you format a `LocalDate` to a string in Java 8?**  
+**Q: How do you format a `LocalDate` to a string in Java 8?**
 A: Use `DateTimeFormatter.ofPattern("your-pattern")` and call `date.format(formatter)`. For example: `date.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"))`.
 
 ---
 
 ## Quick Revision
 
-✔ Old Date API: mutable, months 0-indexed, not thread-safe  
-✔ `LocalDate` = date only; `LocalTime` = time only; `LocalDateTime` = both; `ZonedDateTime` = with timezone  
-✔ All `java.time` objects are **immutable** — operations return new objects  
-✔ `Period.between(d1, d2)` = date difference in years/months/days  
-✔ `Duration.between(t1, t2)` = time difference in hours/minutes/seconds  
-✔ `DateTimeFormatter.ofPattern("dd-MM-yyyy")` for formatting/parsing  
+ Old Date API: mutable, months 0-indexed, not thread-safe
+ `LocalDate` = date only; `LocalTime` = time only; `LocalDateTime` = both; `ZonedDateTime` = with timezone
+ All `java.time` objects are **immutable** - operations return new objects
+ `Period.between(d1, d2)` = date difference in years/months/days
+ `Duration.between(t1, t2)` = time difference in hours/minutes/seconds
+ `DateTimeFormatter.ofPattern("dd-MM-yyyy")` for formatting/parsing
 
 ---
 
@@ -401,4 +401,4 @@ A: Use `DateTimeFormatter.ofPattern("your-pattern")` and call `date.format(forma
 
 ## Next Lesson
 
-**Lesson 8 — var Keyword (Local Variable Type Inference)**
+**Lesson 8 - var Keyword (Local Variable Type Inference)**
