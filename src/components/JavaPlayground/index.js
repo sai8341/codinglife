@@ -3,20 +3,76 @@ import Editor from '@monaco-editor/react';
 import axios from 'axios';
 import styles from './styles.module.css';
 
-const DEFAULT_CODE = `// Online Java Compiler
+const JAVA_EXAMPLES = {
+  default: `// Online Java Compiler
 // Use this editor to write, compile and run your Java code online
 
 class Main {
     public static void main(String[] args) {
         System.out.println("Hai, Coding Life fam");
     }
-}`;
+}`,
+  forLoop: `// Example: For Loop (Print 1 to 10)
+class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 10; i++) {
+            System.out.print(i + " ");
+        }
+        System.out.println();
+    }
+}`,
+  ifElse: `// Example: If-Else (Check Even or Odd)
+class Main {
+    public static void main(String[] args) {
+        int number = 29;
+        if (number % 2 == 0) {
+            System.out.println(number + " is Even");
+        } else {
+            System.out.println(number + " is Odd");
+        }
+    }
+}`,
+  factorial: `// Example: Factorial using Recursion
+class Main {
+    public static void main(String[] args) {
+        int num = 5;
+        System.out.println("Factorial of " + num + " is " + factorial(num));
+    }
+
+    public static int factorial(int n) {
+        if (n == 0) return 1;
+        return n * factorial(n - 1);
+    }
+}`,
+  pattern: `// Example: Star Pattern
+class Main {
+    public static void main(String[] args) {
+        int rows = 5;
+        for (int i = 1; i <= rows; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+    }
+}`
+};
 
 export default function JavaPlayground() {
-  const [code, setCode] = useState(DEFAULT_CODE);
+  const [code, setCode] = useState(JAVA_EXAMPLES.default);
   const [output, setOutput] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedExample, setSelectedExample] = useState('default');
+
+  const handleExampleChange = (e) => {
+    const key = e.target.value;
+    setSelectedExample(key);
+    if (JAVA_EXAMPLES[key]) {
+      setCode(JAVA_EXAMPLES[key]);
+      clearOutput();
+    }
+  };
 
   const handleEditorChange = (value) => {
     setCode(value);
@@ -97,6 +153,18 @@ export default function JavaPlayground() {
         </div>
         
         <div className={styles.headerActions}>
+          <select 
+            className={styles.exampleSelect} 
+            value={selectedExample} 
+            onChange={handleExampleChange}
+            disabled={isLoading}
+          >
+            <option value="default">Default Example</option>
+            <option value="forLoop">For Loop</option>
+            <option value="ifElse">If-Else</option>
+            <option value="factorial">Factorial</option>
+            <option value="pattern">Star Pattern</option>
+          </select>
           <button 
             className={styles.runButton} 
             onClick={handleRunCode} 

@@ -149,3 +149,22 @@
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+.exampleSelect {
+  background-color: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  margin-right: 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+}
+.exampleSelect:hover {
+  border-color: var(--ifm-color-primary);
+}
+.exampleSelect:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
