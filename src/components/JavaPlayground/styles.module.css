@@ -1,0 +1,151 @@
+.playgroundContainer {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 60px); /* Fill screen minus Docusaurus navbar */
+  background-color: #1e1e1e; /* VS Code dark background */
+  color: #cccccc;
+}
+
+.playgroundHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+  height: 50px;
+  background-color: #252526;
+  border-bottom: 1px solid #3c3c3c;
+}
+
+.headerTabs {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.fileTab {
+  background-color: #1e1e1e;
+  color: #e2c08d; /* Java yellowish color */
+  padding: 0 1rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-top: 2px solid #007acc;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.headerActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.runButton {
+  background-color: #007acc;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.2s;
+}
+
+.runButton:hover {
+  opacity: 0.9;
+}
+
+.runButton:disabled {
+  background-color: #4d4d4d;
+  color: #a3a3a3;
+  cursor: not-allowed;
+}
+
+.clearButton {
+  background-color: transparent;
+  color: #cccccc;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clearButton:hover {
+  background-color: #3c3c3c;
+  color: #fff;
+}
+
+.splitPane {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.editorSection {
+  flex: 1;
+  border-right: 1px solid #3c3c3c;
+  position: relative;
+}
+
+.outputSection {
+  flex: 1;
+  background-color: #1e1e1e;
+  display: flex;
+  flex-direction: column;
+}
+
+.outputHeader {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  background-color: #252526;
+  border-bottom: 1px solid #3c3c3c;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #cccccc;
+}
+
+.outputTerminal {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.outputContent {
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.outputError {
+  color: #f14c4c;
+}
+
+.outputSuccess {
+  color: #89d185;
+}
+
+.loadingSpinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
