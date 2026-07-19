@@ -171,6 +171,11 @@
 
 /* Mobile Responsiveness */
 @media screen and (max-width: 768px) {
+  .playgroundContainer {
+    height: auto;
+    min-height: calc(100vh - 60px);
+  }
+
   .playgroundHeader {
     flex-direction: column;
     height: auto;
@@ -196,15 +201,18 @@
 
   .splitPane {
     flex-direction: column;
+    overflow: visible;
   }
 
   .editorSection {
-    flex: 1.5;
+    flex: none;
+    height: 400px;
     border-right: none;
     border-bottom: 4px solid #3c3c3c;
   }
 
   .outputSection {
-    flex: 1;
+    flex: none;
+    height: 300px;
   }
 }
