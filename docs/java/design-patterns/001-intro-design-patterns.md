@@ -14,14 +14,14 @@ keywords:
 
 # Introduction to Design Patterns
 
-> **Reading Time:** 8 Minutes  
+> **Reading Time:** 8 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-Design patterns are reusable solutions to commonly occurring problems in software design. They are not finished code — they are templates or blueprints that you can adapt to solve a recurring problem in your project. Learning design patterns makes you a better programmer by giving you a shared vocabulary with other developers and proven solutions to common challenges.
+Design patterns are reusable solutions to commonly occurring problems in software design. They are not finished code - they are templates or blueprints that you can adapt to solve a recurring problem in your project. Learning design patterns makes you a better programmer by giving you a shared vocabulary with other developers and proven solutions to common challenges.
 
 ---
 
@@ -45,20 +45,20 @@ Design patterns are reusable solutions to commonly occurring problems in softwar
 
 ### What Are Design Patterns?
 
-Imagine you're building a house. Every house needs doors, windows, and a foundation — problems that have been solved thousands of times. Instead of reinventing how a door frame works, you follow an established design.
+Imagine you're building a house. Every house needs doors, windows, and a foundation - problems that have been solved thousands of times. Instead of reinventing how a door frame works, you follow an established design.
 
 In software, **design patterns** are the same idea. They are **well-tested, named solutions to common design problems**. They've been discovered, refined, and documented by experienced programmers over decades.
 
 A design pattern:
-- Is **not a library** — you can't import it and use it. You implement it yourself.
-- Is **not a finished design** — it's a template you adapt to your situation.
-- Is a **shared vocabulary** — when you say "this uses the Singleton pattern," every programmer immediately understands the structure.
+- Is **not a library** - you can't import it and use it. You implement it yourself.
+- Is **not a finished design** - it's a template you adapt to your situation.
+- Is a **shared vocabulary** - when you say "this uses the Singleton pattern," every programmer immediately understands the structure.
 
 ---
 
 ### The Gang of Four (GoF)
 
-In 1994, four computer scientists — **Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides** — wrote the landmark book:
+In 1994, four computer scientists - **Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides** - wrote the landmark book:
 
 > *"Design Patterns: Elements of Reusable Object-Oriented Software"*
 
@@ -68,7 +68,7 @@ They catalogued **23 design patterns** organized into three categories. These au
 
 ### The Three Categories
 
-#### Creational Patterns — How objects are created
+#### Creational Patterns - How objects are created
 
 These patterns deal with **object creation mechanisms**. Instead of creating objects directly with `new`, creational patterns provide smarter ways to create objects based on the situation.
 
@@ -84,7 +84,7 @@ These patterns deal with **object creation mechanisms**. Instead of creating obj
 
 ---
 
-#### Structural Patterns — How objects are composed
+#### Structural Patterns - How objects are composed
 
 These patterns deal with **how classes and objects are assembled** into larger structures, making it easier to compose interfaces and implementations.
 
@@ -102,9 +102,9 @@ These patterns deal with **how classes and objects are assembled** into larger s
 
 ---
 
-#### Behavioral Patterns — How objects communicate
+#### Behavioral Patterns - How objects communicate
 
-These patterns deal with **algorithms and the assignment of responsibilities** between objects — how they interact and divide work.
+These patterns deal with **algorithms and the assignment of responsibilities** between objects - how they interact and divide work.
 
 | Pattern | Purpose |
 |---|---|
@@ -133,10 +133,10 @@ People often confuse patterns with algorithms:
 | What it is | High-level template for structure | Step-by-step procedure for computation |
 | Level | Architecture / OOP design level | Code / logic level |
 | Example | Strategy pattern | QuickSort implementation |
-| Language-specific? | No — applies to any OOP language | Often yes |
+| Language-specific? | No - applies to any OOP language | Often yes |
 | Solves | Recurring design problems | Specific computational problems |
 
-An **algorithm** is like a recipe — it tells you exactly what steps to follow. A **pattern** is like an architectural blueprint — it tells you how to structure your solution, but you fill in the details.
+An **algorithm** is like a recipe - it tells you exactly what steps to follow. A **pattern** is like an architectural blueprint - it tells you how to structure your solution, but you fill in the details.
 
 ---
 
@@ -152,7 +152,7 @@ An **algorithm** is like a recipe — it tells you exactly what steps to follow.
 
 ### Common Patterns in Java Standard Library
 
-You don't need to look far to see patterns in action — the Java standard library uses them everywhere:
+You don't need to look far to see patterns in action - the Java standard library uses them everywhere:
 
 | Pattern | Example in Java |
 |---|---|
@@ -171,12 +171,12 @@ You don't need to look far to see patterns in action — the Java standard libra
 
 ### Anti-Patterns: When Patterns Go Wrong
 
-Patterns are tools — not mandatory laws. Using a pattern where it doesn't fit is called an **anti-pattern**:
+Patterns are tools - not mandatory laws. Using a pattern where it doesn't fit is called an **anti-pattern**:
 - **Over-engineering**: Applying complex patterns to simple problems.
 - **Singleton abuse**: Using Singleton for everything, creating hidden global state.
 - **Pattern-matching for its own sake**: Forcing a pattern just to sound sophisticated.
 
-> *"A pattern is a solution to a problem in a context."* — GoF
+> *"A pattern is a solution to a problem in a context."* - GoF
 
 Always ask: **does this pattern solve a real problem in my code?**
 
@@ -184,7 +184,7 @@ Always ask: **does this pattern solve a real problem in my code?**
 
 ## Real-World Analogy
 
-Design patterns are like **furniture assembly instructions**. IKEA has figured out the best way to assemble a bookshelf. You don't invent a new way — you follow the proven pattern. But you still choose the wood color, size, and placement. Similarly, design patterns tell you the structure; you fill in the specifics for your application.
+Design patterns are like **furniture assembly instructions**. IKEA has figured out the best way to assemble a bookshelf. You don't invent a new way - you follow the proven pattern. But you still choose the wood color, size, and placement. Similarly, design patterns tell you the structure; you fill in the specifics for your application.
 
 ---
 
@@ -253,7 +253,7 @@ public class DesignPatternIntro {
             new ReportGeneratorWithPattern(new PdfReport());
         generator.generate();
 
-        // Switch strategy at runtime — no code change needed
+        // Switch strategy at runtime - no code change needed
         generator.setStrategy(new ExcelReport());
         generator.generate();
 
@@ -274,9 +274,9 @@ Generating CSV report...
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Memorizing patterns without understanding the problem they solve → ✅ **Fix**: Always learn the "problem context" first, then the solution.
-- ❌ **Mistake**: Applying patterns to every piece of code → ✅ **Fix**: Use patterns when they genuinely reduce complexity or improve flexibility. Simple code is often better.
-- ❌ **Mistake**: Thinking patterns are Java-specific → ✅ **Fix**: GoF patterns apply to any object-oriented language (Java, C++, Python, C#).
+- **Mistake**: Memorizing patterns without understanding the problem they solve →  **Fix**: Always learn the "problem context" first, then the solution.
+- **Mistake**: Applying patterns to every piece of code →  **Fix**: Use patterns when they genuinely reduce complexity or improve flexibility. Simple code is often better.
+- **Mistake**: Thinking patterns are Java-specific →  **Fix**: GoF patterns apply to any object-oriented language (Java, C++, Python, C#).
 
 ---
 
@@ -284,7 +284,7 @@ Generating CSV report...
 
 - Learn the problem each pattern solves before memorizing its structure.
 - Recognize patterns in the Java standard library to see them in real use.
-- Don't force a pattern — if the code is simple and clear without one, keep it simple.
+- Don't force a pattern - if the code is simple and clear without one, keep it simple.
 - Use patterns to communicate intent to other developers, not to show off knowledge.
 - Practice implementing each pattern from scratch at least once.
 
@@ -292,25 +292,25 @@ Generating CSV report...
 
 ## Interview Questions
 
-**Q: What is a design pattern?**  
-A: A design pattern is a reusable, named solution template to a commonly occurring problem in software design. It's not code you copy-paste — it's a blueprint you adapt. Patterns were popularized by the Gang of Four (GoF) in their 1994 book and are organized into three categories: Creational, Structural, and Behavioral.
+**Q: What is a design pattern?**
+A: A design pattern is a reusable, named solution template to a commonly occurring problem in software design. It's not code you copy-paste - it's a blueprint you adapt. Patterns were popularized by the Gang of Four (GoF) in their 1994 book and are organized into three categories: Creational, Structural, and Behavioral.
 
-**Q: What are the three categories of GoF design patterns?**  
-A: (1) **Creational** — deal with object creation: Singleton, Factory, Builder, Prototype, Abstract Factory. (2) **Structural** — deal with object composition: Adapter, Decorator, Proxy, Facade, Composite. (3) **Behavioral** — deal with object communication: Observer, Strategy, Command, Iterator, Template Method.
+**Q: What are the three categories of GoF design patterns?**
+A: (1) **Creational** - deal with object creation: Singleton, Factory, Builder, Prototype, Abstract Factory. (2) **Structural** - deal with object composition: Adapter, Decorator, Proxy, Facade, Composite. (3) **Behavioral** - deal with object communication: Observer, Strategy, Command, Iterator, Template Method.
 
-**Q: Can you give an example of a design pattern used in the Java standard library?**  
+**Q: Can you give an example of a design pattern used in the Java standard library?**
 A: Many examples exist: `java.io.InputStream` and its wrappers (`BufferedInputStream`, `DataInputStream`) use the **Decorator pattern**. `java.util.Iterator` is an example of the **Iterator pattern**. `Calendar.getInstance()` is a **Factory Method**. `java.lang.Runtime.getRuntime()` is **Singleton**.
 
 ---
 
 ## Quick Revision
 
-✔ Design patterns are reusable solution templates for recurring OOP design problems  
-✔ Gang of Four (GoF) catalogued 23 patterns in their 1994 book  
-✔ Creational: how objects are created (Singleton, Factory, Builder)  
-✔ Structural: how objects are composed (Adapter, Decorator, Proxy)  
-✔ Behavioral: how objects communicate (Observer, Strategy, Iterator)  
-✔ Patterns are not algorithms — they operate at the architectural/design level  
+ Design patterns are reusable solution templates for recurring OOP design problems
+ Gang of Four (GoF) catalogued 23 patterns in their 1994 book
+ Creational: how objects are created (Singleton, Factory, Builder)
+ Structural: how objects are composed (Adapter, Decorator, Proxy)
+ Behavioral: how objects communicate (Observer, Strategy, Iterator)
+ Patterns are not algorithms - they operate at the architectural/design level
 
 ---
 
@@ -324,4 +324,4 @@ A: Many examples exist: `java.io.InputStream` and its wrappers (`BufferedInputSt
 
 ## Next Lesson
 
-**Lesson 2 — Singleton Pattern: Ensuring Only One Instance**
+**Lesson 2 - Singleton Pattern: Ensuring Only One Instance**

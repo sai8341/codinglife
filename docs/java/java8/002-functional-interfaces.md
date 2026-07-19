@@ -1,7 +1,7 @@
 ---
 id: functional-interfaces
 title: Functional Interfaces
-description: Understand Java's built-in functional interfaces — Predicate, Function, Consumer, Supplier, BiFunction — and how to create your own.
+description: Understand Java's built-in functional interfaces - Predicate, Function, Consumer, Supplier, BiFunction - and how to create your own.
 sidebar_position: 2
 keywords:
   - Java
@@ -15,7 +15,7 @@ keywords:
 
 # Functional Interfaces
 
-> **Reading Time:** 9 Minutes  
+> **Reading Time:** 9 Minutes
 > **Difficulty:** Beginner
 
 ---
@@ -55,13 +55,13 @@ public interface Greeting {
 }
 ```
 
-The `@FunctionalInterface` annotation is optional but recommended — it tells the compiler to throw an error if someone accidentally adds a second abstract method.
+The `@FunctionalInterface` annotation is optional but recommended - it tells the compiler to throw an error if someone accidentally adds a second abstract method.
 
 ---
 
 ### Why Functional Interfaces Matter
 
-Lambda expressions need a **target type** — the compiler needs to know which method the lambda is implementing. Functional interfaces give that target type. When you write:
+Lambda expressions need a **target type** - the compiler needs to know which method the lambda is implementing. Functional interfaces give that target type. When you write:
 
 ```java
 Runnable r = () -> System.out.println("Hi");
@@ -85,7 +85,7 @@ Java 8 ships with dozens of ready-made functional interfaces. The 5 most importa
 
 ---
 
-### 1. Predicate\<T\> — Test Something
+### 1. Predicate\<T\> - Test Something
 
 `Predicate<T>` takes one value and returns `true` or `false`. Perfect for filtering.
 
@@ -106,7 +106,7 @@ System.out.println(isEvenAndPositive.test(-4));  // false
 
 ---
 
-### 2. Function\<T, R\> — Transform Something
+### 2. Function\<T, R\> - Transform Something
 
 `Function<T,R>` takes a value of type T and returns a value of type R. Perfect for converting or mapping.
 
@@ -129,7 +129,7 @@ System.out.println(trimThenUpper.apply("  hello  ")); // HELLO
 
 ---
 
-### 3. Consumer\<T\> — Do Something, Return Nothing
+### 3. Consumer\<T\> - Do Something, Return Nothing
 
 `Consumer<T>` takes a value and does something with it (like printing), but returns nothing.
 
@@ -146,7 +146,7 @@ printAndLog.accept("Error");
 
 ---
 
-### 4. Supplier\<T\> — Produce Something from Nothing
+### 4. Supplier\<T\> - Produce Something from Nothing
 
 `Supplier<T>` takes no input and returns a value. Like a factory.
 
@@ -160,7 +160,7 @@ System.out.println(randomNumber.get());  // e.g. 0.7342...
 
 ---
 
-### 5. BiFunction\<T, U, R\> — Two Inputs, One Output
+### 5. BiFunction\<T, U, R\> - Two Inputs, One Output
 
 `BiFunction<T,U,R>` takes two values and returns one. Useful when you need two inputs.
 
@@ -201,8 +201,8 @@ System.out.println(multiply.operate(5, 3));  // 15
 Think of each functional interface as a **job role**:
 - **Predicate** = Security guard (tests: "Are you allowed in?")
 - **Function** = Translator (takes input, returns transformed output)
-- **Consumer** = Delivery person (takes a package, delivers it, done — nothing returned)
-- **Supplier** = Vending machine (you ask, it produces — no input needed)
+- **Consumer** = Delivery person (takes a package, delivers it, done - nothing returned)
+- **Supplier** = Vending machine (you ask, it produces - no input needed)
 - **BiFunction** = Chef (takes two ingredients, produces one dish)
 
 ---
@@ -217,24 +217,24 @@ import java.util.function.*;
 public class FunctionalInterfacesDemo {
     public static void main(String[] args) {
 
-        // 1. Predicate — test if a student passed (marks >= 40)
+        // 1. Predicate - test if a student passed (marks >= 40)
         Predicate<Integer> hasPassed = marks -> marks >= 40;
         System.out.println("Student 1 passed: " + hasPassed.test(75));  // true
         System.out.println("Student 2 passed: " + hasPassed.test(30));  // false
 
-        // 2. Function — convert student name to uppercase
+        // 2. Function - convert student name to uppercase
         Function<String, String> toUpper = name -> name.toUpperCase();
         System.out.println("Name: " + toUpper.apply("alice"));  // ALICE
 
-        // 3. Consumer — print a welcome message
+        // 3. Consumer - print a welcome message
         Consumer<String> welcome = name -> System.out.println("Welcome, " + name + "!");
         welcome.accept("Bob");  // Welcome, Bob!
 
-        // 4. Supplier — provide a default grade
+        // 4. Supplier - provide a default grade
         Supplier<String> defaultGrade = () -> "C";
         System.out.println("Default Grade: " + defaultGrade.get());  // C
 
-        // 5. BiFunction — calculate average of two scores
+        // 5. BiFunction - calculate average of two scores
         BiFunction<Integer, Integer, Double> average = (a, b) -> (a + b) / 2.0;
         System.out.println("Average: " + average.apply(80, 90));  // 85.0
     }
@@ -292,18 +292,18 @@ HELLO WORLD!!!
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Putting two abstract methods in a `@FunctionalInterface` → ✅ **Fix**: A functional interface must have exactly ONE abstract method — the compiler will flag this error
-- ❌ **Mistake**: Confusing `Function<T,R>` with `Consumer<T>` — both take input but Consumer returns void → ✅ **Fix**: If you need a return value, use `Function`; if you're just doing side effects, use `Consumer`
-- ❌ **Mistake**: Forgetting that `Supplier` takes no input → ✅ **Fix**: `Supplier.get()` has no parameters — it produces a value from nothing
-- ❌ **Mistake**: Thinking `@FunctionalInterface` is required → ✅ **Fix**: It's optional but strongly recommended — without it, a second abstract method won't cause a compile error
+- **Mistake**: Putting two abstract methods in a `@FunctionalInterface` →  **Fix**: A functional interface must have exactly ONE abstract method - the compiler will flag this error
+- **Mistake**: Confusing `Function<T,R>` with `Consumer<T>` - both take input but Consumer returns void →  **Fix**: If you need a return value, use `Function`; if you're just doing side effects, use `Consumer`
+- **Mistake**: Forgetting that `Supplier` takes no input →  **Fix**: `Supplier.get()` has no parameters - it produces a value from nothing
+- **Mistake**: Thinking `@FunctionalInterface` is required →  **Fix**: It's optional but strongly recommended - without it, a second abstract method won't cause a compile error
 
 ---
 
 ## Best Practices
 
-- Always use `@FunctionalInterface` on your custom functional interfaces — it's a safety net
+- Always use `@FunctionalInterface` on your custom functional interfaces - it's a safety net
 - Prefer the built-in `java.util.function` interfaces over writing your own when possible
-- Use `Predicate` for filtering, `Function` for mapping — don't mix them up
+- Use `Predicate` for filtering, `Function` for mapping - don't mix them up
 - Chain predicates with `and()`, `or()`, `negate()` instead of writing complex inline logic
 - Name your lambda variables after what they do: `isAdult`, `toUpperCase`, `printName`
 
@@ -311,32 +311,32 @@ HELLO WORLD!!!
 
 ## Interview Questions
 
-**Q: What is a functional interface?**  
+**Q: What is a functional interface?**
 A: An interface with exactly one abstract method. It can have default and static methods. The `@FunctionalInterface` annotation is used to enforce this constraint at compile time.
 
-**Q: What is the difference between `Predicate` and `Function`?**  
+**Q: What is the difference between `Predicate` and `Function`?**
 A: `Predicate<T>` takes a T and always returns `boolean` (used for testing/filtering). `Function<T,R>` takes a T and returns any type R (used for transforming data).
 
-**Q: Can a functional interface have default methods?**  
+**Q: Can a functional interface have default methods?**
 A: Yes! Default methods don't count toward the "one abstract method" rule. `Predicate` itself has `and()`, `or()`, and `negate()` as default methods.
 
-**Q: What is the difference between `Consumer` and `Function`?**  
-A: `Consumer<T>` takes a value and returns nothing (`void`) — it's for side effects. `Function<T,R>` returns a transformed value — it's for mapping.
+**Q: What is the difference between `Consumer` and `Function`?**
+A: `Consumer<T>` takes a value and returns nothing (`void`) - it's for side effects. `Function<T,R>` returns a transformed value - it's for mapping.
 
-**Q: Name some built-in functional interfaces in Java.**  
+**Q: Name some built-in functional interfaces in Java.**
 A: `Predicate<T>`, `Function<T,R>`, `Consumer<T>`, `Supplier<T>`, `BiFunction<T,U,R>`, `UnaryOperator<T>`, `BinaryOperator<T>`, `Runnable`, `Callable<V>`.
 
 ---
 
 ## Quick Revision
 
-✔ Functional interface = interface with exactly **one abstract method**  
-✔ `@FunctionalInterface` = annotation that enforces the single-method rule  
-✔ `Predicate<T>` → tests, returns boolean  
-✔ `Function<T,R>` → transforms, returns R  
-✔ `Consumer<T>` → acts, returns nothing  
-✔ `Supplier<T>` → produces, takes nothing  
-✔ `BiFunction<T,U,R>` → two inputs, one output  
+ Functional interface = interface with exactly **one abstract method**
+ `@FunctionalInterface` = annotation that enforces the single-method rule
+ `Predicate<T>` → tests, returns boolean
+ `Function<T,R>` → transforms, returns R
+ `Consumer<T>` → acts, returns nothing
+ `Supplier<T>` → produces, takes nothing
+ `BiFunction<T,U,R>` → two inputs, one output
 
 ---
 
@@ -351,4 +351,4 @@ A: `Predicate<T>`, `Function<T,R>`, `Consumer<T>`, `Supplier<T>`, `BiFunction<T,
 
 ## Next Lesson
 
-**Lesson 3 — Stream API**
+**Lesson 3 - Stream API**

@@ -1,7 +1,7 @@
 ---
 id: records
 title: Records
-description: Learn Java 16 Records — immutable data classes that auto-generate constructors, getters, equals, hashCode, and toString with minimal code.
+description: Learn Java 16 Records - immutable data classes that auto-generate constructors, getters, equals, hashCode, and toString with minimal code.
 sidebar_position: 9
 keywords:
   - Java
@@ -14,14 +14,14 @@ keywords:
 
 # Records
 
-> **Reading Time:** 8 Minutes  
+> **Reading Time:** 8 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-Java 16 introduced **records** as a special kind of class designed to hold immutable data. Before records, creating a simple data-holding class meant writing a constructor, getters, `equals()`, `hashCode()`, and `toString()` — all boilerplate. A record auto-generates all of that from a one-line declaration. Records are the Java equivalent of data classes in Kotlin or named tuples in Python.
+Java 16 introduced **records** as a special kind of class designed to hold immutable data. Before records, creating a simple data-holding class meant writing a constructor, getters, `equals()`, `hashCode()`, and `toString()` - all boilerplate. A record auto-generates all of that from a one-line declaration. Records are the Java equivalent of data classes in Kotlin or named tuples in Python.
 
 ---
 
@@ -113,7 +113,7 @@ For `record Student(String name, int age, double gpa)`, Java automatically creat
 | Generated Item | What it does |
 |---------------|-------------|
 | `Student(String name, int age, double gpa)` | Canonical constructor |
-| `name()`, `age()`, `gpa()` | Accessor methods (getters) — NOTE: no "get" prefix |
+| `name()`, `age()`, `gpa()` | Accessor methods (getters) - NOTE: no "get" prefix |
 | `equals(Object o)` | Value-based equality (compares fields) |
 | `hashCode()` | Based on all fields |
 | `toString()` | `"Student[name=Alice, age=20, gpa=3.8]"` |
@@ -122,15 +122,15 @@ For `record Student(String name, int age, double gpa)`, Java automatically creat
 
 ### Key Characteristics of Records
 
-**1. Immutable** — record fields are implicitly `private final`. You cannot change them after construction.
+**1. Immutable** - record fields are implicitly `private final`. You cannot change them after construction.
 
-**2. No setters** — since fields are final, there are no setter methods generated.
+**2. No setters** - since fields are final, there are no setter methods generated.
 
-**3. Accessors use field name, not `getX()`** — `student.name()`, not `student.getName()`.
+**3. Accessors use field name, not `getX()`** - `student.name()`, not `student.getName()`.
 
-**4. Implicitly `final`** — you cannot extend a record or have a record extend another class (except `Object`).
+**4. Implicitly `final`** - you cannot extend a record or have a record extend another class (except `Object`).
 
-**5. Can implement interfaces** — records can implement interfaces.
+**5. Can implement interfaces** - records can implement interfaces.
 
 ---
 
@@ -141,7 +141,7 @@ Records have a special "compact constructor" that runs extra validation/logic in
 ```java
 public record Student(String name, int age, double gpa) {
 
-    // Compact constructor — no params, no this.field = field needed
+    // Compact constructor - no params, no this.field = field needed
     public Student {
         if (age < 0) throw new IllegalArgumentException("Age cannot be negative");
         if (gpa < 0.0 || gpa > 4.0) throw new IllegalArgumentException("Invalid GPA");
@@ -208,7 +208,7 @@ public record Employee(String name, String department) implements Printable {
 
 ## Real-World Analogy
 
-A record is like a **business card**. It holds fixed information (name, company, phone number) — you don't change the info on the card, you create a new one if details change. It comes with a standard format (toString), and two cards with the same info are considered identical (equals). Records are the business card of Java classes.
+A record is like a **business card**. It holds fixed information (name, company, phone number) - you don't change the info on the card, you create a new one if details change. It comes with a standard format (toString), and two cards with the same info are considered identical (equals). Records are the business card of Java classes.
 
 ---
 
@@ -248,7 +248,7 @@ public class RecordsDemo {
         System.out.println(p1); // Point[x=3, y=4]
 
         // Auto-generated equals (value-based!)
-        System.out.println(p1.equals(p2)); // true — same values
+        System.out.println(p1.equals(p2)); // true - same values
         System.out.println(p1.equals(p3)); // false
 
         // Accessor methods (no "get" prefix)
@@ -260,8 +260,8 @@ public class RecordsDemo {
         System.out.println(alice); // Student[name=Alice, age=20, gpa=9.2]
         System.out.println("Grade: " + alice.grade()); // Grade: A+
 
-        // Immutability — there are no setters
-        // alice.name = "Bob"; // ❌ Compile error — fields are final
+        // Immutability - there are no setters
+        // alice.name = "Bob"; //  Compile error - fields are final
     }
 }
 ```
@@ -279,7 +279,7 @@ Grade: A+
 
 ---
 
-### Example 2: Records in Real Use — API Response
+### Example 2: Records in Real Use - API Response
 
 ```java
 import java.util.List;
@@ -372,18 +372,18 @@ Circle: area=50.27, perimeter=25.13
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Trying to add setters to a record → ✅ **Fix**: Records are immutable — there are no setters. If you need to "change" a field, create a new instance
-- ❌ **Mistake**: Using `getName()` to access record fields → ✅ **Fix**: Record accessors don't have the `get` prefix — use `name()`, not `getName()`
-- ❌ **Mistake**: Trying to extend a record → ✅ **Fix**: Records are implicitly `final` and cannot be extended
-- ❌ **Mistake**: Adding instance fields to a record body → ✅ **Fix**: All record state must be declared in the record header `record Foo(Type field)`. You can add `static` fields in the body though
-- ❌ **Mistake**: Using records for mutable entities (like JPA database entities) → ✅ **Fix**: JPA entities need setters and a no-arg constructor — use regular classes for those
+- **Mistake**: Trying to add setters to a record →  **Fix**: Records are immutable - there are no setters. If you need to "change" a field, create a new instance
+- **Mistake**: Using `getName()` to access record fields →  **Fix**: Record accessors don't have the `get` prefix - use `name()`, not `getName()`
+- **Mistake**: Trying to extend a record →  **Fix**: Records are implicitly `final` and cannot be extended
+- **Mistake**: Adding instance fields to a record body →  **Fix**: All record state must be declared in the record header `record Foo(Type field)`. You can add `static` fields in the body though
+- **Mistake**: Using records for mutable entities (like JPA database entities) →  **Fix**: JPA entities need setters and a no-arg constructor - use regular classes for those
 
 ---
 
 ## Best Practices
 
 - Use records for DTOs (Data Transfer Objects), value objects, API responses/requests
-- Use compact constructors to validate input — don't skip validation just because it's easy
+- Use compact constructors to validate input - don't skip validation just because it's easy
 - Records make excellent map keys since they have correct `equals()` and `hashCode()`
 - In Spring Boot / REST APIs, use records for request/response bodies
 - Don't use records for JPA entities, builder pattern objects, or anything needing mutability
@@ -392,31 +392,31 @@ Circle: area=50.27, perimeter=25.13
 
 ## Interview Questions
 
-**Q: What is a record in Java?**  
+**Q: What is a record in Java?**
 A: A record is a special kind of class introduced in Java 16 for holding immutable data. It automatically generates a canonical constructor, accessor methods (without `get` prefix), `equals()`, `hashCode()`, and `toString()` based on the fields declared in the record header.
 
-**Q: What is the difference between a record and a regular class?**  
+**Q: What is the difference between a record and a regular class?**
 A: Records are immutable (fields are `private final`), have no setters, are implicitly `final` (cannot be extended), and have auto-generated implementations of equals, hashCode, and toString. Regular classes are mutable by default and require you to write all of this manually.
 
-**Q: What is a compact constructor in a record?**  
+**Q: What is a compact constructor in a record?**
 A: A compact constructor is a special constructor syntax in records where you write validation/transformation logic without re-listing the parameters or manually assigning `this.field = field`. The compiler handles field assignment after the compact constructor body runs.
 
-**Q: Can records implement interfaces?**  
+**Q: Can records implement interfaces?**
 A: Yes, records can implement interfaces. They just cannot extend any class other than the implicit `Record` superclass (and `Object`).
 
-**Q: Can you add methods to a record?**  
+**Q: Can you add methods to a record?**
 A: Yes. You can add any number of instance methods, static methods, and static fields to a record. You just cannot add non-static (instance) fields beyond what's declared in the record header.
 
 ---
 
 ## Quick Revision
 
-✔ Record = immutable data class with auto-generated constructor, accessors, equals, hashCode, toString  
-✔ Syntax: `record Name(Type field1, Type field2) { }`  
-✔ Accessor methods use field name, no `get` prefix: `.name()`, `.age()`  
-✔ Records are `final` — cannot be extended  
-✔ Compact constructor: validate without re-listing params or assigning fields  
-✔ Best for: DTOs, value objects, API response models  
+ Record = immutable data class with auto-generated constructor, accessors, equals, hashCode, toString
+ Syntax: `record Name(Type field1, Type field2) { }`
+ Accessor methods use field name, no `get` prefix: `.name()`, `.age()`
+ Records are `final` - cannot be extended
+ Compact constructor: validate without re-listing params or assigning fields
+ Best for: DTOs, value objects, API response models
 
 ---
 
@@ -432,4 +432,4 @@ A: Yes. You can add any number of instance methods, static methods, and static f
 
 ## Next Lesson
 
-**Lesson 10 — Sealed Classes**
+**Lesson 10 - Sealed Classes**

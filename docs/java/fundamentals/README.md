@@ -41,4 +41,4 @@ This module is designed for complete beginners and will help you build a strong 
 
 ## Next Step
 
-Start with **JAVA-001 – What is Java?**
+Start with **JAVA-001 - What is Java?**

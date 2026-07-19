@@ -13,14 +13,14 @@ keywords:
 
 # Classes and Objects
 
-> **Reading Time:** 9 Minutes  
+> **Reading Time:** 9 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-A **class** is a blueprint that describes what something looks like and what it can do. An **object** is an actual thing built from that blueprint. In Java, you define classes and then create as many objects as you want from them — each object gets its own copy of the data.
+A **class** is a blueprint that describes what something looks like and what it can do. An **object** is an actual thing built from that blueprint. In Java, you define classes and then create as many objects as you want from them - each object gets its own copy of the data.
 
 ---
 
@@ -46,9 +46,9 @@ A **class** is a blueprint that describes what something looks like and what it 
 
 A class in Java has three main parts:
 
-1. **Fields (instance variables)** — the data the object stores
-2. **Constructors** — special methods to create the object (next lesson)
-3. **Methods** — the behaviors the object can perform
+1. **Fields (instance variables)** - the data the object stores
+2. **Constructors** - special methods to create the object (next lesson)
+3. **Methods** - the behaviors the object can perform
 
 Here is the general syntax:
 
@@ -92,7 +92,7 @@ class Student {
     int age;
     double gpa;
 
-    // method — behavior of a Student object
+    // method - behavior of a Student object
     void introduce() {
         System.out.println("Hi, I'm " + name + ", age " + age);
     }
@@ -114,9 +114,9 @@ Student s1 = new Student();
 ```
 
 Breaking this down:
-- `Student` — the **type** (which class to use as blueprint)
-- `s1` — the **variable name** (reference to the object)
-- `new Student()` — actually creates the object in memory
+- `Student` - the **type** (which class to use as blueprint)
+- `s1` - the **variable name** (reference to the object)
+- `new Student()` - actually creates the object in memory
 
 ---
 
@@ -139,7 +139,7 @@ s1.study();
 
 ### Multiple Objects from the Same Class
 
-You can create as many objects as you want. Each object is **independent** — changing one doesn't affect another.
+You can create as many objects as you want. Each object is **independent** - changing one doesn't affect another.
 
 ```java
 Student s1 = new Student();
@@ -155,20 +155,20 @@ s1.introduce(); // Hi, I'm Alice, age 16
 s2.introduce(); // Hi, I'm Bob, age 17
 ```
 
-Think of it like this: you have one `Student` mold (class), but you can stamp out Alice, Bob, Charlie — as many individual students (objects) as you need.
+Think of it like this: you have one `Student` mold (class), but you can stamp out Alice, Bob, Charlie - as many individual students (objects) as you need.
 
 ---
 
 ### Object Reference vs Object
 
-An important concept: the variable `s1` doesn't *hold* the object — it holds a **reference** (like a pointer/address) to where the object lives in memory.
+An important concept: the variable `s1` doesn't *hold* the object - it holds a **reference** (like a pointer/address) to where the object lives in memory.
 
 ```java
 Student s1 = new Student();
 Student s2 = s1;  // s2 now points to the SAME object as s1!
 
 s1.name = "Alice";
-System.out.println(s2.name); // prints "Alice" — same object!
+System.out.println(s2.name); // prints "Alice" - same object!
 ```
 
 This is different from primitive types like `int`, which store the actual value.
@@ -177,7 +177,7 @@ This is different from primitive types like `int`, which store the actual value.
 
 ### The `null` Reference
 
-Before you assign an object, a reference variable holds `null` — meaning it points to nothing.
+Before you assign an object, a reference variable holds `null` - meaning it points to nothing.
 
 ```java
 Student s1 = null; // s1 points to nothing
@@ -284,9 +284,9 @@ Charlie has PASSED!
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Forgetting `new` when creating an object (`Student s1 = Student()`) → ✅ **Fix**: Always use `new`: `Student s1 = new Student()`
-- ❌ **Mistake**: Accessing a field before setting it (getting default values like 0 or null) → ✅ **Fix**: Always set field values after creating the object, or use a constructor (next lesson)
-- ❌ **Mistake**: Thinking two references are two objects (`Student s2 = s1` is NOT a new object) → ✅ **Fix**: Use `new` to create a truly new, separate object
+- **Mistake**: Forgetting `new` when creating an object (`Student s1 = Student()`) →  **Fix**: Always use `new`: `Student s1 = new Student()`
+- **Mistake**: Accessing a field before setting it (getting default values like 0 or null) →  **Fix**: Always set field values after creating the object, or use a constructor (next lesson)
+- **Mistake**: Thinking two references are two objects (`Student s2 = s1` is NOT a new object) →  **Fix**: Use `new` to create a truly new, separate object
 
 ---
 
@@ -294,31 +294,31 @@ Charlie has PASSED!
 
 - Name your class with a capital first letter and use a singular noun: `Student`, not `students` or `student`
 - Keep related fields and methods together in the same class
-- Don't create giant classes — if a class does too many things, split it up
+- Don't create giant classes - if a class does too many things, split it up
 - Use meaningful field names: `studentName` is better than `n`
 
 ---
 
 ## Interview Questions
 
-**Q: What is the difference between a class and an object in Java?**  
+**Q: What is the difference between a class and an object in Java?**
 A: A class is a blueprint/template that defines fields and methods. An object is an actual instance created from that blueprint using the `new` keyword. A class exists once in code; objects can be created many times from it.
 
-**Q: What is an instance variable?**  
+**Q: What is an instance variable?**
 A: An instance variable (or field) is a variable declared inside a class but outside any method. Each object (instance) of the class gets its own separate copy of instance variables.
 
-**Q: What is a NullPointerException?**  
+**Q: What is a NullPointerException?**
 A: A NullPointerException occurs when you try to access a field or call a method on a reference that is `null` (not pointing to any object). It's one of the most common runtime errors in Java.
 
 ---
 
 ## Quick Revision
 
-✔ A **class** is a blueprint with fields (data) and methods (behavior)  
-✔ An **object** is created from a class using the `new` keyword  
-✔ Use the **dot operator (`.`)** to access fields and methods on an object  
-✔ Each object has its own independent copy of instance variables  
-✔ A reference variable stores the *address* of an object, not the object itself  
+ A **class** is a blueprint with fields (data) and methods (behavior)
+ An **object** is created from a class using the `new` keyword
+ Use the **dot operator (`.`)** to access fields and methods on an object
+ Each object has its own independent copy of instance variables
+ A reference variable stores the *address* of an object, not the object itself
 
 ---
 

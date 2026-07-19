@@ -11,7 +11,7 @@ keywords:
 
 # What is Java?
 
-> **Reading Time:** 5 Minutes  
+> **Reading Time:** 5 Minutes
 > **Difficulty:** Beginner
 
 ---
@@ -84,7 +84,7 @@ Examples include many enterprise systems used by banks, insurance companies, gov
 
 ---
 
-## ⭐ Why is Java Popular?
+## Why is Java Popular?
 
 - Platform Independent
 - Object-Oriented
@@ -170,9 +170,9 @@ Operating System
 
 ## Common Misconceptions
 
-❌ Java and JavaScript are the same.
+ Java and JavaScript are the same.
 
-✅ They are completely different programming languages.
+ They are completely different programming languages.
 
 ---
 
@@ -192,15 +192,15 @@ Operating System
 
 ## Quick Revision
 
-✔ Java is a programming language.
+ Java is a programming language.
 
-✔ Java is platform independent.
+ Java is platform independent.
 
-✔ Java uses JVM.
+ Java uses JVM.
 
-✔ Java follows Object-Oriented Programming.
+ Java follows Object-Oriented Programming.
 
-✔ Java is widely used in enterprise applications.
+ Java is widely used in enterprise applications.
 
 ---
 

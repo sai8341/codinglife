@@ -15,7 +15,7 @@ keywords:
 
 # Java Data Types
 
-> **Reading Time:** 12 Minutes  
+> **Reading Time:** 12 Minutes
 > **Difficulty:** Beginner
 
 ---
@@ -103,17 +103,17 @@ public class DataTypesDemo {
         // Integer Types
         byte smallNumber = 125;
         int standardInt = 450000;
-        
+
         // Note: 'L' or 'l' suffix is required for long literals exceeding int range
-        long bankBalance = 15000000000L; 
+        long bankBalance = 15000000000L;
 
         // Decimal (Floating Point) Types
         // Note: 'f' or 'F' suffix is required for float literals
-        float discountPercentage = 15.5f; 
-        double scientificConstant = 9.80665; 
+        float discountPercentage = 15.5f;
+        double scientificConstant = 9.80665;
 
         // Character Type (single quotes only)
-        char currencySymbol = '$'; 
+        char currencySymbol = '$';
 
         // Boolean Type
         boolean isJavaFun = true;
@@ -145,7 +145,7 @@ Java uses two main memory regions to store data variables:
 └─────────────────┘               └─────────────────┘
 ```
 
-1.  **The Stack**: A fast, organized memory region. 
+1.  **The Stack**: A fast, organized memory region.
     *   All **primitive variables** (their type and actual values) are stored here.
     *   The **reference addresses** of object variables are also stored here.
 2.  **The Heap**: A larger, dynamic memory region used for objects.
@@ -156,12 +156,12 @@ Java uses two main memory regions to store data variables:
 
 ## Common Mistakes
 
-- ❌ **Forgetting the `L` or `f` suffix**:
+- **Forgetting the `L` or `f` suffix**:
   *   `float price = 10.99;` will throw a compiler error because Java treats all decimal literals as `double` by default.
   *   **Fix**: Write `float price = 10.99f;`.
-- ❌ **Integer Overflow**: Assigning a value outside a type's range:
+- **Integer Overflow**: Assigning a value outside a type's range:
   *   `byte score = 130;` will fail because the maximum value a `byte` can store is 127.
-- ❌ **Confusing char and String syntax**:
+- **Confusing char and String syntax**:
   *   Using double quotes for `char`: `char initial = "A";` or single quotes for `String`: `String word = 'Hello';`.
   *   **Fix**: Always use single quotes `'` for `char` and double quotes `"` for `String`.
 
@@ -206,4 +206,4 @@ Local variables (variables declared inside methods) do not receive default value
 
 ## Next Lesson
 
-**Lesson 010 — Type Casting**
+**Lesson 010 - Type Casting**

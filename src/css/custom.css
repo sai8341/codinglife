@@ -171,9 +171,42 @@ th {
 }
 
 /* Footer Link Adjustments */
+/* Footer Custom Layout */
 .footer {
-  background-color: #0b0f19;
-  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  background-color: var(--ifm-background-color) !important;
+  border-top: none !important;
+  padding: 3rem 0;
+}
+
+.custom-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-socials a {
+  color: var(--ifm-color-emphasis-700);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.footer-socials a:hover {
+  color: var(--ifm-color-primary);
+}
+
+.footer-copyright {
+  font-size: 0.95rem;
+  color: var(--ifm-color-emphasis-700);
+  font-weight: 600;
 }
 
 /* Navbar Logo custom styling */

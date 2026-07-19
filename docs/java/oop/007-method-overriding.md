@@ -13,14 +13,14 @@ keywords:
 
 # Method Overriding
 
-> **Reading Time:** 9 Minutes  
+> **Reading Time:** 9 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-**Method overriding** happens when a child class provides its own specific version of a method that already exists in the parent class. The child says: "I know you (parent) have a `speak()` method, but I'm going to do it MY way." This is the heart of **runtime polymorphism** — Java decides which version to call based on the actual object type, not the variable type.
+**Method overriding** happens when a child class provides its own specific version of a method that already exists in the parent class. The child says: "I know you (parent) have a `speak()` method, but I'm going to do it MY way." This is the heart of **runtime polymorphism** - Java decides which version to call based on the actual object type, not the variable type.
 
 ---
 
@@ -89,7 +89,7 @@ For an override to be valid, ALL of these must be true:
 
 ### The `@Override` Annotation
 
-`@Override` is an annotation you place above an overriding method. It tells the Java compiler: "I intend to override a parent method here — please verify this is correct."
+`@Override` is an annotation you place above an overriding method. It tells the Java compiler: "I intend to override a parent method here - please verify this is correct."
 
 ```java
 @Override
@@ -104,14 +104,14 @@ void speak() {
 
 ```java
 class Dog extends Animal {
-    // TYPO! This is NOT overriding — it's a new method called 'speek'
+    // TYPO! This is NOT overriding - it's a new method called 'speek'
     void speek() {  // Without @Override, no error!
         System.out.println("Dog says: Woof!");
     }
 }
 ```
 
-Always use `@Override` — it's free protection.
+Always use `@Override` - it's free protection.
 
 ---
 
@@ -134,7 +134,7 @@ Animal[] animals = {
 };
 
 for (Animal a : animals) {
-    a.speak();  // Each calls its OWN version — resolved at runtime
+    a.speak();  // Each calls its OWN version - resolved at runtime
 }
 ```
 
@@ -160,7 +160,7 @@ class Animal {
 
 class Dog extends Animal {
     @Override
-    Dog create() {  // Returns Dog (subtype of Animal) — valid override!
+    Dog create() {  // Returns Dog (subtype of Animal) - valid override!
         return new Dog();
     }
 }
@@ -178,9 +178,9 @@ class Dog extends Animal {
 
 ```java
 class Parent {
-    private void secret() { ... }       // can't override — child can't see it
-    static void classMethod() { ... }   // can't override — only hide
-    final void lockedMethod() { ... }   // can't override — compiler error
+    private void secret() { ... }       // can't override - child can't see it
+    static void classMethod() { ... }   // can't override - only hide
+    final void lockedMethod() { ... }   // can't override - compiler error
 }
 ```
 
@@ -190,7 +190,7 @@ class Parent {
 
 Think of a **restaurant franchise**.
 
-The parent company (Animal) has a standard recipe for "Burger" that all restaurants should have. But each specific location (Dog, Cat) can override that standard recipe with their local specialty version. When a customer walks into a specific location and orders a "Burger," they get *that location's* version — not the generic headquarters version.
+The parent company (Animal) has a standard recipe for "Burger" that all restaurants should have. But each specific location (Dog, Cat) can override that standard recipe with their local specialty version. When a customer walks into a specific location and orders a "Burger," they get *that location's* version - not the generic headquarters version.
 
 That's method overriding: the same "menu item" name, but each subclass serves its own version.
 
@@ -266,7 +266,7 @@ class Triangle extends Shape {
 
 public class Main {
     public static void main(String[] args) {
-        // Parent references, child objects — runtime polymorphism!
+        // Parent references, child objects - runtime polymorphism!
         Shape[] shapes = {
             new Circle("Red", 5),
             new Rectangle("Blue", 4, 6),
@@ -274,7 +274,7 @@ public class Main {
         };
 
         for (Shape s : shapes) {
-            s.displayInfo();  // Each calls ITS OWN area() — resolved at runtime
+            s.displayInfo();  // Each calls ITS OWN area() - resolved at runtime
         }
     }
 }
@@ -291,41 +291,41 @@ Color: Green, Area: 12.0
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Not using `@Override` and accidentally creating a new method with a typo → ✅ **Fix**: Always add `@Override` — the compiler will catch naming mistakes.
-- ❌ **Mistake**: Trying to override a `private` or `final` method → ✅ **Fix**: `private` methods are invisible to child classes; `final` methods are locked. Neither can be overridden.
-- ❌ **Mistake**: Confusing overriding with overloading → ✅ **Fix**: Overriding = same method signature in child class. Overloading = same method name with different parameters in the SAME class.
+- **Mistake**: Not using `@Override` and accidentally creating a new method with a typo →  **Fix**: Always add `@Override` - the compiler will catch naming mistakes.
+- **Mistake**: Trying to override a `private` or `final` method →  **Fix**: `private` methods are invisible to child classes; `final` methods are locked. Neither can be overridden.
+- **Mistake**: Confusing overriding with overloading →  **Fix**: Overriding = same method signature in child class. Overloading = same method name with different parameters in the SAME class.
 
 ---
 
 ## Best Practices
 
-- Always use `@Override` when overriding — treat it as mandatory, not optional
+- Always use `@Override` when overriding - treat it as mandatory, not optional
 - Call `super.method()` when you want to extend (not replace) the parent's behavior
-- Don't override just to do nothing — if a method makes no sense in the child, reconsider the design
-- Keep overriding methods focused — they should do what their name says
+- Don't override just to do nothing - if a method makes no sense in the child, reconsider the design
+- Keep overriding methods focused - they should do what their name says
 
 ---
 
 ## Interview Questions
 
-**Q: What is method overriding in Java?**  
+**Q: What is method overriding in Java?**
 A: Method overriding is when a child class provides its own implementation for a method that is already defined in its parent class. The overriding method must have the same name, same parameter list, and a compatible return type. It enables runtime polymorphism.
 
-**Q: What is dynamic method dispatch?**  
+**Q: What is dynamic method dispatch?**
 A: Dynamic method dispatch (runtime polymorphism) is when Java determines which overridden method to call at runtime based on the actual object type, not the reference type. If `Animal a = new Dog()` and you call `a.speak()`, Java calls Dog's `speak()` because the actual object is a Dog.
 
-**Q: Can you override a static method in Java?**  
-A: No. Static methods belong to the class, not to objects. A child class can define a static method with the same name (called method hiding), but this is not true overriding — dynamic dispatch does not apply to static methods.
+**Q: Can you override a static method in Java?**
+A: No. Static methods belong to the class, not to objects. A child class can define a static method with the same name (called method hiding), but this is not true overriding - dynamic dispatch does not apply to static methods.
 
 ---
 
 ## Quick Revision
 
-✔ Override = child provides its own version of a parent method  
-✔ Rules: same name, same parameters, same or covariant return type  
-✔ Use `@Override` — it's your safety net against typos  
-✔ Runtime polymorphism: Java picks the method based on **actual object type**  
-✔ Cannot override `private`, `static`, or `final` methods  
+ Override = child provides its own version of a parent method
+ Rules: same name, same parameters, same or covariant return type
+ Use `@Override` - it's your safety net against typos
+ Runtime polymorphism: Java picks the method based on **actual object type**
+ Cannot override `private`, `static`, or `final` methods
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: sealed-classes
 title: Sealed Classes
-description: Master Java 17 sealed classes — restrict class hierarchies with sealed, permits, non-sealed, and final for safer, more expressive code.
+description: Master Java 17 sealed classes - restrict class hierarchies with sealed, permits, non-sealed, and final for safer, more expressive code.
 sidebar_position: 10
 keywords:
   - Java
@@ -14,14 +14,14 @@ keywords:
 
 # Sealed Classes
 
-> **Reading Time:** 8 Minutes  
+> **Reading Time:** 8 Minutes
 > **Difficulty:** Intermediate
 
 ---
 
 ## Topic Summary
 
-Java 17 introduced **sealed classes** as a way to control which classes can extend or implement a given class or interface. Before sealed classes, any class could extend any other non-final class — there was no way to say "only these specific classes are allowed subclasses." Sealed classes fix this, enabling more precise modeling of data hierarchies and better support for pattern matching with `switch`.
+Java 17 introduced **sealed classes** as a way to control which classes can extend or implement a given class or interface. Before sealed classes, any class could extend any other non-final class - there was no way to say "only these specific classes are allowed subclasses." Sealed classes fix this, enabling more precise modeling of data hierarchies and better support for pattern matching with `switch`.
 
 ---
 
@@ -38,7 +38,7 @@ Java 17 introduced **sealed classes** as a way to control which classes can exte
 ## Prerequisites
 
 - Inheritance in Java (extends, implements)
-- Records (Lesson 9) — often used together with sealed classes
+- Records (Lesson 9) - often used together with sealed classes
 - Basic `instanceof` and `switch` understanding
 
 ---
@@ -58,7 +58,7 @@ Anyone could extend `Shape`:
 class Circle extends Shape { }
 class Square extends Shape { }
 class Triangle extends Shape { }
-// Anyone can add this — you can't stop it:
+// Anyone can add this - you can't stop it:
 class HackyShape extends Shape { } // ← you didn't intend this!
 ```
 
@@ -66,7 +66,7 @@ When processing shapes with `instanceof` chains, you couldn't be sure you handle
 
 ---
 
-### Sealed Classes — Controlling the Hierarchy
+### Sealed Classes - Controlling the Hierarchy
 
 A `sealed` class declares exactly which classes are allowed to extend it using `permits`:
 
@@ -82,22 +82,22 @@ Now **only** `Circle`, `Rectangle`, and `Triangle` can extend `Shape`. Any other
 
 Every class in the `permits` list must be one of three things:
 
-**1. `final`** — cannot be extended further (leaf node):
+**1. `final`** - cannot be extended further (leaf node):
 ```java
 public final class Circle extends Shape { }
 ```
 
-**2. `sealed`** — can be further extended, but also with restricted permits:
+**2. `sealed`** - can be further extended, but also with restricted permits:
 ```java
 public sealed class Rectangle extends Shape permits Square { }
 public final class Square extends Rectangle { }
 ```
 
-**3. `non-sealed`** — opens the hierarchy back up — any class can extend it:
+**3. `non-sealed`** - opens the hierarchy back up - any class can extend it:
 ```java
 public non-sealed class Triangle extends Shape { }
 // Now anyone can extend Triangle
-class IsoscelesTriangle extends Triangle { } // ✅ allowed
+class IsoscelesTriangle extends Triangle { } //  allowed
 ```
 
 ---
@@ -113,7 +113,7 @@ public record DebitCard(String cardNumber) implements Payment { }
 public record UPI(String vpa) implements Payment { }
 ```
 
-Records work perfectly with sealed interfaces — they're automatically `final`, satisfying the sealed contract.
+Records work perfectly with sealed interfaces - they're automatically `final`, satisfying the sealed contract.
 
 ---
 
@@ -132,17 +132,17 @@ static double calculateArea(Shape shape) {
 }
 ```
 
-Without sealed classes, you'd need a `default` case because the compiler can't know all subtypes. With sealed classes, the exhaustiveness check works — if you miss a case, it's a compile error.
+Without sealed classes, you'd need a `default` case because the compiler can't know all subtypes. With sealed classes, the exhaustiveness check works - if you miss a case, it's a compile error.
 
 ---
 
 ### Why Sealed Classes Improve Safety
 
-1. **Exhaustive pattern matching** — compiler ensures all cases are handled
-2. **Domain modeling** — precisely models "this can only be one of these things"
-3. **Prevents unintended extension** — third parties can't add unauthorized subclasses
-4. **Better API design** — clear documentation of allowed hierarchy
-5. **Works beautifully with records** — sealed interface + record subclasses = clean domain model
+1. **Exhaustive pattern matching** - compiler ensures all cases are handled
+2. **Domain modeling** - precisely models "this can only be one of these things"
+3. **Prevents unintended extension** - third parties can't add unauthorized subclasses
+4. **Better API design** - clear documentation of allowed hierarchy
+5. **Works beautifully with records** - sealed interface + record subclasses = clean domain model
 
 ---
 
@@ -157,7 +157,7 @@ Without sealed classes, you'd need a `default` case because the compiler can't k
 
 ## Real-World Analogy
 
-A sealed class is like a **company organizational chart** where only specific departments report to the CEO. You can't just create a new department and claim it reports to the CEO — you'd need explicit permission. `sealed` = the CEO; `permits` = the approved departments; `final` = leaf employees who manage no one; `non-sealed` = a manager who is allowed to hire freely.
+A sealed class is like a **company organizational chart** where only specific departments report to the CEO. You can't just create a new department and claim it reports to the CEO - you'd need explicit permission. `sealed` = the CEO; `permits` = the approved departments; `final` = leaf employees who manage no one; `non-sealed` = a manager who is allowed to hire freely.
 
 ---
 
@@ -166,17 +166,17 @@ A sealed class is like a **company organizational chart** where only specific de
 ### Example 1: Shape Hierarchy with Sealed Classes
 
 ```java
-// Sealed class — only these 3 can extend Shape
+// Sealed class - only these 3 can extend Shape
 sealed class Shape permits Circle, Rectangle, Triangle { }
 
-// final — cannot be extended further
+// final - cannot be extended further
 final class Circle extends Shape {
     private final double radius;
     Circle(double radius) { this.radius = radius; }
     double radius() { return radius; }
 }
 
-// sealed — can only be extended by Square
+// sealed - can only be extended by Square
 sealed class Rectangle extends Shape permits Square {
     private final double width, height;
     Rectangle(double width, double height) {
@@ -187,12 +187,12 @@ sealed class Rectangle extends Shape permits Square {
     double height() { return height; }
 }
 
-// Square extends Rectangle — must be final/sealed/non-sealed
+// Square extends Rectangle - must be final/sealed/non-sealed
 final class Square extends Rectangle {
     Square(double side) { super(side, side); }
 }
 
-// non-sealed — any class can extend Triangle
+// non-sealed - any class can extend Triangle
 non-sealed class Triangle extends Shape {
     private final double base, height;
     Triangle(double base, double height) {
@@ -205,7 +205,7 @@ non-sealed class Triangle extends Shape {
 
 public class SealedClassDemo {
     static double area(Shape shape) {
-        // Pattern matching switch — exhaustive!
+        // Pattern matching switch - exhaustive!
         return switch (shape) {
             case Circle c    -> Math.PI * c.radius() * c.radius();
             case Square s    -> s.width() * s.width();
@@ -272,7 +272,7 @@ public class PaymentDemo {
             case DebitCard dc  -> "Debit card debited ₹" + dc.amount();
             case UPI u         -> "UPI payment to " + u.vpa() + " of ₹" + u.amount();
             case Cash c        -> "Cash payment of ₹" + c.amount();
-            // No default needed — compiler knows all cases!
+            // No default needed - compiler knows all cases!
         };
     }
 
@@ -319,13 +319,13 @@ final class Failure<T> extends Result<T> {
 }
 
 // This would cause a COMPILE ERROR:
-// class Unknown extends Result<String> { } // ❌ Not permitted!
+// class Unknown extends Result<String> { } //  Not permitted!
 
 public class ResultDemo {
     static <T> String handle(Result<T> result) {
         return switch (result) {
-            case Success<T> s -> "✅ Success: " + s.value();
-            case Failure<T> f -> "❌ Error: " + f.error();
+            case Success<T> s -> " Success: " + s.value();
+            case Failure<T> f -> " Error: " + f.error();
         };
     }
 
@@ -338,18 +338,18 @@ public class ResultDemo {
 
 ### Output
 ```
-✅ Success: Data loaded
-❌ Error: Network timeout
+ Success: Data loaded
+ Error: Network timeout
 ```
 
 ---
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Forgetting to mark each permitted class as `final`, `sealed`, or `non-sealed` → ✅ **Fix**: Every class in the `permits` list must have one of these three modifiers — the compiler will tell you
-- ❌ **Mistake**: Trying to put permitted classes in a different package → ✅ **Fix**: All permitted subclasses must be in the same package as the sealed class (or the same module if using modules)
-- ❌ **Mistake**: Expecting sealed classes to work without the `permits` clause in different files → ✅ **Fix**: If permitted classes are in different files, you MUST include the `permits` clause; it's only optional when all subclasses are in the same file
-- ❌ **Mistake**: Using `default` in switch when you have a sealed class — makes you lose exhaustiveness checking → ✅ **Fix**: Omit `default` in switch on a sealed type so the compiler warns if you miss a case
+- **Mistake**: Forgetting to mark each permitted class as `final`, `sealed`, or `non-sealed` →  **Fix**: Every class in the `permits` list must have one of these three modifiers - the compiler will tell you
+- **Mistake**: Trying to put permitted classes in a different package →  **Fix**: All permitted subclasses must be in the same package as the sealed class (or the same module if using modules)
+- **Mistake**: Expecting sealed classes to work without the `permits` clause in different files →  **Fix**: If permitted classes are in different files, you MUST include the `permits` clause; it's only optional when all subclasses are in the same file
+- **Mistake**: Using `default` in switch when you have a sealed class - makes you lose exhaustiveness checking →  **Fix**: Omit `default` in switch on a sealed type so the compiler warns if you miss a case
 
 ---
 
@@ -357,39 +357,39 @@ public class ResultDemo {
 
 - Combine sealed classes with records for clean, immutable domain models
 - Use sealed interfaces when modeling "sum types" (a value can be one of several distinct types)
-- Avoid `non-sealed` unless you specifically need to open the hierarchy — it defeats the purpose
-- Use pattern matching `switch` with sealed classes — that's where they shine most
+- Avoid `non-sealed` unless you specifically need to open the hierarchy - it defeats the purpose
+- Use pattern matching `switch` with sealed classes - that's where they shine most
 - Model domain concepts like `Result<T>` (Success/Failure), `Payment` (Credit/Debit/UPI), `Event` types using sealed classes
 
 ---
 
 ## Interview Questions
 
-**Q: What is a sealed class in Java?**  
+**Q: What is a sealed class in Java?**
 A: A sealed class (Java 17) restricts which classes can extend or implement it, using the `sealed` keyword and `permits` clause. Only the explicitly listed classes are allowed to be subclasses. Each permitted subclass must be `final`, `sealed`, or `non-sealed`.
 
-**Q: What are the three modifiers a permitted subclass must have?**  
-A: (1) `final` — cannot be extended further. (2) `sealed` — can be extended, but with its own `permits` list. (3) `non-sealed` — opens the hierarchy, allowing any class to extend it.
+**Q: What are the three modifiers a permitted subclass must have?**
+A: (1) `final` - cannot be extended further. (2) `sealed` - can be extended, but with its own `permits` list. (3) `non-sealed` - opens the hierarchy, allowing any class to extend it.
 
-**Q: What is the benefit of sealed classes with switch?**  
-A: With sealed classes, the compiler knows the complete set of permitted subclasses. This enables exhaustive pattern matching in `switch` expressions — no `default` is needed, and the compiler gives a compile error if any case is missing. This eliminates an entire class of runtime bugs.
+**Q: What is the benefit of sealed classes with switch?**
+A: With sealed classes, the compiler knows the complete set of permitted subclasses. This enables exhaustive pattern matching in `switch` expressions - no `default` is needed, and the compiler gives a compile error if any case is missing. This eliminates an entire class of runtime bugs.
 
-**Q: How do sealed classes differ from `final` classes?**  
+**Q: How do sealed classes differ from `final` classes?**
 A: A `final` class cannot be extended at all. A `sealed` class can be extended, but only by specifically permitted subclasses. Sealed classes allow a controlled, limited hierarchy; final classes allow no hierarchy at all.
 
-**Q: Can an interface be sealed?**  
+**Q: Can an interface be sealed?**
 A: Yes. You can declare `sealed interface MyInterface permits Foo, Bar`. This works especially well with records, since records are implicitly `final` and satisfy the sealed interface contract perfectly.
 
 ---
 
 ## Quick Revision
 
-✔ `sealed` class + `permits` = restrict which classes can extend  
-✔ Each permitted subclass must be: `final`, `sealed`, or `non-sealed`  
-✔ `final` = no further extension; `sealed` = controlled extension; `non-sealed` = open again  
-✔ All permitted classes must be in the same package  
-✔ Sealed + pattern matching `switch` = exhaustive, compile-time-safe handling  
-✔ Combine with records for clean domain modeling  
+ `sealed` class + `permits` = restrict which classes can extend
+ Each permitted subclass must be: `final`, `sealed`, or `non-sealed`
+ `final` = no further extension; `sealed` = controlled extension; `non-sealed` = open again
+ All permitted classes must be in the same package
+ Sealed + pattern matching `switch` = exhaustive, compile-time-safe handling
+ Combine with records for clean domain modeling
 
 ---
 
@@ -405,4 +405,4 @@ A: Yes. You can declare `sealed interface MyInterface permits Foo, Bar`. This wo
 
 ## Next Lesson
 
-**Lesson 11 — Process vs Thread (Multithreading Module)**
+**Lesson 11 - Process vs Thread (Multithreading Module)**

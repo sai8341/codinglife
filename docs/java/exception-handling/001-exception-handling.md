@@ -14,14 +14,14 @@ keywords:
 
 # Exception Handling
 
-> **Reading Time:** 12 Minutes  
+> **Reading Time:** 12 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-An **exception** is an unexpected event that happens during program execution which disrupts the normal flow — like dividing by zero, accessing a null object, or reading a file that doesn't exist. Java provides the `try-catch-finally` mechanism to handle these errors gracefully instead of crashing the program.
+An **exception** is an unexpected event that happens during program execution which disrupts the normal flow - like dividing by zero, accessing a null object, or reading a file that doesn't exist. Java provides the `try-catch-finally` mechanism to handle these errors gracefully instead of crashing the program.
 
 ---
 
@@ -47,9 +47,9 @@ An **exception** is an unexpected event that happens during program execution wh
 
 ### What Is an Exception?
 
-An exception is a problem that arises during the **execution** of a program. The word "exception" means "exceptional condition" — something unusual happened that the program was not expecting.
+An exception is a problem that arises during the **execution** of a program. The word "exception" means "exceptional condition" - something unusual happened that the program was not expecting.
 
-When Java encounters an error during execution, it **throws an exception** — it creates an exception object describing what went wrong and stops the normal flow. If no code **catches** this exception, the program terminates and prints a stack trace (an error message showing where the problem occurred).
+When Java encounters an error during execution, it **throws an exception** - it creates an exception object describing what went wrong and stops the normal flow. If no code **catches** this exception, the program terminates and prints a stack trace (an error message showing where the problem occurred).
 
 Without exception handling:
 ```
@@ -69,7 +69,7 @@ java.lang.Throwable
 ├── java.lang.Error
 │   ├── StackOverflowError
 │   ├── OutOfMemoryError
-│   └── (other errors — do NOT catch these)
+│   └── (other errors - do NOT catch these)
 └── java.lang.Exception
     ├── IOException           ← Checked
     ├── SQLException          ← Checked
@@ -83,24 +83,24 @@ java.lang.Throwable
 ```
 
 **Key Classes:**
-- **Throwable** — The root of all errors and exceptions
-- **Error** — Serious JVM-level problems (OutOfMemoryError, StackOverflowError). You should almost never catch these.
-- **Exception** — Problems your program can reasonably recover from
-- **RuntimeException** — A subtype of Exception that does NOT need to be declared
+- **Throwable** - The root of all errors and exceptions
+- **Error** - Serious JVM-level problems (OutOfMemoryError, StackOverflowError). You should almost never catch these.
+- **Exception** - Problems your program can reasonably recover from
+- **RuntimeException** - A subtype of Exception that does NOT need to be declared
 
 ---
 
 ### Checked vs Unchecked Exceptions
 
-**Checked Exceptions** — The compiler FORCES you to handle them. If you call a method that might throw a checked exception, you MUST either surround it with `try-catch` or declare it with `throws`. Examples: `IOException`, `SQLException`, `FileNotFoundException`.
+**Checked Exceptions** - The compiler FORCES you to handle them. If you call a method that might throw a checked exception, you MUST either surround it with `try-catch` or declare it with `throws`. Examples: `IOException`, `SQLException`, `FileNotFoundException`.
 
-**Unchecked Exceptions** (RuntimeExceptions) — The compiler does NOT force you to handle them. They are caused by programming bugs and can happen anywhere. Examples: `NullPointerException`, `ArithmeticException`, `ArrayIndexOutOfBoundsException`.
+**Unchecked Exceptions** (RuntimeExceptions) - The compiler does NOT force you to handle them. They are caused by programming bugs and can happen anywhere. Examples: `NullPointerException`, `ArithmeticException`, `ArrayIndexOutOfBoundsException`.
 
 | Type | Examples | Must handle? |
 |---|---|---|
-| Checked | IOException, SQLException | ✅ Yes |
-| Unchecked (Runtime) | NullPointerException, ArithmeticException | ❌ No (but you should) |
-| Error | OutOfMemoryError, StackOverflowError | ❌ No (almost never) |
+| Checked | IOException, SQLException |  Yes |
+| Unchecked (Runtime) | NullPointerException, ArithmeticException |  No (but you should) |
+| Error | OutOfMemoryError, StackOverflowError |  No (almost never) |
 
 ---
 
@@ -119,7 +119,7 @@ try {
 **Rules:**
 - `try` block contains the risky code
 - `catch` block handles a specific type of exception
-- `finally` block ALWAYS executes — even if there was no exception, or even if there was one that wasn't caught
+- `finally` block ALWAYS executes - even if there was no exception, or even if there was one that wasn't caught
 
 ---
 
@@ -139,36 +139,36 @@ try {
 }
 ```
 
-⚠️ Always put **more specific** exception types **before** more general ones. If you put `catch (Exception e)` first, it will catch everything and the specific catch blocks below it will never run.
+ Always put **more specific** exception types **before** more general ones. If you put `catch (Exception e)` first, it will catch everything and the specific catch blocks below it will never run.
 
 ---
 
 ### Common Exception Types
 
-**NullPointerException** — Occurs when you try to use a variable that is `null` (has no object).
+**NullPointerException** - Occurs when you try to use a variable that is `null` (has no object).
 ```java
 String s = null;
 s.length(); // NullPointerException!
 ```
 
-**ArrayIndexOutOfBoundsException** — Occurs when you access an array with an invalid index.
+**ArrayIndexOutOfBoundsException** - Occurs when you access an array with an invalid index.
 ```java
 int[] arr = {1, 2, 3};
 arr[5]; // ArrayIndexOutOfBoundsException!
 ```
 
-**ArithmeticException** — Occurs on illegal math operations like dividing by zero.
+**ArithmeticException** - Occurs on illegal math operations like dividing by zero.
 ```java
 int x = 10 / 0; // ArithmeticException!
 ```
 
-**ClassCastException** — Occurs when you try to cast an object to an incompatible type.
+**ClassCastException** - Occurs when you try to cast an object to an incompatible type.
 ```java
 Object obj = "Hello";
 Integer num = (Integer) obj; // ClassCastException!
 ```
 
-**NumberFormatException** — Occurs when you try to convert an invalid String to a number.
+**NumberFormatException** - Occurs when you try to convert an invalid String to a number.
 ```java
 int n = Integer.parseInt("abc"); // NumberFormatException!
 ```
@@ -177,7 +177,7 @@ int n = Integer.parseInt("abc"); // NumberFormatException!
 
 ### `finally` Always Runs
 
-The `finally` block runs no matter what — whether the `try` block succeeded, an exception was thrown and caught, or an exception was thrown and not caught. It is used for **cleanup** code like closing files, database connections, etc.
+The `finally` block runs no matter what - whether the `try` block succeeded, an exception was thrown and caught, or an exception was thrown and not caught. It is used for **cleanup** code like closing files, database connections, etc.
 
 ---
 
@@ -185,9 +185,9 @@ The `finally` block runs no matter what — whether the `try` block succeeded, a
 
 Think of exception handling like a fire drill at school.
 
-- **try block** = Going about your normal school day (risky — a fire could start)
+- **try block** = Going about your normal school day (risky - a fire could start)
 - **catch block** = The fire alarm and evacuation procedure (handles the emergency)
-- **finally block** = Roll call after evacuation (always happens — whether there was a fire or not)
+- **finally block** = Roll call after evacuation (always happens - whether there was a fire or not)
 
 Without a fire drill plan, a fire means chaos and everyone runs out randomly (program crash). With a plan, the emergency is handled calmly and predictably.
 
@@ -277,7 +277,7 @@ Error: Cannot divide by zero!
 
 ---
 
-### Example 3: Exception Hierarchy — Catching Parent Types
+### Example 3: Exception Hierarchy - Catching Parent Types
 
 ```java
 public class HierarchyDemo {
@@ -301,7 +301,7 @@ public class HierarchyDemo {
         } catch (Exception e) {
             System.out.println("Exception type: " + e.getClass().getName());
             System.out.println("Message: " + e.getMessage());
-            // e.printStackTrace(); // Prints full stack trace — useful for debugging
+            // e.printStackTrace(); // Prints full stack trace - useful for debugging
         }
     }
 }
@@ -319,17 +319,17 @@ Message: Index 10 out of bounds for length 5
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Catching `Exception` as the first catch block → ✅ **Fix**: Always put specific exceptions BEFORE general ones
-- ❌ **Mistake**: Empty catch block — silently swallowing exceptions → ✅ **Fix**: Always log or handle the exception; at minimum print `e.getMessage()`
-- ❌ **Mistake**: Using exceptions for normal flow control (like checking if a number exists) → ✅ **Fix**: Use `if` checks for expected cases; exceptions are for unexpected errors
-- ❌ **Mistake**: Catching `Error` types like `OutOfMemoryError` → ✅ **Fix**: Almost never catch `Error` — these are JVM-level problems you cannot recover from
+- **Mistake**: Catching `Exception` as the first catch block →  **Fix**: Always put specific exceptions BEFORE general ones
+- **Mistake**: Empty catch block - silently swallowing exceptions →  **Fix**: Always log or handle the exception; at minimum print `e.getMessage()`
+- **Mistake**: Using exceptions for normal flow control (like checking if a number exists) →  **Fix**: Use `if` checks for expected cases; exceptions are for unexpected errors
+- **Mistake**: Catching `Error` types like `OutOfMemoryError` →  **Fix**: Almost never catch `Error` - these are JVM-level problems you cannot recover from
 
 ---
 
 ## Best Practices
 
 - Always catch the most specific exception type possible
-- Never swallow exceptions silently — always log them
+- Never swallow exceptions silently - always log them
 - Use `finally` (or try-with-resources) to close resources like files and database connections
 - Provide clear, user-friendly error messages in catch blocks
 - Use `e.getMessage()` for brief description and `e.printStackTrace()` only during debugging
@@ -338,27 +338,27 @@ Message: Index 10 out of bounds for length 5
 
 ## Interview Questions
 
-**Q: What is the difference between checked and unchecked exceptions?**  
-A: Checked exceptions are checked by the compiler at compile time — you MUST handle them with try-catch or declare them with `throws`. Examples: `IOException`, `SQLException`. Unchecked exceptions (RuntimeExceptions) are NOT checked at compile time and usually indicate programming bugs. Examples: `NullPointerException`, `ArithmeticException`.
+**Q: What is the difference between checked and unchecked exceptions?**
+A: Checked exceptions are checked by the compiler at compile time - you MUST handle them with try-catch or declare them with `throws`. Examples: `IOException`, `SQLException`. Unchecked exceptions (RuntimeExceptions) are NOT checked at compile time and usually indicate programming bugs. Examples: `NullPointerException`, `ArithmeticException`.
 
-**Q: Does `finally` always execute?**  
+**Q: Does `finally` always execute?**
 A: Almost always. `finally` executes even if an exception is thrown or caught. The only cases where `finally` might not run are: if the JVM crashes, if `System.exit()` is called inside the try block, or if the thread is killed.
 
-**Q: What is the difference between `Error` and `Exception`?**  
-A: Both extend `Throwable`. `Error` represents serious JVM problems (like `OutOfMemoryError`, `StackOverflowError`) that the application cannot reasonably recover from — you should almost never catch these. `Exception` represents conditions that a well-written application might want to catch and handle.
+**Q: What is the difference between `Error` and `Exception`?**
+A: Both extend `Throwable`. `Error` represents serious JVM problems (like `OutOfMemoryError`, `StackOverflowError`) that the application cannot reasonably recover from - you should almost never catch these. `Exception` represents conditions that a well-written application might want to catch and handle.
 
-**Q: Can you catch multiple exception types in one catch block?**  
+**Q: Can you catch multiple exception types in one catch block?**
 A: Yes, from Java 7 onwards, you can use the multi-catch syntax: `catch (IOException | SQLException e)`. This is cleaner when both exceptions are handled the same way.
 
 ---
 
 ## Quick Revision
 
-✔ Exception = unexpected runtime event that disrupts normal program flow  
-✔ Checked exceptions must be handled; unchecked (runtime) exceptions don't have to be  
-✔ `try` contains risky code, `catch` handles exceptions, `finally` always runs  
-✔ Put specific catches BEFORE general ones  
-✔ `Error` types are JVM-level — almost never catch them  
+ Exception = unexpected runtime event that disrupts normal program flow
+ Checked exceptions must be handled; unchecked (runtime) exceptions don't have to be
+ `try` contains risky code, `catch` handles exceptions, `finally` always runs
+ Put specific catches BEFORE general ones
+ `Error` types are JVM-level - almost never catch them
 
 ---
 

@@ -14,14 +14,14 @@ keywords:
 
 # Building REST APIs with Spring Boot
 
-> **Reading Time:** 18 Minutes  
+> **Reading Time:** 18 Minutes
 > **Difficulty:** Beginner to Intermediate
 
 ---
 
 ## Topic Summary
 
-REST (Representational State Transfer) is the standard way apps talk to each other over the internet. When your phone app loads data from a server, it's using a REST API. Spring Boot makes building REST APIs incredibly simple — you add a few annotations and your Java methods become internet-accessible endpoints. In this lesson, you'll build a complete Student CRUD API from scratch.
+REST (Representational State Transfer) is the standard way apps talk to each other over the internet. When your phone app loads data from a server, it's using a REST API. Spring Boot makes building REST APIs incredibly simple - you add a few annotations and your Java methods become internet-accessible endpoints. In this lesson, you'll build a complete Student CRUD API from scratch.
 
 ---
 
@@ -50,10 +50,10 @@ REST (Representational State Transfer) is the standard way apps talk to each oth
 REST is an architectural style for building APIs (Application Programming Interfaces). An API following REST principles is called a RESTful API.
 
 **Key REST Principles:**
-1. **Resources** — Everything is a resource (a Student, a Product, an Order). Resources are identified by URLs.
-2. **HTTP Methods** — Actions are expressed using HTTP methods (GET, POST, PUT, DELETE)
-3. **Stateless** — Each request is independent; the server doesn't remember previous requests
-4. **JSON** — Data is typically sent and received as JSON (JavaScript Object Notation)
+1. **Resources** - Everything is a resource (a Student, a Product, an Order). Resources are identified by URLs.
+2. **HTTP Methods** - Actions are expressed using HTTP methods (GET, POST, PUT, DELETE)
+3. **Stateless** - Each request is independent; the server doesn't remember previous requests
+4. **JSON** - Data is typically sent and received as JSON (JavaScript Object Notation)
 
 ---
 
@@ -177,7 +177,7 @@ Think of a REST API like a restaurant:
 ```java
 package com.example.demo.model;
 
-// Simple POJO (Plain Old Java Object) — no database yet
+// Simple POJO (Plain Old Java Object) - no database yet
 public class Student {
     private Long id;
     private String name;
@@ -305,7 +305,7 @@ public class StudentController {
 
     private final StudentService studentService;
 
-    // Constructor injection — Spring injects StudentService automatically
+    // Constructor injection - Spring injects StudentService automatically
     public StudentController(StudentService studentService) {
         this.studentService = studentService;
     }
@@ -401,20 +401,20 @@ curl http://localhost:8080/students
 # GET student by ID
 curl http://localhost:8080/students/1
 
-# POST — create new student
+# POST - create new student
 curl -X POST http://localhost:8080/students \
   -H "Content-Type: application/json" \
   -d '{"name":"John Doe","email":"john@example.com","age":21}'
 
-# PUT — update student with ID 1
+# PUT - update student with ID 1
 curl -X PUT http://localhost:8080/students/1 \
   -H "Content-Type: application/json" \
   -d '{"name":"Alice Updated","email":"alice@new.com","age":21}'
 
-# DELETE — delete student with ID 2
+# DELETE - delete student with ID 2
 curl -X DELETE http://localhost:8080/students/2
 
-# GET — search by name
+# GET - search by name
 curl "http://localhost:8080/students/search?name=Alice"
 ```
 
@@ -454,11 +454,11 @@ curl "http://localhost:8080/students/search?name=Alice"
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Returning plain Java objects when using `@Controller` (not `@RestController`) → ✅ **Fix**: Use `@RestController` for REST APIs, or add `@ResponseBody` to each method
-- ❌ **Mistake**: Forgetting `Content-Type: application/json` header in POST requests → ✅ **Fix**: Always include `Content-Type: application/json` when sending JSON body
-- ❌ **Mistake**: Using `@RequestParam` when you should use `@PathVariable` and vice versa → ✅ **Fix**: Use `@PathVariable` for `/students/{id}` (part of URL path), `@RequestParam` for `/students?name=Alice` (query string)
-- ❌ **Mistake**: Always returning 200 OK regardless of what happened → ✅ **Fix**: Return correct HTTP status codes — 201 for creation, 204 for deletion, 404 when not found
-- ❌ **Mistake**: Putting all logic inside the controller → ✅ **Fix**: Move business logic to a `@Service` class; keep controllers thin
+- **Mistake**: Returning plain Java objects when using `@Controller` (not `@RestController`) →  **Fix**: Use `@RestController` for REST APIs, or add `@ResponseBody` to each method
+- **Mistake**: Forgetting `Content-Type: application/json` header in POST requests →  **Fix**: Always include `Content-Type: application/json` when sending JSON body
+- **Mistake**: Using `@RequestParam` when you should use `@PathVariable` and vice versa →  **Fix**: Use `@PathVariable` for `/students/{id}` (part of URL path), `@RequestParam` for `/students?name=Alice` (query string)
+- **Mistake**: Always returning 200 OK regardless of what happened →  **Fix**: Return correct HTTP status codes - 201 for creation, 204 for deletion, 404 when not found
+- **Mistake**: Putting all logic inside the controller →  **Fix**: Move business logic to a `@Service` class; keep controllers thin
 
 ---
 
@@ -475,32 +475,32 @@ curl "http://localhost:8080/students/search?name=Alice"
 
 ## Interview Questions
 
-**Q: What is the difference between `@Controller` and `@RestController`?**  
-A: `@Controller` is used in Spring MVC for traditional web apps — methods return view names (like HTML templates). `@RestController` = `@Controller` + `@ResponseBody`, meaning every method's return value is serialized directly into the HTTP response body as JSON/XML. For REST APIs, always use `@RestController`.
+**Q: What is the difference between `@Controller` and `@RestController`?**
+A: `@Controller` is used in Spring MVC for traditional web apps - methods return view names (like HTML templates). `@RestController` = `@Controller` + `@ResponseBody`, meaning every method's return value is serialized directly into the HTTP response body as JSON/XML. For REST APIs, always use `@RestController`.
 
-**Q: What is the difference between `@PathVariable` and `@RequestParam`?**  
+**Q: What is the difference between `@PathVariable` and `@RequestParam`?**
 A: `@PathVariable` extracts values from the URL path itself (e.g., `/students/{id}` where `/students/42` gives `id=42`). `@RequestParam` extracts values from the query string (e.g., `/students?name=Alice` gives `name="Alice"`). Path variables are used for resource identifiers; query params for filtering/sorting.
 
-**Q: What HTTP status code should a POST endpoint return when a resource is successfully created?**  
+**Q: What HTTP status code should a POST endpoint return when a resource is successfully created?**
 A: 201 Created (not 200 OK). Use `ResponseEntity.status(HttpStatus.CREATED).body(createdObject)`. 200 OK means the request succeeded but does not specifically indicate creation.
 
-**Q: What does `@RequestBody` do?**  
+**Q: What does `@RequestBody` do?**
 A: It tells Spring to read the HTTP request body and deserialize it into a Java object. Spring uses Jackson (included with `spring-boot-starter-web`) to convert JSON to the Java type specified in the parameter. For example, `@RequestBody Student student` reads the JSON body and maps it to a `Student` object.
 
-**Q: What is `ResponseEntity` and why use it?**  
+**Q: What is `ResponseEntity` and why use it?**
 A: `ResponseEntity<T>` is a wrapper around your response that lets you control the HTTP status code, headers, and body. Without it, Spring returns 200 OK for everything. With it, you can return `ResponseEntity.notFound().build()` for 404 or `ResponseEntity.status(HttpStatus.CREATED).body(obj)` for 201.
 
 ---
 
 ## Quick Revision
 
-✔ REST = Resources accessed via URLs + HTTP methods (GET, POST, PUT, DELETE)  
-✔ `@RestController` = `@Controller` + `@ResponseBody` → returns JSON  
-✔ `@GetMapping`, `@PostMapping`, `@PutMapping`, `@DeleteMapping` map HTTP methods  
-✔ `@PathVariable` → extracts from URL path (`/students/{id}`)  
-✔ `@RequestBody` → reads JSON from request body → Java object  
-✔ `@RequestParam` → reads query parameters (`?name=Alice`)  
-✔ Use `ResponseEntity` to control HTTP status codes (200, 201, 204, 404)  
+ REST = Resources accessed via URLs + HTTP methods (GET, POST, PUT, DELETE)
+ `@RestController` = `@Controller` + `@ResponseBody` → returns JSON
+ `@GetMapping`, `@PostMapping`, `@PutMapping`, `@DeleteMapping` map HTTP methods
+ `@PathVariable` → extracts from URL path (`/students/{id}`)
+ `@RequestBody` → reads JSON from request body → Java object
+ `@RequestParam` → reads query parameters (`?name=Alice`)
+ Use `ResponseEntity` to control HTTP status codes (200, 201, 204, 404)
 
 ---
 
@@ -515,4 +515,4 @@ A: `ResponseEntity<T>` is a wrapper around your response that lets you control t
 
 ## Next Lesson
 
-**Lesson 4 — Spring Data JPA**
+**Lesson 4 - Spring Data JPA**

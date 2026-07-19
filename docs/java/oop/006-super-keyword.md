@@ -13,14 +13,14 @@ keywords:
 
 # The super Keyword
 
-> **Reading Time:** 8 Minutes  
+> **Reading Time:** 8 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-The `super` keyword in Java is used inside a child class to refer to its **parent class**. Just like `this` refers to the current object, `super` refers to the parent's version of things — calling the parent's constructor, invoking the parent's method, or accessing the parent's field. It's the bridge from child to parent.
+The `super` keyword in Java is used inside a child class to refer to its **parent class**. Just like `this` refers to the current object, `super` refers to the parent's version of things - calling the parent's constructor, invoking the parent's method, or accessing the parent's field. It's the bridge from child to parent.
 
 ---
 
@@ -51,7 +51,7 @@ That's where `super` comes in. It's a reference to the **parent class** from ins
 
 ---
 
-### Use Case 1: Calling the Parent Constructor — `super()`
+### Use Case 1: Calling the Parent Constructor - `super()`
 
 When you create a child object, Java requires that the parent part of the object also gets initialized. You do this by calling the parent's constructor using `super(arguments)` inside the child's constructor.
 
@@ -71,7 +71,7 @@ class Dog extends Animal {
     String breed;
 
     Dog(String name, int age, String breed) {
-        super(name, age);  // MUST be first — calls Animal's constructor
+        super(name, age);  // MUST be first - calls Animal's constructor
         this.breed = breed;
         System.out.println("Dog constructor called. Breed: " + breed);
     }
@@ -101,11 +101,11 @@ class Dog extends Animal {
 }
 ```
 
-But if the parent has ONLY parameterized constructors (no default), you MUST call `super(args)` yourself — otherwise Java won't know what arguments to pass.
+But if the parent has ONLY parameterized constructors (no default), you MUST call `super(args)` yourself - otherwise Java won't know what arguments to pass.
 
 ---
 
-### Use Case 2: Calling a Parent Method — `super.methodName()`
+### Use Case 2: Calling a Parent Method - `super.methodName()`
 
 When a child **overrides** a parent method, it replaces the parent's behavior. But sometimes you want to use the parent's behavior AND add to it. You can call the parent's version using `super.methodName()`.
 
@@ -131,7 +131,7 @@ Without `super.displayInfo()`, calling `dog.displayInfo()` would only run the Do
 
 ---
 
-### Use Case 3: Accessing a Parent Field — `super.fieldName`
+### Use Case 3: Accessing a Parent Field - `super.fieldName`
 
 If a child class has a field with the same name as a parent field, you can use `super.fieldName` to access the parent's version.
 
@@ -154,14 +154,14 @@ Note: Hiding fields (same name in parent and child) is generally a bad practice.
 
 ---
 
-### `super` vs `this` — Side by Side
+### `super` vs `this` - Side by Side
 
 | Feature | `this` | `super` |
 |---|---|---|
 | Refers to | Current object | Parent class |
-| Call constructor | `this()` — same class | `super()` — parent class |
-| Access method | `this.method()` | `super.method()` — parent's version |
-| Access field | `this.field` | `super.field` — parent's field |
+| Call constructor | `this()` - same class | `super()` - parent class |
+| Access method | `this.method()` | `super.method()` - parent's version |
+| Access field | `this.field` | `super.field` - parent's field |
 | First statement rule | Only `this()` in constructors | Only `super()` in constructors |
 | Can be used together? | Only one of `this()` or `super()` can be the first statement |
 
@@ -173,7 +173,7 @@ Think of `super` like calling your parent on the phone.
 
 You're a Doctor (child). Your parent is a Scientist (parent). When you write a research paper (override a method), you still reference your parent's earlier work (call `super.method()`). And before you started your medical degree (child constructor), you needed your parent to fill out the enrollment paperwork (parent constructor called via `super()`).
 
-`super` is how you say: "Hey parent — I need something from you."
+`super` is how you say: "Hey parent - I need something from you."
 
 ---
 
@@ -262,41 +262,41 @@ Tesla Model 3 is starting...
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Not calling `super()` when parent has only parameterized constructors → ✅ **Fix**: Always explicitly call `super(args)` as the first line in the child constructor when the parent has no default constructor.
-- ❌ **Mistake**: Trying to put code before `super()` in a constructor → ✅ **Fix**: `super()` must be the absolute first statement. No code can come before it.
-- ❌ **Mistake**: Using `super` in a static method → ✅ **Fix**: `super` refers to the parent of an *object*, so it cannot be used in a static context. Remove `static`.
+- **Mistake**: Not calling `super()` when parent has only parameterized constructors →  **Fix**: Always explicitly call `super(args)` as the first line in the child constructor when the parent has no default constructor.
+- **Mistake**: Trying to put code before `super()` in a constructor →  **Fix**: `super()` must be the absolute first statement. No code can come before it.
+- **Mistake**: Using `super` in a static method →  **Fix**: `super` refers to the parent of an *object*, so it cannot be used in a static context. Remove `static`.
 
 ---
 
 ## Best Practices
 
-- Always call `super()` explicitly in child constructors — don't rely on implicit calls, it's clearer
+- Always call `super()` explicitly in child constructors - don't rely on implicit calls, it's clearer
 - Use `super.method()` when you want to extend (not completely replace) the parent's behavior
-- Avoid hiding parent fields with same-named child fields — it causes confusion
+- Avoid hiding parent fields with same-named child fields - it causes confusion
 - Chain constructors using `super()` to keep initialization DRY (Don't Repeat Yourself)
 
 ---
 
 ## Interview Questions
 
-**Q: What is the `super` keyword in Java?**  
+**Q: What is the `super` keyword in Java?**
 A: `super` is a reference to the parent class of the current object. It's used to call the parent's constructor (`super()`), invoke the parent's method (`super.methodName()`), or access the parent's field (`super.fieldName`).
 
-**Q: When must `super()` be the first statement?**  
+**Q: When must `super()` be the first statement?**
 A: `super()` (calling the parent constructor) must always be the first statement in a child class constructor. This ensures that the parent portion of the object is fully initialized before the child adds its own initialization.
 
-**Q: What happens if you don't write `super()` in a child constructor?**  
+**Q: What happens if you don't write `super()` in a child constructor?**
 A: If the parent has a no-args constructor, Java automatically inserts `super()` as the first line. If the parent has ONLY parameterized constructors (no no-args), not calling `super(args)` causes a compile error because Java doesn't know which parent constructor to call.
 
 ---
 
 ## Quick Revision
 
-✔ `super` refers to the **parent class** from inside a child class  
-✔ `super()` calls the parent's constructor — must be the **first statement**  
-✔ `super.method()` calls the parent's version of an overridden method  
-✔ Java auto-inserts `super()` only if the parent has a no-args constructor  
-✔ Cannot use `super` in static methods  
+ `super` refers to the **parent class** from inside a child class
+ `super()` calls the parent's constructor - must be the **first statement**
+ `super.method()` calls the parent's version of an overridden method
+ Java auto-inserts `super()` only if the parent has a no-args constructor
+ Cannot use `super` in static methods
 
 ---
 

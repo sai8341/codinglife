@@ -14,14 +14,14 @@ keywords:
 
 # Installing Java (JDK 21)
 
-> **Reading Time:** 8 Minutes  
+> **Reading Time:** 8 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-Before you write a single line of Java, you need to install the JDK (Java Development Kit) on your computer. This lesson walks you through installing JDK 21 (the latest LTS version) on Windows, setting the PATH environment variable, and choosing an editor — VS Code or IntelliJ IDEA.
+Before you write a single line of Java, you need to install the JDK (Java Development Kit) on your computer. This lesson walks you through installing JDK 21 (the latest LTS version) on Windows, setting the PATH environment variable, and choosing an editor - VS Code or IntelliJ IDEA.
 
 ---
 
@@ -37,7 +37,7 @@ Before you write a single line of Java, you need to install the JDK (Java Develo
 
 ## Prerequisites
 
-- Lesson 004 — JDK vs JRE vs JVM (understand what JDK is)
+- Lesson 004 - JDK vs JRE vs JVM (understand what JDK is)
 - A Windows computer with internet access
 - Basic knowledge of navigating Windows (Control Panel, Environment Variables)
 
@@ -58,7 +58,7 @@ Always use an LTS version for learning and projects.
 
 ### Step 1: Download JDK 21
 
-You have two options — both are free:
+You have two options - both are free:
 
 #### Option A: Oracle JDK 21 (Recommended for beginners)
 1. Go to: **https://www.oracle.com/java/technologies/downloads/**
@@ -67,7 +67,7 @@ You have two options — both are free:
 4. File will be named something like: `jdk-21_windows-x64_bin.exe`
 
 #### Option B: OpenJDK 21 (100% open source)
-1. Go to: **https://adoptium.net/** (Eclipse Temurin — trusted OpenJDK build)
+1. Go to: **https://adoptium.net/** (Eclipse Temurin - trusted OpenJDK build)
 2. Select: **Temurin 21 (LTS)**
 3. Choose: **Windows x64 JDK**
 4. Download the `.msi` installer
@@ -80,7 +80,7 @@ You have two options — both are free:
 
 1. **Run the installer** (double-click the `.exe` or `.msi` file)
 2. Click **Next** through the installation wizard
-3. Note the installation path — usually: `C:\Program Files\Java\jdk-21` or `C:\Program Files\Eclipse Adoptium\jdk-21.x.x.x-hotspot`
+3. Note the installation path - usually: `C:\Program Files\Java\jdk-21` or `C:\Program Files\Eclipse Adoptium\jdk-21.x.x.x-hotspot`
 4. Click **Install**
 5. Click **Finish** when done
 
@@ -111,7 +111,7 @@ This tells Windows (and other tools like Maven, Gradle, IDEs) where Java is inst
 
 ### Step 4: Verify Installation
 
-Open a **new** Command Prompt or PowerShell window (important — reopen it to load new environment variables):
+Open a **new** Command Prompt or PowerShell window (important - reopen it to load new environment variables):
 
 ```bash
 # Check Java version
@@ -135,7 +135,7 @@ javac 21.0.1
 C:\Program Files\Java\jdk-21
 ```
 
-If you see the version numbers — **Java is installed! 🎉**
+If you see the version numbers - **Java is installed! **
 
 ---
 
@@ -145,7 +145,7 @@ You have two great free options:
 
 ---
 
-#### Option A: VS Code + Extension Pack for Java ⭐ (Recommended for beginners)
+#### Option A: VS Code + Extension Pack for Java  (Recommended for beginners)
 
 **Why VS Code?**
 - Free and lightweight
@@ -173,7 +173,7 @@ This installs 6 extensions:
 2. Open VS Code → File → Open Folder → select `C:\JavaProjects`
 3. Create file: `HelloWorld.java`
 4. Write your code
-5. Click the **▶ Run** button (top right) — VS Code compiles and runs automatically!
+5. Click the ** Run** button (top right) - VS Code compiles and runs automatically!
 
 ---
 
@@ -186,7 +186,7 @@ This installs 6 extensions:
 
 **Installation:**
 1. Go to: **https://www.jetbrains.com/idea/download/**
-2. Download **Community** edition (NOT Ultimate — that's paid)
+2. Download **Community** edition (NOT Ultimate - that's paid)
 3. Run the installer
 4. Open IntelliJ IDEA
 5. Click **"New Project"**
@@ -204,7 +204,7 @@ This installs 6 extensions:
 | **Weight** | Lightweight (~80 MB) | Heavy (~600 MB) |
 | **Languages** | All languages | Mainly Java/JVM |
 | **Java Support** | Good (with extensions) | Excellent (built-in) |
-| **Beginner friendly** | ✅ Yes | Moderate |
+| **Beginner friendly** |  Yes | Moderate |
 | **Industry use** | Very common | Most common for Java |
 | **Recommended for** | Beginners | Intermediate+ |
 
@@ -243,7 +243,7 @@ java HelloWorld
 ```
 
 ```java
-// HelloWorld.java — Your very first Java program!
+// HelloWorld.java - Your very first Java program!
 public class HelloWorld {
     public static void main(String[] args) {
         System.out.println("Java is installed and working!");
@@ -262,42 +262,42 @@ Java version: 21.0.1
 
 ## Common Mistakes
 
-- ❌ **Mistake**: `java` command not found after installing → ✅ **Fix**: Close and reopen the terminal. If still not working, check PATH has `%JAVA_HOME%\bin`.
-- ❌ **Mistake**: Multiple Java versions causing conflicts → ✅ **Fix**: Check `java -version`. If wrong version shows, update JAVA_HOME and PATH to point to JDK 21.
-- ❌ **Mistake**: Downloading JRE instead of JDK → ✅ **Fix**: Always download **JDK** (has javac compiler). JRE alone can't compile.
-- ❌ **Mistake**: File saved as `HelloWorld.java.txt` in Notepad → ✅ **Fix**: In Notepad's "Save As" dialog, change "Save as type" to "All Files (*.*)" and name it `HelloWorld.java`.
+- **Mistake**: `java` command not found after installing →  **Fix**: Close and reopen the terminal. If still not working, check PATH has `%JAVA_HOME%\bin`.
+- **Mistake**: Multiple Java versions causing conflicts →  **Fix**: Check `java -version`. If wrong version shows, update JAVA_HOME and PATH to point to JDK 21.
+- **Mistake**: Downloading JRE instead of JDK →  **Fix**: Always download **JDK** (has javac compiler). JRE alone can't compile.
+- **Mistake**: File saved as `HelloWorld.java.txt` in Notepad →  **Fix**: In Notepad's "Save As" dialog, change "Save as type" to "All Files (*.*)" and name it `HelloWorld.java`.
 
 ---
 
 ## Best Practices
 
 - Always install the latest **LTS version** of JDK (currently 21)
-- Set **JAVA_HOME** properly — many tools depend on it
-- Use VS Code or IntelliJ — avoid writing Java in Notepad for real projects
+- Set **JAVA_HOME** properly - many tools depend on it
+- Use VS Code or IntelliJ - avoid writing Java in Notepad for real projects
 - If you work on multiple projects needing different Java versions, use **SDKMAN** (Linux/Mac) or **jEnv** to manage multiple JDK versions
 
 ---
 
 ## Interview Questions
 
-**Q: What is JAVA_HOME and why is it needed?**  
+**Q: What is JAVA_HOME and why is it needed?**
 A: `JAVA_HOME` is an environment variable that points to the JDK installation directory. Many Java tools, IDEs, and build systems (Maven, Gradle) use `JAVA_HOME` to find the JDK they need to compile and run Java programs.
 
-**Q: What is the difference between the java and javac commands?**  
-A: `javac` is the **Java compiler** — it compiles `.java` source files into `.class` bytecode files. `java` is the **Java launcher** — it starts the JVM and runs the compiled `.class` file.
+**Q: What is the difference between the java and javac commands?**
+A: `javac` is the **Java compiler** - it compiles `.java` source files into `.class` bytecode files. `java` is the **Java launcher** - it starts the JVM and runs the compiled `.class` file.
 
-**Q: Why should I use JDK 21 instead of JDK 8?**  
+**Q: Why should I use JDK 21 instead of JDK 8?**
 A: JDK 21 is the latest LTS version with modern features (virtual threads, records, pattern matching), better performance, and active security support. JDK 8 is old (2014) and while still maintained, lacks modern improvements.
 
 ---
 
 ## Quick Revision
 
-✔ Download JDK 21 from **oracle.com** or **adoptium.net**  
-✔ Set `JAVA_HOME` to JDK installation path  
-✔ Add `%JAVA_HOME%\bin` to system **PATH**  
-✔ Verify: `java -version` and `javac -version`  
-✔ Use **VS Code + Extension Pack for Java** (beginners) or **IntelliJ IDEA Community** (intermediate)  
+ Download JDK 21 from **oracle.com** or **adoptium.net**
+ Set `JAVA_HOME` to JDK installation path
+ Add `%JAVA_HOME%\bin` to system **PATH**
+ Verify: `java -version` and `javac -version`
+ Use **VS Code + Extension Pack for Java** (beginners) or **IntelliJ IDEA Community** (intermediate)
 
 ---
 
@@ -311,4 +311,4 @@ A: JDK 21 is the latest LTS version with modern features (virtual threads, recor
 
 ## Next Lesson
 
-**Lesson 007 — Your First Java Program**
+**Lesson 007 - Your First Java Program**

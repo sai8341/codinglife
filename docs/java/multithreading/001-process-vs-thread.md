@@ -1,7 +1,7 @@
 ---
 id: process-vs-thread
 title: Process vs Thread
-description: Understand the difference between processes and threads in Java — what they are, why threads exist, and how multithreading enables concurrent execution.
+description: Understand the difference between processes and threads in Java - what they are, why threads exist, and how multithreading enables concurrent execution.
 sidebar_position: 1
 keywords:
   - Java
@@ -14,14 +14,14 @@ keywords:
 
 # Process vs Thread
 
-> **Reading Time:** 7 Minutes  
+> **Reading Time:** 7 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-A **process** is a running program — like Chrome or a Java app — with its own memory space. A **thread** is a smaller unit of execution that lives *inside* a process. Multiple threads can run inside the same process, sharing memory. Threads allow a program to do multiple things at once — like downloading a file while keeping the UI responsive. This is called **multithreading**.
+A **process** is a running program - like Chrome or a Java app - with its own memory space. A **thread** is a smaller unit of execution that lives *inside* a process. Multiple threads can run inside the same process, sharing memory. Threads allow a program to do multiple things at once - like downloading a file while keeping the UI responsive. This is called **multithreading**.
 
 ---
 
@@ -37,7 +37,7 @@ A **process** is a running program — like Chrome or a Java app — with its ow
 
 ## Prerequisites
 
-- No prerequisites — this is the first lesson in the Multithreading module
+- No prerequisites - this is the first lesson in the Multithreading module
 
 ---
 
@@ -52,7 +52,7 @@ A **process** is an independent, self-contained program in execution. When you l
 - At least one **thread** (the main thread)
 - A unique **Process ID (PID)**
 
-Processes are **isolated** — one process cannot directly access another process's memory. If Chrome crashes, it doesn't crash Notepad.
+Processes are **isolated** - one process cannot directly access another process's memory. If Chrome crashes, it doesn't crash Notepad.
 
 ```
 Process A (Chrome)     Process B (Your Java App)
@@ -63,7 +63,7 @@ Process A (Chrome)     Process B (Your Java App)
 │ Thread 1          │   │ main thread           │
 │ Thread 2          │   │ ...                   │
 └──────────────────┘   └──────────────────────┘
-       ↕ OS isolation ↕
+        OS isolation
 (Processes cannot share memory directly)
 ```
 
@@ -99,9 +99,9 @@ Process: Java Application
 
 Threads are called lightweight because:
 - Creating a thread is much faster and cheaper than creating a new process
-- Threads share the process's memory — no need to duplicate memory space
+- Threads share the process's memory - no need to duplicate memory space
 - Context switching between threads is faster than between processes
-- Communication between threads is easy (shared memory) vs. processes (need IPC — inter-process communication)
+- Communication between threads is easy (shared memory) vs. processes (need IPC - inter-process communication)
 
 ---
 
@@ -115,14 +115,14 @@ Threads are called lightweight because:
 | Overhead | High | Low |
 | Example | Chrome + Notepad + Spotify | Chrome loading page while streaming music |
 
-**Multitasking** = running multiple programs at once (OS level)  
+**Multitasking** = running multiple programs at once (OS level)
 **Multithreading** = running multiple tasks within one program (application level)
 
 ---
 
 ### Why Do We Need Threads?
 
-Without threads, programs are **single-threaded** — they do one thing at a time:
+Without threads, programs are **single-threaded** - they do one thing at a time:
 1. Download file...
 2. Wait for download to finish...
 3. THEN respond to user clicks
@@ -141,7 +141,7 @@ Real-world use cases:
 
 ### The CPU Perspective
 
-Modern CPUs have multiple **cores** — each core can execute one thread at a time. With 8 cores, 8 threads truly run at the same time (parallel). On a single-core CPU, the OS **rapidly switches** between threads — so fast it appears simultaneous (concurrent, not truly parallel).
+Modern CPUs have multiple **cores** - each core can execute one thread at a time. With 8 cores, 8 threads truly run at the same time (parallel). On a single-core CPU, the OS **rapidly switches** between threads - so fast it appears simultaneous (concurrent, not truly parallel).
 
 ```
 Single Core CPU          Multi-Core CPU
@@ -199,11 +199,11 @@ Is Daemon: false
 
 ---
 
-### Example 2: Process vs Thread — Memory Sharing
+### Example 2: Process vs Thread - Memory Sharing
 
 ```java
 public class MemorySharingDemo {
-    // Static variable — shared across ALL threads
+    // Static variable - shared across ALL threads
     static int sharedCounter = 0;
 
     public static void main(String[] args) throws InterruptedException {
@@ -229,12 +229,12 @@ public class MemorySharingDemo {
         t2.join();
 
         System.out.println("Final shared counter: " + sharedCounter);
-        // Note: result may vary due to race condition — we'll fix this in synchronization!
+        // Note: result may vary due to race condition - we'll fix this in synchronization!
     }
 }
 ```
 
-### Output (approximate — may vary due to thread ordering)
+### Output (approximate - may vary due to thread ordering)
 ```
 Main thread: main
 Thread-1 incremented: 1
@@ -247,11 +247,11 @@ Final shared counter: 10
 
 ---
 
-### Example 3: Why Threads Help — Simulating Concurrent Tasks
+### Example 3: Why Threads Help - Simulating Concurrent Tasks
 
 ```java
 public class WhyThreadsDemo {
-    // Single-threaded approach — tasks run one after another
+    // Single-threaded approach - tasks run one after another
     static void runSequentially() throws InterruptedException {
         long start = System.currentTimeMillis();
         System.out.println("=== Sequential ===");
@@ -261,7 +261,7 @@ public class WhyThreadsDemo {
             (System.currentTimeMillis() - start) + "ms");
     }
 
-    // Multi-threaded approach — tasks run concurrently
+    // Multi-threaded approach - tasks run concurrently
     static void runConcurrently() throws InterruptedException {
         long start = System.currentTimeMillis();
         System.out.println("\n=== Concurrent ===");
@@ -318,10 +318,10 @@ Concurrent done in: 2001ms
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Thinking threads are completely independent programs → ✅ **Fix**: Threads are part of the same process — they share memory, which is both powerful and dangerous (race conditions)
-- ❌ **Mistake**: Thinking Java is always single-threaded → ✅ **Fix**: Java programs always have multiple threads — the JVM starts `main`, `GC`, `Finalizer` threads at minimum
-- ❌ **Mistake**: Thinking more threads always means faster → ✅ **Fix**: Too many threads cause overhead from context switching — there's an optimal number based on CPU cores and task type
-- ❌ **Mistake**: Confusing thread and process → ✅ **Fix**: Process = an entire running program with its own memory. Thread = a task running inside that program, sharing the program's memory
+- **Mistake**: Thinking threads are completely independent programs →  **Fix**: Threads are part of the same process - they share memory, which is both powerful and dangerous (race conditions)
+- **Mistake**: Thinking Java is always single-threaded →  **Fix**: Java programs always have multiple threads - the JVM starts `main`, `GC`, `Finalizer` threads at minimum
+- **Mistake**: Thinking more threads always means faster →  **Fix**: Too many threads cause overhead from context switching - there's an optimal number based on CPU cores and task type
+- **Mistake**: Confusing thread and process →  **Fix**: Process = an entire running program with its own memory. Thread = a task running inside that program, sharing the program's memory
 
 ---
 
@@ -329,7 +329,7 @@ Concurrent done in: 2001ms
 
 - Use threads for tasks that can run independently and in parallel
 - Be aware that shared memory between threads requires synchronization (we'll cover this later)
-- Don't create thousands of bare threads — use thread pools (ExecutorService) for production
+- Don't create thousands of bare threads - use thread pools (ExecutorService) for production
 - Daemon threads (background threads) automatically die when the main thread finishes
 - Use `Thread.currentThread().getName()` for debugging to know which thread is running
 
@@ -337,28 +337,28 @@ Concurrent done in: 2001ms
 
 ## Interview Questions
 
-**Q: What is the difference between a process and a thread?**  
-A: A process is an independent program in execution with its own memory space. A thread is a lightweight unit of execution inside a process — multiple threads share the process's heap memory. Process creation is expensive; thread creation is cheap.
+**Q: What is the difference between a process and a thread?**
+A: A process is an independent program in execution with its own memory space. A thread is a lightweight unit of execution inside a process - multiple threads share the process's heap memory. Process creation is expensive; thread creation is cheap.
 
-**Q: Why are threads called lightweight processes?**  
+**Q: Why are threads called lightweight processes?**
 A: Threads are cheaper to create and switch between than processes. They share the parent process's memory space so no memory duplication is needed. Context switching between threads is faster than between processes.
 
-**Q: What is the difference between multitasking and multithreading?**  
-A: Multitasking involves running multiple processes (programs) simultaneously at the OS level. Multithreading involves running multiple threads within a single process — multiple tasks within one program.
+**Q: What is the difference between multitasking and multithreading?**
+A: Multitasking involves running multiple processes (programs) simultaneously at the OS level. Multithreading involves running multiple threads within a single process - multiple tasks within one program.
 
-**Q: How many threads does a Java program start with?**  
+**Q: How many threads does a Java program start with?**
 A: At minimum, the JVM starts several threads: the `main` thread (your program's entry point), the `Garbage Collector` thread, the `Finalizer` thread, and JVM internal threads.
 
 ---
 
 ## Quick Revision
 
-✔ Process = running program, own memory, isolated from other processes  
-✔ Thread = task inside a process, shares process memory  
-✔ Threads are lightweight — cheaper to create and switch than processes  
-✔ Threads share heap but each has its own stack and program counter  
-✔ Multithreading = multiple threads in one process doing concurrent work  
-✔ Java always has a `main` thread — plus JVM background threads  
+ Process = running program, own memory, isolated from other processes
+ Thread = task inside a process, shares process memory
+ Threads are lightweight - cheaper to create and switch than processes
+ Threads share heap but each has its own stack and program counter
+ Multithreading = multiple threads in one process doing concurrent work
+ Java always has a `main` thread - plus JVM background threads
 
 ---
 
@@ -373,4 +373,4 @@ A: At minimum, the JVM starts several threads: the `main` thread (your program's
 
 ## Next Lesson
 
-**Lesson 2 — Creating Threads**
+**Lesson 2 - Creating Threads**

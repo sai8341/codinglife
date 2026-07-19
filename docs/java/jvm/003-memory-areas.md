@@ -1,7 +1,7 @@
 ---
 id: memory-areas
 title: JVM Memory Areas
-description: Deep dive into the five JVM runtime data areas — Heap, Stack, Method Area, PC Register, and Native Method Stack — and what gets stored where.
+description: Deep dive into the five JVM runtime data areas - Heap, Stack, Method Area, PC Register, and Native Method Stack - and what gets stored where.
 sidebar_position: 3
 keywords:
   - Java
@@ -14,14 +14,14 @@ keywords:
 
 # JVM Memory Areas
 
-> **Reading Time:** 10 Minutes  
+> **Reading Time:** 10 Minutes
 > **Difficulty:** Intermediate
 
 ---
 
 ## Topic Summary
 
-The JVM divides its memory into five distinct areas, each with a specific purpose. Understanding where different data lives — objects on the Heap, method calls on the Stack, class metadata in the Method Area — is essential for writing efficient Java code and debugging memory problems.
+The JVM divides its memory into five distinct areas, each with a specific purpose. Understanding where different data lives - objects on the Heap, method calls on the Stack, class metadata in the Method Area - is essential for writing efficient Java code and debugging memory problems.
 
 ---
 
@@ -52,7 +52,7 @@ The JVM divides its memory into five distinct areas, each with a specific purpos
 │                                                                 │
 │  ┌───────────────────────┐  ┌──────────────────────────────┐   │
 │  │      Method Area      │  │            Heap              │   │
-│  │  (shared — all threads)│  │  (shared — all threads)      │   │
+│  │  (shared - all threads)│  │  (shared - all threads)      │   │
 │  │                       │  │                              │   │
 │  │ - Class metadata      │  │  - All objects (new Foo())   │   │
 │  │ - Static variables    │  │  - Instance variables        │   │
@@ -83,7 +83,7 @@ The JVM divides its memory into five distinct areas, each with a specific purpos
 
 **Shared between all threads.**
 
-The Method Area stores information about **loaded classes** — not instances, but the class blueprints themselves.
+The Method Area stores information about **loaded classes** - not instances, but the class blueprints themselves.
 
 What's stored here:
 - **Class metadata**: class name, superclass, interfaces, access modifiers
@@ -147,7 +147,7 @@ We'll cover this in detail in Garbage Collection lessons.
 
 ### Area 3: Stack (Java Virtual Machine Stack)
 
-**Private — one Stack per thread.**
+**Private - one Stack per thread.**
 
 The Stack stores **method call information**. Every time a method is called, a new **Stack Frame** is pushed onto the stack. When the method returns, its frame is popped.
 
@@ -160,8 +160,8 @@ Each Stack Frame contains:
 public class StackDemo {
     public static void main(String[] args) {
         // Frame for main() is pushed onto the Stack
-        int a = 5;        // local variable — stored in main's Stack Frame
-        int b = 10;       // local variable — stored in main's Stack Frame
+        int a = 5;        // local variable - stored in main's Stack Frame
+        int b = 10;       // local variable - stored in main's Stack Frame
         int result = add(a, b);  // add() frame pushed on top
         System.out.println(result);
         // main() frame is popped when main() returns
@@ -169,7 +169,7 @@ public class StackDemo {
 
     public static int add(int x, int y) {
         // Frame for add() is pushed on the Stack
-        int sum = x + y;  // local variable — stored in add's Stack Frame
+        int sum = x + y;  // local variable - stored in add's Stack Frame
         return sum;
         // add() frame is popped when it returns
     }
@@ -178,26 +178,26 @@ public class StackDemo {
 
 Stack memory is much faster than Heap because allocation/deallocation is just a pointer increment/decrement. But it has limited size.
 
-> ⚠️ **StackOverflowError** happens when the stack runs out of space — usually from infinite or very deep recursion.
+>  **StackOverflowError** happens when the stack runs out of space - usually from infinite or very deep recursion.
 
 ---
 
 ### Area 4: PC Register (Program Counter Register)
 
-**Private — one per thread.**
+**Private - one per thread.**
 
-The PC Register holds the **memory address of the current instruction** being executed by that thread. Think of it as a bookmark — it tells the JVM "this thread is currently at this bytecode instruction."
+The PC Register holds the **memory address of the current instruction** being executed by that thread. Think of it as a bookmark - it tells the JVM "this thread is currently at this bytecode instruction."
 
 - When a method is executing, the PC Register holds the address of the current bytecode instruction.
 - When a native method is executing, the PC Register value is undefined.
 
-This is how the JVM can pause a thread, switch to another, then resume the first one right where it left off — the PC Register remembers the exact position.
+This is how the JVM can pause a thread, switch to another, then resume the first one right where it left off - the PC Register remembers the exact position.
 
 ---
 
 ### Area 5: Native Method Stack
 
-**Private — one per thread.**
+**Private - one per thread.**
 
 Similar to the JVM Stack, but used specifically for **native (C/C++) method calls** invoked via JNI (Java Native Interface).
 
@@ -211,7 +211,7 @@ When a Java method calls a native method, the native method's execution context 
 |---|---|---|
 | What's stored | Local variables, method frames | Objects, arrays, instance vars |
 | Thread safety | Thread-private (inherently safe) | Shared (needs synchronization) |
-| Size | Small (typically 256KB–1MB) | Large (up to -Xmx limit) |
+| Size | Small (typically 256KB-1MB) | Large (up to -Xmx limit) |
 | Allocation speed | Very fast (pointer move) | Slower (GC overhead) |
 | Lifetime | Method scope | Until GC collects it |
 | Error when full | `StackOverflowError` | `OutOfMemoryError` |
@@ -219,7 +219,7 @@ When a Java method calls a native method, the native method's execution context 
 
 ---
 
-### What Goes Where? — Complete Picture
+### What Goes Where? - Complete Picture
 
 ```java
 public class WhatGoesWhere {
@@ -254,9 +254,9 @@ public class WhatGoesWhere {
 ## Real-World Analogy
 
 Think of the JVM memory like an **office building**:
-- The **Method Area** is the **company handbook** — class blueprints and rules shared by everyone.
-- The **Heap** is the **office floor** — where all the actual work items (objects) are stored, shared among all workers.
-- The **Stack** is each employee's **personal desk** — their current task, papers (local variables), and call notes. Each employee (thread) has their own desk.
+- The **Method Area** is the **company handbook** - class blueprints and rules shared by everyone.
+- The **Heap** is the **office floor** - where all the actual work items (objects) are stored, shared among all workers.
+- The **Stack** is each employee's **personal desk** - their current task, papers (local variables), and call notes. Each employee (thread) has their own desk.
 - The **PC Register** is the **bookmark** in the document each employee is currently reading.
 
 ---
@@ -266,10 +266,10 @@ Think of the JVM memory like an **office building**:
 ```java
 public class MemoryAreaDemo {
 
-    // Static variable — stored in Method Area
+    // Static variable - stored in Method Area
     static int objectCount = 0;
 
-    // Instance variable — stored in Heap (as part of object)
+    // Instance variable - stored in Heap (as part of object)
     String name;
     int id;
 
@@ -280,7 +280,7 @@ public class MemoryAreaDemo {
     }
 
     public String getInfo() {
-        // Local variables — stored in Stack Frame
+        // Local variables - stored in Stack Frame
         String prefix = "Employee #";  // reference on Stack, String in Heap
         int tempId = this.id;          // primitive copy on Stack
         return prefix + tempId + ": " + this.name;
@@ -296,7 +296,7 @@ public class MemoryAreaDemo {
         System.out.println(emp2.getInfo());
         System.out.println(emp3.getInfo());
 
-        // Static variable — accessed from Method Area
+        // Static variable - accessed from Method Area
         System.out.println("Total objects: " + objectCount);
     }
 }
@@ -314,46 +314,46 @@ Total objects: 3
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Thinking local variables (primitives) are stored on the Heap → ✅ **Fix**: Primitive local variables are stored on the Stack. Only objects and arrays go on the Heap.
-- ❌ **Mistake**: Confusing static variables with instance variables storage → ✅ **Fix**: Static variables live in the Method Area; instance variables live in the Heap as part of the object.
-- ❌ **Mistake**: Thinking each object has its own copy of method bytecode → ✅ **Fix**: Method bytecode is stored once in the Method Area, shared by all instances.
-- ❌ **Mistake**: Assuming the Stack is unlimited → ✅ **Fix**: Each thread has a limited Stack size (configurable with `-Xss`). Deep recursion causes `StackOverflowError`.
+- **Mistake**: Thinking local variables (primitives) are stored on the Heap →  **Fix**: Primitive local variables are stored on the Stack. Only objects and arrays go on the Heap.
+- **Mistake**: Confusing static variables with instance variables storage →  **Fix**: Static variables live in the Method Area; instance variables live in the Heap as part of the object.
+- **Mistake**: Thinking each object has its own copy of method bytecode →  **Fix**: Method bytecode is stored once in the Method Area, shared by all instances.
+- **Mistake**: Assuming the Stack is unlimited →  **Fix**: Each thread has a limited Stack size (configurable with `-Xss`). Deep recursion causes `StackOverflowError`.
 
 ---
 
 ## Best Practices
 
-- Minimize object creation in tight loops — every `new` goes to the Heap and adds GC pressure.
+- Minimize object creation in tight loops - every `new` goes to the Heap and adds GC pressure.
 - Prefer primitive types over wrapper types for local variables where performance matters.
 - Use `-Xss` to increase Stack size only when dealing with deep recursion, not as a default.
-- Be careful with static variables — they live in the Method Area for the entire application lifetime, which can be a memory leak if they hold references to objects.
+- Be careful with static variables - they live in the Method Area for the entire application lifetime, which can be a memory leak if they hold references to objects.
 
 ---
 
 ## Interview Questions
 
-**Q: What is stored in the JVM Stack vs the Heap?**  
-A: The Stack stores method call frames, which contain local variables (including references to objects) and intermediate calculation values. It is private to each thread. The Heap stores all object instances and arrays — it's shared among all threads. The reference variable (pointer) lives on the Stack, while the actual object lives on the Heap.
+**Q: What is stored in the JVM Stack vs the Heap?**
+A: The Stack stores method call frames, which contain local variables (including references to objects) and intermediate calculation values. It is private to each thread. The Heap stores all object instances and arrays - it's shared among all threads. The reference variable (pointer) lives on the Stack, while the actual object lives on the Heap.
 
-**Q: What is the difference between PermGen and Metaspace?**  
+**Q: What is the difference between PermGen and Metaspace?**
 A: PermGen (Permanent Generation) was the old Method Area in Java 7 and below. It had a fixed maximum size, causing `OutOfMemoryError: PermGen space` when too many classes were loaded. Java 8 replaced it with Metaspace, which stores class metadata in native memory and grows dynamically, eliminating this issue. You can still set a max with `-XX:MaxMetaspaceSize`.
 
-**Q: What error occurs when the Stack is full? When the Heap is full?**  
+**Q: What error occurs when the Stack is full? When the Heap is full?**
 A: A full Stack causes `java.lang.StackOverflowError`, typically from infinite or very deep recursion. A full Heap causes `java.lang.OutOfMemoryError: Java heap space`, typically from creating too many objects or memory leaks.
 
-**Q: Are static variables stored on the Heap?**  
+**Q: Are static variables stored on the Heap?**
 A: No. Static variables are stored in the Method Area (Metaspace in Java 8+). However, if a static variable holds a reference to an object, that referenced object lives on the Heap.
 
 ---
 
 ## Quick Revision
 
-✔ **Method Area** — class metadata, static variables, method bytecode (shared, permanent-ish)  
-✔ **Heap** — all objects and arrays (shared, GC-managed)  
-✔ **Stack** — method frames with local variables (per-thread, fast)  
-✔ **PC Register** — current instruction address (per-thread)  
-✔ **Native Method Stack** — tracks native C/C++ method calls (per-thread)  
-✔ Stack overflow → `StackOverflowError`; Heap overflow → `OutOfMemoryError`  
+ **Method Area** - class metadata, static variables, method bytecode (shared, permanent-ish)
+ **Heap** - all objects and arrays (shared, GC-managed)
+ **Stack** - method frames with local variables (per-thread, fast)
+ **PC Register** - current instruction address (per-thread)
+ **Native Method Stack** - tracks native C/C++ method calls (per-thread)
+ Stack overflow → `StackOverflowError`; Heap overflow → `OutOfMemoryError`
 
 ---
 
@@ -367,4 +367,4 @@ A: No. Static variables are stored in the Method Area (Metaspace in Java 8+). Ho
 
 ## Next Lesson
 
-**Lesson 4 — Garbage Collection: How Java Frees Memory Automatically**
+**Lesson 4 - Garbage Collection: How Java Frees Memory Automatically**

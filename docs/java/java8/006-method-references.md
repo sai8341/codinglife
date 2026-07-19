@@ -1,7 +1,7 @@
 ---
 id: method-references
 title: Method References
-description: Learn the 4 types of Java method references — static, instance, arbitrary instance, and constructor — as cleaner shorthand for lambdas.
+description: Learn the 4 types of Java method references - static, instance, arbitrary instance, and constructor - as cleaner shorthand for lambdas.
 sidebar_position: 6
 keywords:
   - Java
@@ -13,7 +13,7 @@ keywords:
 
 # Method References
 
-> **Reading Time:** 7 Minutes  
+> **Reading Time:** 7 Minutes
 > **Difficulty:** Beginner
 
 ---
@@ -93,7 +93,7 @@ Function<Integer, Integer> abs = Math::abs;
 // String.valueOf
 Function<Integer, String> intToStr = String::valueOf;
 
-// System.out.println — that's a static reference!
+// System.out.println - that's a static reference!
 Consumer<String> printer = System.out::println;
 ```
 
@@ -201,10 +201,10 @@ Use a **lambda** when:
 - You want inline logic
 
 ```java
-// Use method reference — cleaner
+// Use method reference - cleaner
 list.stream().map(String::toUpperCase).forEach(System.out::println);
 
-// Use lambda — you need custom logic
+// Use lambda - you need custom logic
 list.stream().map(s -> s.toUpperCase() + "!").forEach(System.out::println);
 ```
 
@@ -352,47 +352,47 @@ C
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Writing `obj::method()` with parentheses → ✅ **Fix**: Method references don't have parentheses: `obj::method` not `obj::method()`
-- ❌ **Mistake**: Using a method reference when the lambda modifies the argument → ✅ **Fix**: If you need to do `s -> s.trim().toUpperCase()`, that's two steps — use a lambda, not a single method reference
-- ❌ **Mistake**: Confusing Type 2 and Type 3 — both use `ClassName::method` sometimes → ✅ **Fix**: Type 2 uses a **specific instance variable** (`myObj::method`); Type 3 uses the **class name** when the method is called on the input parameter itself (`String::toUpperCase`)
-- ❌ **Mistake**: Using constructor reference when constructor doesn't match the functional interface → ✅ **Fix**: The constructor's parameters must match the functional interface's method signature
+- **Mistake**: Writing `obj::method()` with parentheses →  **Fix**: Method references don't have parentheses: `obj::method` not `obj::method()`
+- **Mistake**: Using a method reference when the lambda modifies the argument →  **Fix**: If you need to do `s -> s.trim().toUpperCase()`, that's two steps - use a lambda, not a single method reference
+- **Mistake**: Confusing Type 2 and Type 3 - both use `ClassName::method` sometimes →  **Fix**: Type 2 uses a **specific instance variable** (`myObj::method`); Type 3 uses the **class name** when the method is called on the input parameter itself (`String::toUpperCase`)
+- **Mistake**: Using constructor reference when constructor doesn't match the functional interface →  **Fix**: The constructor's parameters must match the functional interface's method signature
 
 ---
 
 ## Best Practices
 
-- Use method references whenever a lambda body is just a single method call — it's cleaner
+- Use method references whenever a lambda body is just a single method call - it's cleaner
 - `System.out::println` is one of the most common and useful method references
 - Use constructor references (`ClassName::new`) with stream `map()` to create objects from data
-- Don't force method references if they make the code harder to read — lambdas are fine too
+- Don't force method references if they make the code harder to read - lambdas are fine too
 - Combine method references with Stream API for clean, fluent data processing pipelines
 
 ---
 
 ## Interview Questions
 
-**Q: What is a method reference in Java?**  
+**Q: What is a method reference in Java?**
 A: A method reference is a shorthand syntax for a lambda expression that calls an existing method. It uses the `::` operator. For example, `String::toUpperCase` is equivalent to `s -> s.toUpperCase()`.
 
-**Q: What are the 4 types of method references?**  
+**Q: What are the 4 types of method references?**
 A: (1) Static: `ClassName::staticMethod`, (2) Instance of specific object: `object::instanceMethod`, (3) Instance of arbitrary object: `ClassName::instanceMethod`, (4) Constructor: `ClassName::new`.
 
-**Q: What is the difference between a method reference and a lambda?**  
-A: Both implement functional interfaces. A method reference is simply a cleaner syntax for lambdas that only call a single method without modification. Lambdas are more flexible — they can contain any expression or block of code.
+**Q: What is the difference between a method reference and a lambda?**
+A: Both implement functional interfaces. A method reference is simply a cleaner syntax for lambdas that only call a single method without modification. Lambdas are more flexible - they can contain any expression or block of code.
 
-**Q: Can you use method references for constructors?**  
+**Q: Can you use method references for constructors?**
 A: Yes. Constructor references use the syntax `ClassName::new`. The functional interface's method signature must match the constructor's parameters. For example, `ArrayList::new` works as a `Supplier<ArrayList>`.
 
 ---
 
 ## Quick Revision
 
-✔ Method reference = shorthand for lambda that calls one method: `Class::method`  
-✔ Type 1 — Static: `Integer::parseInt`  
-✔ Type 2 — Specific instance: `myObj::method`  
-✔ Type 3 — Arbitrary instance (on parameter): `String::toUpperCase`  
-✔ Type 4 — Constructor: `ArrayList::new`  
-✔ Use when lambda body is just one method call — otherwise use lambda  
+ Method reference = shorthand for lambda that calls one method: `Class::method`
+ Type 1 - Static: `Integer::parseInt`
+ Type 2 - Specific instance: `myObj::method`
+ Type 3 - Arbitrary instance (on parameter): `String::toUpperCase`
+ Type 4 - Constructor: `ArrayList::new`
+ Use when lambda body is just one method call - otherwise use lambda
 
 ---
 
@@ -407,4 +407,4 @@ A: Yes. Constructor references use the syntax `ClassName::new`. The functional i
 
 ## Next Lesson
 
-**Lesson 7 — Date and Time API**
+**Lesson 7 - Date and Time API**

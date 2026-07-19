@@ -14,14 +14,14 @@ keywords:
 
 # Default and Static Interface Methods
 
-> **Reading Time:** 7 Minutes  
+> **Reading Time:** 7 Minutes
 > **Difficulty:** Beginner
 
 ---
 
 ## Topic Summary
 
-Before Java 8, interfaces could only have abstract methods — no implementations allowed. Java 8 changed this by adding **default** and **static** methods to interfaces. This made it possible to add new methods to existing interfaces without breaking all the classes that implement them. It's a powerful feature for API evolution and backward compatibility.
+Before Java 8, interfaces could only have abstract methods - no implementations allowed. Java 8 changed this by adding **default** and **static** methods to interfaces. This made it possible to add new methods to existing interfaces without breaking all the classes that implement them. It's a powerful feature for API evolution and backward compatibility.
 
 ---
 
@@ -38,7 +38,7 @@ Before Java 8, interfaces could only have abstract methods — no implementation
 ## Prerequisites
 
 - Basic Java interfaces and abstract classes
-- Lambda Expressions (Lesson 1) — helpful context
+- Lambda Expressions (Lesson 1) - helpful context
 
 ---
 
@@ -46,7 +46,7 @@ Before Java 8, interfaces could only have abstract methods — no implementation
 
 ### The Problem Before Java 8
 
-Imagine you shipped a Java library with an interface `Vehicle` used by thousands of developers. Now you want to add a new method `startEngine()`. Before Java 8, adding that method to the interface would **break every class** implementing `Vehicle` — they'd all get a compile error unless they added the method.
+Imagine you shipped a Java library with an interface `Vehicle` used by thousands of developers. Now you want to add a new method `startEngine()`. Before Java 8, adding that method to the interface would **break every class** implementing `Vehicle` - they'd all get a compile error unless they added the method.
 
 The only workarounds were ugly:
 - Use an abstract class (but Java doesn't support multiple inheritance of classes)
@@ -59,14 +59,14 @@ Java 8 solved this with **default methods**.
 
 ### Default Methods
 
-A `default` method in an interface has a body — a real implementation. Classes that implement the interface **automatically inherit** the default method. They can also **override** it if they want custom behavior.
+A `default` method in an interface has a body - a real implementation. Classes that implement the interface **automatically inherit** the default method. They can also **override** it if they want custom behavior.
 
 Syntax:
 ```java
 interface Vehicle {
-    void accelerate();  // abstract — must be implemented
+    void accelerate();  // abstract - must be implemented
 
-    default void startEngine() {          // default — has implementation
+    default void startEngine() {          // default - has implementation
         System.out.println("Starting engine...");
     }
 }
@@ -110,14 +110,14 @@ interface Printer {
 class FancyPrinter implements Printer {
     @Override
     public void print(String msg) {
-        System.out.println("✨ " + msg + " ✨"); // custom behavior
+        System.out.println(" " + msg + " "); // custom behavior
     }
 }
 ```
 
 ---
 
-### The Diamond Problem — Multiple Interface Conflicts
+### The Diamond Problem - Multiple Interface Conflicts
 
 What if two interfaces define the same default method?
 
@@ -131,7 +131,7 @@ interface B {
 }
 
 class C implements A, B {
-    // COMPILE ERROR — ambiguous! Must resolve the conflict
+    // COMPILE ERROR - ambiguous! Must resolve the conflict
     @Override
     public void greet() {
         A.super.greet();  // explicitly call A's version
@@ -156,9 +156,9 @@ The rule: **the class must override the conflicting method** and decide which de
 ### Real-World Use in Java API
 
 Java's own `List`, `Collection`, and `Iterable` interfaces gained default methods in Java 8:
-- `List.sort()` — default method
-- `Iterable.forEach()` — default method (that's why all collections got `forEach` for free!)
-- `Map.getOrDefault()`, `Map.putIfAbsent()` — all default methods added to `Map` in Java 8
+- `List.sort()` - default method
+- `Iterable.forEach()` - default method (that's why all collections got `forEach` for free!)
+- `Map.getOrDefault()`, `Map.putIfAbsent()` - all default methods added to `Map` in Java 8
 
 This is how Java added Stream support to existing collections without breaking anything.
 
@@ -166,7 +166,7 @@ This is how Java added Stream support to existing collections without breaking a
 
 ## Real-World Analogy
 
-Think of an interface like a **job description**. Before Java 8, every employee (class) had to learn every skill from scratch. Java 8 default methods are like the company providing **training materials** (default implementations) — new employees don't have to start from zero, but experienced employees can still customize their approach by overriding.
+Think of an interface like a **job description**. Before Java 8, every employee (class) had to learn every skill from scratch. Java 8 default methods are like the company providing **training materials** (default implementations) - new employees don't have to start from zero, but experienced employees can still customize their approach by overriding.
 
 ---
 
@@ -176,10 +176,10 @@ Think of an interface like a **job description**. Before Java 8, every employee 
 
 ```java
 interface Vehicle {
-    // Abstract method — must be implemented
+    // Abstract method - must be implemented
     void accelerate(int speed);
 
-    // Default method — implementation provided
+    // Default method - implementation provided
     default void startEngine() {
         System.out.println("Generic engine starting: Vroom!");
     }
@@ -210,7 +210,7 @@ class ElectricCar implements Vehicle {
 
     @Override
     public void startEngine() {
-        // Override default — electric cars don't roar
+        // Override default - electric cars don't roar
         System.out.println("Electric motor activated silently.");
     }
 }
@@ -226,7 +226,7 @@ public class DefaultMethodDemo {
         ev.startEngine();        // Electric motor activated silently.
         ev.accelerate(120);      // Electric car silently reaching 120 km/h
 
-        // Static method — called on interface, not instance
+        // Static method - called on interface, not instance
         System.out.println(Vehicle.getCategory()); // Land Vehicle
     }
 }
@@ -262,7 +262,7 @@ interface Auditor {
 class SecurityService implements Logger, Auditor {
     @Override
     public void log(String msg) {
-        // Must resolve conflict — use Logger's version
+        // Must resolve conflict - use Logger's version
         Logger.super.log(msg);
         Auditor.super.log(msg); // also call Auditor's version
     }
@@ -323,17 +323,17 @@ Hello
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Trying to override a static interface method in an implementing class → ✅ **Fix**: Static methods in interfaces are not inherited and cannot be overridden — they can only be called via the interface name
-- ❌ **Mistake**: Having two interfaces with the same default method and not resolving the conflict → ✅ **Fix**: The implementing class MUST override the method and use `InterfaceName.super.method()` to pick one
-- ❌ **Mistake**: Treating default methods like abstract class methods → ✅ **Fix**: Default methods are for backward compatibility and optional behavior — they shouldn't be the primary design tool; prefer abstract classes for shared state
-- ❌ **Mistake**: Using `this.method()` instead of `Interface.super.method()` inside an override → ✅ **Fix**: Use `Interface.super.method()` syntax to explicitly invoke a specific interface's default method
+- **Mistake**: Trying to override a static interface method in an implementing class →  **Fix**: Static methods in interfaces are not inherited and cannot be overridden - they can only be called via the interface name
+- **Mistake**: Having two interfaces with the same default method and not resolving the conflict →  **Fix**: The implementing class MUST override the method and use `InterfaceName.super.method()` to pick one
+- **Mistake**: Treating default methods like abstract class methods →  **Fix**: Default methods are for backward compatibility and optional behavior - they shouldn't be the primary design tool; prefer abstract classes for shared state
+- **Mistake**: Using `this.method()` instead of `Interface.super.method()` inside an override →  **Fix**: Use `Interface.super.method()` syntax to explicitly invoke a specific interface's default method
 
 ---
 
 ## Best Practices
 
-- Use default methods for **backward compatibility** — adding new features to existing interfaces
-- Keep default methods simple — complex logic belongs in abstract classes
+- Use default methods for **backward compatibility** - adding new features to existing interfaces
+- Keep default methods simple - complex logic belongs in abstract classes
 - Use static methods in interfaces for **utility functions** tightly related to that interface
 - Always override conflicting default methods and document your choice clearly
 - Prefer `Interface.super.method()` over reinventing logic when resolving diamond conflicts
@@ -342,27 +342,27 @@ Hello
 
 ## Interview Questions
 
-**Q: Why were default methods introduced in Java 8?**  
-A: Default methods were introduced to allow adding new methods to existing interfaces without breaking all classes that implement those interfaces. This was critical for the Java 8 release — it let Java add methods like `forEach()` to `Iterable` and stream-related methods to `Collection` without requiring every existing implementation to add those methods.
+**Q: Why were default methods introduced in Java 8?**
+A: Default methods were introduced to allow adding new methods to existing interfaces without breaking all classes that implement those interfaces. This was critical for the Java 8 release - it let Java add methods like `forEach()` to `Iterable` and stream-related methods to `Collection` without requiring every existing implementation to add those methods.
 
-**Q: What happens when a class implements two interfaces that both have a default method with the same signature?**  
-A: A compile error occurs — the class must override the conflicting method. Inside the override, it can choose to call `InterfaceA.super.method()` or `InterfaceB.super.method()`, or provide its own implementation.
+**Q: What happens when a class implements two interfaces that both have a default method with the same signature?**
+A: A compile error occurs - the class must override the conflicting method. Inside the override, it can choose to call `InterfaceA.super.method()` or `InterfaceB.super.method()`, or provide its own implementation.
 
-**Q: Can static methods in interfaces be inherited?**  
+**Q: Can static methods in interfaces be inherited?**
 A: No. Static methods in interfaces are not inherited by implementing classes. They must be called using the interface name: `InterfaceName.staticMethod()`.
 
-**Q: What is the difference between a default method in an interface and a method in an abstract class?**  
-A: Default methods in interfaces have no state — interfaces can't have instance fields. Abstract class methods can access instance fields and state. Also, a class can implement multiple interfaces (getting multiple default methods) but can only extend one abstract class.
+**Q: What is the difference between a default method in an interface and a method in an abstract class?**
+A: Default methods in interfaces have no state - interfaces can't have instance fields. Abstract class methods can access instance fields and state. Also, a class can implement multiple interfaces (getting multiple default methods) but can only extend one abstract class.
 
 ---
 
 ## Quick Revision
 
-✔ `default` method in interface = method with a body, inherited by implementing classes  
-✔ `static` method in interface = utility method, called via interface name, not inherited  
-✔ Main purpose: **backward compatibility** — add new methods without breaking existing code  
-✔ Two interfaces with the same default method → class must override it  
-✔ Resolve conflict using `InterfaceName.super.method()` syntax  
+ `default` method in interface = method with a body, inherited by implementing classes
+ `static` method in interface = utility method, called via interface name, not inherited
+ Main purpose: **backward compatibility** - add new methods without breaking existing code
+ Two interfaces with the same default method → class must override it
+ Resolve conflict using `InterfaceName.super.method()` syntax
 
 ---
 
@@ -377,4 +377,4 @@ A: Default methods in interfaces have no state — interfaces can't have instanc
 
 ## Next Lesson
 
-**Lesson 6 — Method References**
+**Lesson 6 - Method References**

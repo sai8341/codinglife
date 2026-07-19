@@ -13,7 +13,7 @@ keywords:
 
 # Your First Java Program
 
-> **Reading Time:** 8 Minutes  
+> **Reading Time:** 8 Minutes
 > **Difficulty:** Beginner
 
 ---
@@ -127,13 +127,13 @@ Hello, World!
 
 ## Common Mistakes
 
-- ❌ **Filename mismatch**: Naming your file `main.java` (lowercase) while the class is `public class Main` (uppercase).
+- **Filename mismatch**: Naming your file `main.java` (lowercase) while the class is `public class Main` (uppercase).
   *   **Fix**: Rename the file to `Main.java`.
-- ❌ **Missing semicolon**: Leaving out the `;` at the end of the `println` statement.
+- **Missing semicolon**: Leaving out the `;` at the end of the `println` statement.
   *   **Fix**: Add `;` to the end of the statement.
-- ❌ **Typo in main method signature**: Typing `public static void Main` (capital M) or forgetting `String[] args`.
+- **Typo in main method signature**: Typing `public static void Main` (capital M) or forgetting `String[] args`.
   *   **Fix**: Ensure it is exactly `public static void main(String[] args)`.
-- ❌ **Running with .class extension**: Executing `java Main.class` instead of `java Main`.
+- **Running with .class extension**: Executing `java Main.class` instead of `java Main`.
   *   **Fix**: Run it as `java Main`.
 
 ---
@@ -177,4 +177,4 @@ It is marked `static` so that the JVM can execute it directly without having to 
 
 ## Next Lesson
 
-**Lesson 008 — Variables**
+**Lesson 008 - Variables**

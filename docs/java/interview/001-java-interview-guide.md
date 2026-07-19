@@ -13,7 +13,7 @@ keywords:
 
 # Java Interview Preparation Guide
 
-> **Reading Time:** 10 Minutes  
+> **Reading Time:** 10 Minutes
 > **Difficulty:** Beginner to Advanced
 
 ---

@@ -14,7 +14,7 @@ keywords:
 
 # Type Casting in Java
 
-> **Reading Time:** 10 Minutes  
+> **Reading Time:** 10 Minutes
 > **Difficulty:** Beginner
 
 ---
@@ -76,7 +76,7 @@ Narrowing occurs when you convert a larger data type to a smaller data type size
 
 Think of **Water Containers**.
 
-*   **Widening** is like pouring a **glass of water** (smaller container) into a **large bucket** (larger container). 
+*   **Widening** is like pouring a **glass of water** (smaller container) into a **large bucket** (larger container).
     *   It fits perfectly, and there is no spill. Java does this automatically.
 *   **Narrowing** is like pouring a **large bucket of water** into a **glass**.
     *   If the bucket contains more water than the glass can hold, it will overflow and spill (data loss).
@@ -110,7 +110,7 @@ public class TypeCastingDemo {
         // 3. Overflow Example during Narrowing
         int largeNumber = 130;
         byte truncatedByte = (byte) largeNumber; // byte max limit is 127
-        
+
         System.out.println("\nOverflow Example:");
         System.out.println("Int value: " + largeNumber);
         System.out.println("Byte value (Overflow): " + truncatedByte); // Results in -126 due to binary wrap-around!
@@ -161,18 +161,18 @@ Code: 66 -> Char: B
 
 ## Common Mistakes
 
-- ❌ **Incorrect casting placement in arithmetic division**:
+- **Incorrect casting placement in arithmetic division**:
   ```java
   int total = 15;
   int count = 2;
-  double average = (double) (total / count); // ❌ Wrong!
+  double average = (double) (total / count); //  Wrong!
   ```
   *   **Explanation**: `total / count` does integer division first, giving `7`. The cast to `double` then gives `7.0`.
   *   **Fix**: Cast one of the variables before the division:
   ```java
-  double average = (double) total / count; // ✅ Correct! Gives 7.5
+  double average = (double) total / count; //  Correct! Gives 7.5
   ```
-- ❌ **Expecting narrowing to round decimals**:
+- **Expecting narrowing to round decimals**:
   *   Casting `double` `9.99` to `int` results in `9`, not `10`. Explicit casting simply chops off (truncates) the decimal part.
   *   **Fix**: If you need rounding, use `Math.round(value)`.
 
@@ -218,4 +218,4 @@ Integer overflow occurs when a value exceeds the maximum storage capacity of the
 
 ## Next Lesson
 
-**Phase 2, Lesson 1 — Introduction to OOP**
+**Phase 2, Lesson 1 - Introduction to OOP**

@@ -1,7 +1,7 @@
 ---
 id: stream-api
 title: Stream API
-description: Master Java 8 Stream API — learn to create streams, use filter/map/sorted and collect/reduce terminal operations with real examples.
+description: Master Java 8 Stream API - learn to create streams, use filter/map/sorted and collect/reduce terminal operations with real examples.
 sidebar_position: 3
 keywords:
   - Java
@@ -15,14 +15,14 @@ keywords:
 
 # Stream API
 
-> **Reading Time:** 12 Minutes  
+> **Reading Time:** 12 Minutes
 > **Difficulty:** Intermediate
 
 ---
 
 ## Topic Summary
 
-The Stream API lets you process collections of data in a clean, pipeline-style way. Instead of writing loops and if-statements manually, you describe *what* you want — filter, transform, sort, collect — and Java does the *how*. Think of it like an assembly line for your data.
+The Stream API lets you process collections of data in a clean, pipeline-style way. Instead of writing loops and if-statements manually, you describe *what* you want - filter, transform, sort, collect - and Java does the *how*. Think of it like an assembly line for your data.
 
 ---
 
@@ -51,8 +51,8 @@ The Stream API lets you process collections of data in a clean, pipeline-style w
 A **Stream** is a sequence of elements that you can process one by one, using a pipeline of operations. Streams:
 - Do **not** store data (unlike a List or Array)
 - Do **not** modify the original data source
-- Are **lazy** — intermediate operations don't run until a terminal operation is called
-- Can only be **consumed once** — after a terminal operation, the stream is closed
+- Are **lazy** - intermediate operations don't run until a terminal operation is called
+- Can only be **consumed once** - after a terminal operation, the stream is closed
 
 ---
 
@@ -60,11 +60,11 @@ A **Stream** is a sequence of elements that you can process one by one, using a 
 
 | Feature | Collection | Stream |
 |---------|-----------|--------|
-| Stores data? | ✅ Yes | ❌ No |
-| Modifies source? | ✅ Can | ❌ Never |
+| Stores data? |  Yes |  No |
+| Modifies source? |  Can |  Never |
 | Iteration | External (you write the loop) | Internal (stream handles it) |
-| Reusable? | ✅ Yes | ❌ No (one-time use) |
-| Lazy evaluation? | ❌ No | ✅ Yes |
+| Reusable? |  Yes |  No (one-time use) |
+| Lazy evaluation? |  No |  Yes |
 
 ---
 
@@ -94,25 +94,25 @@ Stream<Integer> naturals = Stream.iterate(1, n -> n + 1);
 
 ---
 
-### Intermediate Operations (Lazy — return a new Stream)
+### Intermediate Operations (Lazy - return a new Stream)
 
 Intermediate operations transform the stream and return another stream. They don't do anything until a terminal operation is called.
 
-#### `filter(Predicate)` — Keep elements that match
+#### `filter(Predicate)` - Keep elements that match
 
 ```java
 list.stream()
     .filter(n -> n > 10)  // keep only numbers > 10
 ```
 
-#### `map(Function)` — Transform each element
+#### `map(Function)` - Transform each element
 
 ```java
 list.stream()
     .map(s -> s.toUpperCase())  // convert each to uppercase
 ```
 
-#### `sorted()` — Sort elements (natural order or custom)
+#### `sorted()` - Sort elements (natural order or custom)
 
 ```java
 list.stream()
@@ -120,25 +120,25 @@ list.stream()
     .sorted((a, b) -> b - a)         // custom: descending
 ```
 
-#### `distinct()` — Remove duplicates
+#### `distinct()` - Remove duplicates
 
 ```java
 Stream.of(1, 2, 2, 3, 3, 3).distinct()  // → 1, 2, 3
 ```
 
-#### `limit(n)` — Take only first N elements
+#### `limit(n)` - Take only first N elements
 
 ```java
 stream.limit(5)  // take only 5 elements
 ```
 
-#### `skip(n)` — Skip first N elements
+#### `skip(n)` - Skip first N elements
 
 ```java
 stream.skip(2)  // skip first 2, take rest
 ```
 
-#### `peek()` — Debug without consuming (look but don't change)
+#### `peek()` - Debug without consuming (look but don't change)
 
 ```java
 stream.peek(e -> System.out.println("Seeing: " + e))
@@ -146,49 +146,49 @@ stream.peek(e -> System.out.println("Seeing: " + e))
 
 ---
 
-### Terminal Operations (Eager — consume the Stream)
+### Terminal Operations (Eager - consume the Stream)
 
 Terminal operations trigger the pipeline to run and produce a result.
 
-#### `collect(Collectors.toList())` — Gather results into a List
+#### `collect(Collectors.toList())` - Gather results into a List
 
 ```java
 List<String> result = stream.collect(Collectors.toList());
 ```
 
-#### `forEach(Consumer)` — Do something with each element
+#### `forEach(Consumer)` - Do something with each element
 
 ```java
 stream.forEach(s -> System.out.println(s));
 ```
 
-#### `count()` — Count elements
+#### `count()` - Count elements
 
 ```java
 long count = stream.count();
 ```
 
-#### `reduce(identity, BinaryOperator)` — Combine all elements into one
+#### `reduce(identity, BinaryOperator)` - Combine all elements into one
 
 ```java
 int sum = Stream.of(1,2,3,4,5).reduce(0, (a, b) -> a + b);
 // sum = 15
 ```
 
-#### `findFirst()` — Get the first element (returns Optional)
+#### `findFirst()` - Get the first element (returns Optional)
 
 ```java
 Optional<String> first = stream.findFirst();
 ```
 
-#### `anyMatch()`, `allMatch()`, `noneMatch()` — Test conditions
+#### `anyMatch()`, `allMatch()`, `noneMatch()` - Test conditions
 
 ```java
 boolean anyOver80 = marks.stream().anyMatch(m -> m > 80);
 boolean allPassed = marks.stream().allMatch(m -> m >= 40);
 ```
 
-#### `min()` and `max()` — Find smallest or largest
+#### `min()` and `max()` - Find smallest or largest
 
 ```java
 Optional<Integer> min = numbers.stream().min(Integer::compareTo);
@@ -224,7 +224,7 @@ Think of a Stream pipeline like a **water treatment plant**:
 - It gets sorted into bottles (sorted = `sorted()`)
 - Finally it's collected in tanks (`collect()`)
 
-Each stage works on the water flowing through — it doesn't store it.
+Each stage works on the water flowing through - it doesn't store it.
 
 ---
 
@@ -357,50 +357,50 @@ All cities: Bangalore, Chennai, Delhi, Mumbai, Pune
 
 ## Common Mistakes
 
-- ❌ **Mistake**: Reusing a stream after a terminal operation → ✅ **Fix**: Streams can only be consumed once. Create a new stream each time
-- ❌ **Mistake**: Expecting intermediate operations to run without a terminal operation → ✅ **Fix**: Streams are lazy — nothing runs until a terminal op (`collect`, `forEach`, `count` etc.) is called
-- ❌ **Mistake**: Modifying the source list inside a stream lambda → ✅ **Fix**: Never modify the source collection inside stream operations — it causes `ConcurrentModificationException`
-- ❌ **Mistake**: Using `stream()` on `null` → ✅ **Fix**: Always check for null before calling `.stream()`, or use `Optional`
-- ❌ **Mistake**: Forgetting that `findFirst()` returns `Optional<T>`, not `T` → ✅ **Fix**: Use `.get()`, `.orElse()`, or `.ifPresent()` to access the value
+- **Mistake**: Reusing a stream after a terminal operation →  **Fix**: Streams can only be consumed once. Create a new stream each time
+- **Mistake**: Expecting intermediate operations to run without a terminal operation →  **Fix**: Streams are lazy - nothing runs until a terminal op (`collect`, `forEach`, `count` etc.) is called
+- **Mistake**: Modifying the source list inside a stream lambda →  **Fix**: Never modify the source collection inside stream operations - it causes `ConcurrentModificationException`
+- **Mistake**: Using `stream()` on `null` →  **Fix**: Always check for null before calling `.stream()`, or use `Optional`
+- **Mistake**: Forgetting that `findFirst()` returns `Optional<T>`, not `T` →  **Fix**: Use `.get()`, `.orElse()`, or `.ifPresent()` to access the value
 
 ---
 
 ## Best Practices
 
-- Prefer streams over manual `for` loops for data processing — they're cleaner and more readable
-- Keep stream pipelines readable — one operation per line
+- Prefer streams over manual `for` loops for data processing - they're cleaner and more readable
+- Keep stream pipelines readable - one operation per line
 - Use `parallelStream()` for large datasets (but measure performance before using it)
-- Avoid side effects inside `map()` — keep transformations pure
+- Avoid side effects inside `map()` - keep transformations pure
 - Use `Collectors.joining()`, `Collectors.groupingBy()`, `Collectors.toMap()` for powerful aggregations
 
 ---
 
 ## Interview Questions
 
-**Q: What is the difference between `map()` and `filter()` in streams?**  
-A: `filter()` takes a Predicate and keeps only elements that match — it doesn't change elements, just removes some. `map()` takes a Function and transforms each element into something new — every element stays but is converted.
+**Q: What is the difference between `map()` and `filter()` in streams?**
+A: `filter()` takes a Predicate and keeps only elements that match - it doesn't change elements, just removes some. `map()` takes a Function and transforms each element into something new - every element stays but is converted.
 
-**Q: What is the difference between intermediate and terminal operations?**  
-A: Intermediate operations (like `filter`, `map`, `sorted`) return a new Stream and are lazy — they don't execute until a terminal operation triggers the pipeline. Terminal operations (like `collect`, `forEach`, `count`) produce a result and consume the stream.
+**Q: What is the difference between intermediate and terminal operations?**
+A: Intermediate operations (like `filter`, `map`, `sorted`) return a new Stream and are lazy - they don't execute until a terminal operation triggers the pipeline. Terminal operations (like `collect`, `forEach`, `count`) produce a result and consume the stream.
 
-**Q: Can you reuse a Stream?**  
+**Q: Can you reuse a Stream?**
 A: No. Once a terminal operation is called on a stream, the stream is closed and cannot be reused. You need to create a new stream from the source each time.
 
-**Q: What is the difference between `findFirst()` and `findAny()`?**  
-A: `findFirst()` always returns the first element in encounter order. `findAny()` may return any element — it's designed for parallel streams where order doesn't matter and performance matters more.
+**Q: What is the difference between `findFirst()` and `findAny()`?**
+A: `findFirst()` always returns the first element in encounter order. `findAny()` may return any element - it's designed for parallel streams where order doesn't matter and performance matters more.
 
-**Q: What is `reduce()` in streams?**  
+**Q: What is `reduce()` in streams?**
 A: `reduce()` combines all stream elements into a single result using a `BinaryOperator`. For example, `reduce(0, Integer::sum)` adds all numbers together. It takes an identity value (starting point) and an accumulator function.
 
 ---
 
 ## Quick Revision
 
-✔ Stream = pipeline for processing data, not a data store  
-✔ Intermediate ops are **lazy** (filter, map, sorted, distinct, limit)  
-✔ Terminal ops **trigger execution** (collect, forEach, count, reduce, findFirst)  
-✔ Streams are **single-use** — create a new one each time  
-✔ Use `Collectors.toList()` to collect results back into a list  
+ Stream = pipeline for processing data, not a data store
+ Intermediate ops are **lazy** (filter, map, sorted, distinct, limit)
+ Terminal ops **trigger execution** (collect, forEach, count, reduce, findFirst)
+ Streams are **single-use** - create a new one each time
+ Use `Collectors.toList()` to collect results back into a list
 
 ---
 
@@ -416,4 +416,4 @@ A: `reduce()` combines all stream elements into a single result using a `BinaryO
 
 ## Next Lesson
 
-**Lesson 4 — Optional Class**
+**Lesson 4 - Optional Class**

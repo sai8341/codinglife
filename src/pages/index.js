@@ -13,37 +13,37 @@ const COURSE_GROUPS = [
         title: "Introduction to Java",
         desc: "Setting up JDK, compiling source code, and understanding the JVM structure.",
         path: "/docs/java/fundamentals/what-is-java",
-        icon: "☕"
+        icon: ""
       },
       {
         title: "First Java Program",
         desc: "Anatomy of a Java class, compile processes, and print output commands.",
         path: "/docs/java/fundamentals/first-java-program",
-        icon: "💻"
+        icon: ""
       },
       {
         title: "Variables & Data Types",
         desc: "Primitives, reference types, constant constants, and variable declarations.",
         path: "/docs/java/fundamentals/variables",
-        icon: "📊"
+        icon: ""
       },
       {
         title: "Type Casting",
         desc: "Widening and narrowing casting conversions, data safety, and operations.",
         path: "/docs/java/fundamentals/type-casting",
-        icon: "⚡"
+        icon: ""
       },
       {
         title: "Object-Oriented Java (OOP)",
         desc: "Classes, objects, constructors, inheritance, interfaces, and polymorphism.",
         path: "/docs/java/oop",
-        icon: "🧩"
+        icon: ""
       },
       {
         title: "Strings & Manipulation",
         desc: "String memory management, StringBuilder pool, and mutable buffers.",
         path: "/docs/java/strings",
-        icon: "📝"
+        icon: ""
       }
     ]
   },
@@ -55,31 +55,31 @@ const COURSE_GROUPS = [
         title: "Java Collections Framework",
         desc: "Store and manage groups of objects with Lists, Sets, and Maps structures.",
         path: "/docs/java/collections",
-        icon: "📦"
+        icon: ""
       },
       {
         title: "Exception Handling & I/O",
         desc: "try/catch/finally structures, custom exceptions, and buffered file access.",
         path: "/docs/java/exception-handling",
-        icon: "⚠️"
+        icon: ""
       },
       {
         title: "Advanced Features (Java 8+)",
         desc: "Lambdas, Stream API transformations, Optionals, and sealed classes.",
         path: "/docs/java/java8",
-        icon: "⚡"
+        icon: ""
       },
       {
         title: "JVM Architecture & Memory",
         desc: "ClassLoader subsystem, memory partitions, and Garbage Collection routines.",
         path: "/docs/java/jvm",
-        icon: "⚙️"
+        icon: ""
       },
       {
         title: "Java Multithreading",
         desc: "Processes, threads, execution cycles, sync locks, and concurrent code.",
         path: "/docs/java/multithreading",
-        icon: "🔌"
+        icon: ""
       }
     ]
   },
@@ -91,25 +91,25 @@ const COURSE_GROUPS = [
         title: "Database Access (JDBC)",
         desc: "Connect to databases, execute statement queries, and parse result sets.",
         path: "/docs/java/jdbc",
-        icon: "🗄️"
+        icon: ""
       },
       {
         title: "Design Patterns",
         desc: "Implementing Singleton, Factory, and Builder design solutions in Java.",
         path: "/docs/java/design-patterns",
-        icon: "📐"
+        icon: ""
       },
       {
         title: "Spring Boot & APIs",
         desc: "Build REST APIs, manage entities with JPA, and build microservices.",
         path: "/docs/java/springboot",
-        icon: "🌱"
+        icon: ""
       },
       {
         title: "Interview Prep Guide",
         desc: "Core technical questions and conceptual deep-dives for job readiness.",
         path: "/docs/java/interview",
-        icon: "🎓"
+        icon: ""
       }
     ]
   }
@@ -169,7 +169,7 @@ function HeroSection() {
             letterSpacing: "0.05em"
           }}
         >
-          🎓 Free Online Tutorials & Interview Preparation
+           Free Online Tutorials & Interview Preparation
         </div>
 
         {/* Headline */}
@@ -213,7 +213,7 @@ function HeroSection() {
               boxShadow: "0 4px 20px rgba(37, 99, 235, 0.25)"
             }}
           >
-            Start Learning Now 🚀
+            Start Learning Now
           </Link>
           <Link
             to="/docs/java-roadmap"
@@ -229,7 +229,7 @@ function HeroSection() {
               textDecoration: "none"
             }}
           >
-            View Roadmap 🗺️
+            View Roadmap
           </Link>
         </div>
       </div>
