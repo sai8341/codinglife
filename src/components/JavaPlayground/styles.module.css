@@ -168,3 +168,43 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+  .playgroundHeader {
+    flex-direction: column;
+    height: auto;
+    padding: 0.5rem 1rem;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .headerTabs {
+    width: 100%;
+    height: 35px;
+  }
+
+  .headerActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .exampleSelect {
+    margin-right: 0;
+    flex: 1;
+  }
+
+  .splitPane {
+    flex-direction: column;
+  }
+
+  .editorSection {
+    flex: 1.5;
+    border-right: none;
+    border-bottom: 4px solid #3c3c3c;
+  }
+
+  .outputSection {
+    flex: 1;
+  }
+}
