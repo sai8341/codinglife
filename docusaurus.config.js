@@ -91,6 +91,11 @@ const config = {
             position: 'left',
           },
           {
+            to: '/java-practice',
+            label: ' Java Practice',
+            position: 'left',
+          },
+          {
             href: 'https://instagram.com/codinglife.1',
             label: ' Instagram',
             position: 'right',
