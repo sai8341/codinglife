@@ -50,7 +50,7 @@ flowchart TD
 
 ## Phase 1 - Java Basics
 
-** Estimated Time:** 2-3 weeks (2 hrs/day)
+**Estimated Time:** 2-3 weeks (2 hrs/day)
 
 - What is Java? History & Features
 - Setting Up JDK & IDE (IntelliJ / VS Code)
@@ -63,7 +63,7 @@ flowchart TD
 - Constants (final keyword)
 - How Java Code Compiles and Runs (JVM, JRE, JDK)
 
-** Skills gained after Phase 1:**
+**Skills gained after Phase 1:**
 - Write and run basic Java programs
 - Understand variables, types, and operators
 - Take input from the user and display output
@@ -72,7 +72,7 @@ flowchart TD
 
 ## Phase 2 - Control Flow
 
-** Estimated Time:** 2 weeks (2 hrs/day)
+**Estimated Time:** 2 weeks (2 hrs/day)
 
 - If / else if / else Statements
 - Nested if Statements
@@ -84,7 +84,7 @@ flowchart TD
 - Nested Loops
 - Practice Problems - Patterns, Number Logic
 
-** Skills gained after Phase 2:**
+**Skills gained after Phase 2:**
 - Control the flow of your programs using conditions
 - Write loops to repeat actions
 - Solve basic logic problems in Java
@@ -93,7 +93,7 @@ flowchart TD
 
 ## Phase 3 - Object-Oriented Programming (OOP)
 
-** Estimated Time:** 3-4 weeks (2 hrs/day)
+**Estimated Time:** 3-4 weeks (2 hrs/day)
 
 - What is OOP? (Real-world analogy)
 - Classes & Objects
@@ -109,7 +109,7 @@ flowchart TD
 - Final Keyword
 - Instanceof Operator
 
-** Skills gained after Phase 3:**
+**Skills gained after Phase 3:**
 - Think in terms of objects and classes
 - Apply the 4 pillars of OOP (Encapsulation, Inheritance, Polymorphism, Abstraction)
 - Design basic object-oriented programs
@@ -118,7 +118,7 @@ flowchart TD
 
 ## Phase 4 - Arrays, Strings & Methods
 
-** Estimated Time:** 2 weeks (2 hrs/day)
+**Estimated Time:** 2 weeks (2 hrs/day)
 
 - Arrays (1D and 2D)
 - Array Methods (sort, copy, fill)
@@ -131,7 +131,7 @@ flowchart TD
 - Recursion basics
 - Math class & utility methods
 
-** Skills gained after Phase 4:**
+**Skills gained after Phase 4:**
 - Work with arrays and manipulate data
 - Use all important String methods confidently
 - Write reusable methods
@@ -140,7 +140,7 @@ flowchart TD
 
 ## Phase 5 - Collections Framework
 
-** Estimated Time:** 2-3 weeks (2 hrs/day)
+**Estimated Time:** 2-3 weeks (2 hrs/day)
 
 - What is the Collections Framework?
 - List interface --> ArrayList, LinkedList
@@ -152,7 +152,7 @@ flowchart TD
 - Comparable vs Comparator
 - When to use which Collection
 
-** Skills gained after Phase 5:**
+**Skills gained after Phase 5:**
 - Store and manage groups of data efficiently
 - Choose the right data structure for the right problem
 - Sort and search collections
@@ -161,7 +161,7 @@ flowchart TD
 
 ## Phase 6 - Exception Handling & File I/O
 
-** Estimated Time:** 1-2 weeks (2 hrs/day)
+**Estimated Time:** 1-2 weeks (2 hrs/day)
 
 - What is an Exception?
 - Try / catch / finally
@@ -173,7 +173,7 @@ flowchart TD
 - BufferedReader & BufferedWriter
 - Try-with-resources
 
-** Skills gained after Phase 6:**
+**Skills gained after Phase 6:**
 - Write programs that handle errors gracefully
 - Read and write files in Java
 - Create custom exception types
@@ -182,7 +182,7 @@ flowchart TD
 
 ## Phase 7 - Advanced Java
 
-** Estimated Time:** 3 weeks (2 hrs/day)
+**Estimated Time:** 3 weeks (2 hrs/day)
 
 - Generics (Generic classes & methods)
 - Functional Interfaces
@@ -195,7 +195,7 @@ flowchart TD
 - Synchronization
 - Java 8-17 key features overview
 
-** Skills gained after Phase 7:**
+**Skills gained after Phase 7:**
 - Write modern, functional-style Java code
 - Process data using the Streams API
 - Understand multithreading and concurrency basics
@@ -204,7 +204,7 @@ flowchart TD
 
 ## Phase 8 - Interview Prep & Real Projects
 
-** Estimated Time:** 2-3 weeks (2 hrs/day)
+**Estimated Time:** 2-3 weeks (2 hrs/day)
 
 - Top 100 Java Interview Questions
 - Data Structures in Java (Stack, Queue, Tree, Graph)
@@ -215,7 +215,7 @@ flowchart TD
 - Project 2 - Bank Account Manager
 - Project 3 - Library Management System
 
-** Skills gained after Phase 8:**
+**Skills gained after Phase 8:**
 - Confidently answer Java interview questions
 - Implement classic data structures
 - Build real-world Java applications
