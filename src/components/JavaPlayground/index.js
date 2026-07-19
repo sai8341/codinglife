@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Editor from '@monaco-editor/react';
 import axios from 'axios';
+import { useColorMode } from '@docusaurus/theme-common';
 import styles from './styles.module.css';
 
 const JAVA_EXAMPLES = {
@@ -59,11 +60,17 @@ class Main {
 };
 
 export default function JavaPlayground() {
+  const { colorMode } = useColorMode();
   const [code, setCode] = useState(JAVA_EXAMPLES.default);
   const [output, setOutput] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [selectedExample, setSelectedExample] = useState('default');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const toggleFullscreen = () => {
+    setIsFullscreen(!isFullscreen);
+  };
 
   const handleExampleChange = (e) => {
     const key = e.target.value;
@@ -146,7 +153,7 @@ export default function JavaPlayground() {
   };
 
   return (
-    <div className={styles.playgroundContainer}>
+    <div className={`${styles.playgroundContainer} ${isFullscreen ? styles.fullscreenMode : ''}`}>
       <div className={styles.playgroundHeader}>
         <div className={styles.headerTabs}>
           <div className={styles.fileTab}>Main.java</div>
@@ -165,6 +172,13 @@ export default function JavaPlayground() {
             <option value="factorial">Factorial</option>
             <option value="pattern">Star Pattern</option>
           </select>
+          <button 
+            className={styles.iconButton} 
+            onClick={toggleFullscreen}
+            title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+          >
+            {isFullscreen ? '✖' : '⛶'}
+          </button>
           <button 
             className={styles.runButton} 
             onClick={handleRunCode} 
@@ -187,7 +201,7 @@ export default function JavaPlayground() {
           <Editor
             height="100%"
             language="java"
-            theme="vs-dark" // Forced dark mode for IDE feel
+            theme={colorMode === 'dark' ? 'vs-dark' : 'light'} // Dynamic theme based on Docusaurus
             value={code}
             onChange={handleEditorChange}
             options={{
@@ -205,10 +219,10 @@ export default function JavaPlayground() {
             Output
           </div>
           <div className={styles.outputTerminal}>
-            {output && <pre className={`${styles.outputContent} ${styles.outputSuccess}`}>{output}</pre>}
-            {error && <pre className={`${styles.outputContent} ${styles.outputError}`}>{error}</pre>}
+            {output && <div className={`${styles.outputContent} ${styles.outputSuccess}`}>{output}</div>}
+            {error && <div className={`${styles.outputContent} ${styles.outputError}`}>{error}</div>}
             {!output && !error && !isLoading && (
-              <span style={{ color: '#666', fontStyle: 'italic' }}>
+              <span style={{ color: 'var(--ifm-color-emphasis-600)', fontStyle: 'italic' }}>
                 Click 'Run' to see output here...
               </span>
             )}

@@ -2,8 +2,18 @@
   display: flex;
   flex-direction: column;
   height: calc(100vh - 60px); /* Fill screen minus Docusaurus navbar */
-  background-color: #1e1e1e; /* VS Code dark background */
-  color: #cccccc;
+  background-color: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+}
+
+.fullscreenMode {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  background-color: var(--ifm-background-surface-color);
 }
 
 .playgroundHeader {
@@ -12,8 +22,8 @@
   align-items: center;
   padding: 0 1rem;
   height: 50px;
-  background-color: #252526;
-  border-bottom: 1px solid #3c3c3c;
+  background-color: var(--ifm-background-color);
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
 }
 
 .headerTabs {
@@ -23,13 +33,13 @@
 }
 
 .fileTab {
-  background-color: #1e1e1e;
+  background-color: var(--ifm-background-surface-color);
   color: #e2c08d; /* Java yellowish color */
   padding: 0 1rem;
   height: 100%;
   display: flex;
   align-items: center;
-  border-top: 2px solid #007acc;
+  border-top: 2px solid var(--ifm-color-primary);
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.9rem;
   cursor: pointer;
@@ -41,8 +51,26 @@
   align-items: center;
 }
 
+.iconButton {
+  background-color: transparent;
+  color: var(--ifm-font-color-base);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 4px;
+  padding: 0.2rem 0.6rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.iconButton:hover {
+  background-color: var(--ifm-color-emphasis-200);
+}
+
 .runButton {
-  background-color: #007acc;
+  background-color: var(--ifm-color-primary);
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -61,15 +89,15 @@
 }
 
 .runButton:disabled {
-  background-color: #4d4d4d;
-  color: #a3a3a3;
+  background-color: var(--ifm-color-emphasis-400);
+  color: var(--ifm-color-emphasis-600);
   cursor: not-allowed;
 }
 
 .clearButton {
   background-color: transparent;
-  color: #cccccc;
-  border: 1px solid #3c3c3c;
+  color: var(--ifm-font-color-base);
+  border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 4px;
   padding: 0.4rem 1rem;
   font-size: 0.85rem;
@@ -78,8 +106,7 @@
 }
 
 .clearButton:hover {
-  background-color: #3c3c3c;
-  color: #fff;
+  background-color: var(--ifm-color-emphasis-200);
 }
 
 .splitPane {
@@ -90,13 +117,13 @@
 
 .editorSection {
   flex: 1;
-  border-right: 1px solid #3c3c3c;
+  border-right: 1px solid var(--ifm-color-emphasis-300);
   position: relative;
 }
 
 .outputSection {
   flex: 1;
-  background-color: #1e1e1e;
+  background-color: var(--ifm-background-surface-color);
   display: flex;
   flex-direction: column;
 }
@@ -106,11 +133,11 @@
   display: flex;
   align-items: center;
   padding: 0 1rem;
-  background-color: #252526;
-  border-bottom: 1px solid #3c3c3c;
+  background-color: var(--ifm-background-color);
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
   font-weight: 600;
   font-size: 0.9rem;
-  color: #cccccc;
+  color: var(--ifm-font-color-base);
 }
 
 .outputTerminal {
@@ -129,11 +156,11 @@
 }
 
 .outputError {
-  color: #f14c4c;
+  color: var(--ifm-color-danger);
 }
 
 .outputSuccess {
-  color: #89d185;
+  color: var(--ifm-color-success);
 }
 
 .loadingSpinner {
@@ -176,6 +203,10 @@
     min-height: calc(100vh - 60px);
   }
 
+  .fullscreenMode {
+    height: 100vh;
+  }
+
   .playgroundHeader {
     flex-direction: column;
     height: auto;
@@ -208,7 +239,7 @@
     flex: none;
     height: 400px;
     border-right: none;
-    border-bottom: 4px solid #3c3c3c;
+    border-bottom: 4px solid var(--ifm-color-emphasis-300);
   }
 
   .outputSection {
