@@ -91,8 +91,8 @@ const config = {
             position: 'left',
           },
           {
-            to: '/java-practice',
-            label: ' Java Practice',
+            to: '/java-online-compiler-by-coding-life',
+            label: ' Java Playground',
             position: 'left',
           },
           {
