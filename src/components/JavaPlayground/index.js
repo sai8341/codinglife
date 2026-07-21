@@ -85,6 +85,18 @@ export default function JavaPlayground() {
   const [monacoInstance, setMonacoInstance] = useState(null);
   const [decorations, setDecorations] = useState([]);
 
+  // Load custom code passed from docs if available
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const customCode = localStorage.getItem('codinglife_playground_code');
+      if (customCode) {
+        setCode(customCode);
+        setSelectedExample('custom');
+        localStorage.removeItem('codinglife_playground_code');
+      }
+    }
+  }, []);
+
   const toggleFullscreen = () => {
     setIsFullscreen(!isFullscreen);
   };

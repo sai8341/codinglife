@@ -1,0 +1,23 @@
+.playgroundButton {
+  padding: 0.3rem 0.6rem !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2 !important;
+  background-color: var(--ifm-color-primary) !important;
+  color: #ffffff !important;
+  border: none !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease-in-out;
+}
+
+.playgroundButton:hover {
+  background-color: var(--ifm-color-primary-dark) !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  transform: translateY(-1px);
+}

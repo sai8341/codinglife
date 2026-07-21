@@ -94,6 +94,7 @@ const config = {
             to: '/java-online-compiler-by-coding-life',
             label: ' Java Playground',
             position: 'left',
+            target: '_blank',
           },
           {
             href: 'https://instagram.com/codinglife.1',
