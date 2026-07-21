@@ -215,13 +215,13 @@ th {
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
 }
 
-/* ─── Independent Layout & Scroll Isolation ───────────────────────────── */
+/* ─── Independent Layout & Scroll Isolation (Matching python.thinkittelugu.in) ─── */
 :root {
   --sub-navbar-height: 45px;
   --total-sticky-header-height: calc(var(--ifm-navbar-height) + var(--sub-navbar-height));
 }
 
-/* Sidebar Independent Sticky Position & Scroll Chaining Containment */
+/* Left Sidebar: Pinned below SubNavbar (105px), independent scroll, sticky */
 .theme-doc-sidebar-container,
 aside[class*='docSidebarContainer'],
 aside[class*='sidebar'] {
@@ -230,15 +230,19 @@ aside[class*='sidebar'] {
   height: calc(100vh - var(--total-sticky-header-height)) !important;
   max-height: calc(100vh - var(--total-sticky-header-height)) !important;
   overflow-y: auto !important;
-  overscroll-behavior: contain !important;
 }
 
 .theme-doc-sidebar-menu,
 .menu {
-  overscroll-behavior: contain !important;
+  overscroll-behavior: contain;
 }
 
-/* Right Table of Contents (TOC) Desktop Independent Sticky Position & Scroll Containment */
+/* Right Table of Contents (TOC): Pinned below SubNavbar (105px), sticky, independent scroll */
+main > div > div > .col--3,
+div[class*='docItemContainer'] + div {
+  position: relative;
+}
+
 .theme-doc-toc-desktop,
 div[class*='tocDesktop'],
 [class*='tocDesktop'],
@@ -246,13 +250,11 @@ div[class*='tocDesktop'],
 .tableOfContents {
   position: sticky !important;
   top: var(--total-sticky-header-height) !important;
-  height: calc(100vh - var(--total-sticky-header-height)) !important;
   max-height: calc(100vh - var(--total-sticky-header-height)) !important;
   overflow-y: auto !important;
-  overscroll-behavior: contain !important;
 }
 
-/* Sleek Scrollbars for Sidebar & TOC */
+/* Sleek Thin Scrollbars for Sidebar & TOC */
 .theme-doc-sidebar-container::-webkit-scrollbar,
 .theme-doc-toc-desktop::-webkit-scrollbar,
 div[class*='tocDesktop']::-webkit-scrollbar {
@@ -265,4 +267,5 @@ div[class*='tocDesktop']::-webkit-scrollbar-thumb {
   background: var(--ifm-color-emphasis-300);
   border-radius: 4px;
 }
+
 
