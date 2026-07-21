@@ -12,25 +12,25 @@ const COURSE_GROUPS = [
       {
         title: "Introduction to Java",
         desc: "Setting up JDK, compiling source code, and understanding the JVM structure.",
-        path: "/docs/java/fundamentals/what-is-java",
+        path: "/docs/java/core-java-basics/fundamentals/what-is-java",
         icon: ""
       },
       {
         title: "First Java Program",
         desc: "Anatomy of a Java class, compile processes, and print output commands.",
-        path: "/docs/java/fundamentals/first-java-program",
+        path: "/docs/java/core-java-basics/fundamentals/first-java-program",
         icon: ""
       },
       {
         title: "Variables & Data Types",
         desc: "Primitives, reference types, constant constants, and variable declarations.",
-        path: "/docs/java/fundamentals/variables",
+        path: "/docs/java/core-java-basics/fundamentals/variables",
         icon: ""
       },
       {
         title: "Type Casting",
         desc: "Widening and narrowing casting conversions, data safety, and operations.",
-        path: "/docs/java/fundamentals/type-casting",
+        path: "/docs/java/core-java-basics/fundamentals/type-casting",
         icon: ""
       },
       {
@@ -48,7 +48,7 @@ const COURSE_GROUPS = [
     ]
   },
   {
-    title: "Advanced Core Java",
+    title: "Advanced Core Java & Internals",
     desc: "Delve deeper into robust data structures, execution logic, and JVM performance.",
     items: [
       {
@@ -61,12 +61,6 @@ const COURSE_GROUPS = [
         title: "Exception Handling & I/O",
         desc: "try/catch/finally structures, custom exceptions, and buffered file access.",
         path: "/docs/java/exception-handling",
-        icon: ""
-      },
-      {
-        title: "Advanced Features (Java 8+)",
-        desc: "Lambdas, Stream API transformations, Optionals, and sealed classes.",
-        path: "/docs/java/java8",
         icon: ""
       },
       {
@@ -84,9 +78,15 @@ const COURSE_GROUPS = [
     ]
   },
   {
-    title: "Enterprise & Career Readiness",
+    title: "Modern Java & Enterprise Readiness",
     desc: "Connect to databases, apply design solutions, and prepare for interviews.",
     items: [
+      {
+        title: "Advanced Features (Java 8+)",
+        desc: "Lambdas, Stream API transformations, Optionals, and sealed classes.",
+        path: "/docs/java/java8",
+        icon: ""
+      },
       {
         title: "Database Access (JDBC)",
         desc: "Connect to databases, execute statement queries, and parse result sets.",
@@ -94,15 +94,15 @@ const COURSE_GROUPS = [
         icon: ""
       },
       {
-        title: "Design Patterns",
-        desc: "Implementing Singleton, Factory, and Builder design solutions in Java.",
-        path: "/docs/java/design-patterns",
-        icon: ""
-      },
-      {
         title: "Spring Boot & APIs",
         desc: "Build REST APIs, manage entities with JPA, and build microservices.",
         path: "/docs/java/springboot",
+        icon: ""
+      },
+      {
+        title: "Design Patterns",
+        desc: "Implementing Singleton, Factory, and Builder design solutions in Java.",
+        path: "/docs/java/design-patterns",
         icon: ""
       },
       {

@@ -1,4 +1,4 @@
-﻿---
+---
 id: intro
 title: Welcome to Coding Life Java Course
 description: Complete Java course from beginner to professional. Free Java learning for school students and beginners.
@@ -104,11 +104,9 @@ Follow these simple rules to get the most out of every lesson:
 
 Ready to write your first Java program?
 
- **[Go to Lesson 1: Introduction to Java ](/docs/java/fundamentals/what-is-java)**
+ **[Go to Lesson 1: Introduction to Java ](/docs/java/core-java-basics/fundamentals/what-is-java)**
 
-Or check the full roadmap first:
-
- **[View the Java Learning Roadmap ](/docs/java-roadmap)**
+Or check the full roadmap first: [View the Java Learning Roadmap ](/docs/java-roadmap)
 
 ---
 
