@@ -1,0 +1,58 @@
+.subNavbarContainer {
+  background-color: var(--ifm-navbar-background-color);
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  z-index: 99; /* slightly below the main navbar */
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.subNavbar {
+  max-width: var(--ifm-container-width);
+  margin: 0 auto;
+  padding: 0 var(--ifm-spacing-horizontal);
+  display: flex;
+  overflow-x: auto;
+  /* Hide scrollbar for a cleaner look */
+  scrollbar-width: none;
+}
+
+.subNavbar::-webkit-scrollbar {
+  display: none;
+}
+
+.subNavbarList {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: center;
+}
+
+.subNavbarItem {
+  margin: 0;
+  padding: 0;
+}
+
+.subNavbarLink {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  color: var(--ifm-navbar-link-color);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-bottom: 2px solid transparent;
+  transition: all var(--ifm-transition-fast) ease;
+  white-space: nowrap;
+}
+
+.subNavbarLink:hover {
+  color: var(--ifm-navbar-link-hover-color);
+  text-decoration: none;
+}
+
+.subNavbarLink.active {
+  color: var(--ifm-color-primary);
+  border-bottom: 2px solid var(--ifm-color-primary);
+  background-color: var(--ifm-menu-color-background-active);
+}

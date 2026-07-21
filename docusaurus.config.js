@@ -81,12 +81,12 @@ const config = {
         items: [
           {
             type: 'docSidebar',
-            sidebarId: 'tutorialSidebar',
+            sidebarId: 'part1Sidebar',
             position: 'left',
             label: ' Java Course',
           },
           {
-            to: '/docs/java/interview',
+            to: '/docs/java/practice-and-resources/interview/java-interview-guide',
             label: ' Interview Prep',
             position: 'left',
           },
