@@ -12,25 +12,25 @@ const COURSE_GROUPS = [
       {
         title: "Introduction to Java",
         desc: "Setting up JDK, compiling source code, and understanding the JVM structure.",
-        path: "/docs/java/fundamentals/what-is-java",
+        path: "/docs/java/core-java-basics/fundamentals/what-is-java",
         icon: ""
       },
       {
         title: "First Java Program",
         desc: "Anatomy of a Java class, compile processes, and print output commands.",
-        path: "/docs/java/fundamentals/first-java-program",
+        path: "/docs/java/core-java-basics/fundamentals/first-java-program",
         icon: ""
       },
       {
         title: "Variables & Data Types",
         desc: "Primitives, reference types, constant constants, and variable declarations.",
-        path: "/docs/java/fundamentals/variables",
+        path: "/docs/java/core-java-basics/fundamentals/variables",
         icon: ""
       },
       {
         title: "Type Casting",
         desc: "Widening and narrowing casting conversions, data safety, and operations.",
-        path: "/docs/java/fundamentals/type-casting",
+        path: "/docs/java/core-java-basics/fundamentals/type-casting",
         icon: ""
       },
       {

@@ -1,4 +1,4 @@
-﻿---
+---
 id: java-roadmap
 title: Java Learning Roadmap
 description: Visual Java roadmap from beginner to professional Java developer.
@@ -283,5 +283,5 @@ You're job-ready when you can:
 
 > **Start with Phase 1 and work your way through. Every expert was once a beginner.**
 
- **[Start Learning Now ](/docs/java/fundamentals/what-is-java)**
+ **[Start Learning Now ](/docs/java/core-java-basics/fundamentals/what-is-java)**
 
