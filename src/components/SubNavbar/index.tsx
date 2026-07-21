@@ -10,29 +10,19 @@ const navItems = [
     to: '/docs/java/core-java-basics/fundamentals/what-is-java',
   },
   {
-    label: 'Part 2: Core Advanced',
-    path: '/docs/java/core-java-advanced',
-    to: '/docs/java/core-java-advanced/collections/collections-overview',
+    label: 'Part 2: Advanced Core',
+    path: '/docs/java/advanced-java-and-internals',
+    to: '/docs/java/advanced-java-and-internals/collections/collections-overview',
   },
   {
-    label: 'Part 3: Modern Java',
-    path: '/docs/java/java-internals-and-modern-features',
-    to: '/docs/java/java-internals-and-modern-features/java8/lambda-expressions',
+    label: 'Part 3: Modern & Enterprise',
+    path: '/docs/java/modern-java-and-enterprise',
+    to: '/docs/java/modern-java-and-enterprise/java8/lambda-expressions',
   },
   {
-    label: 'Part 4: Database & Frameworks',
-    path: '/docs/java/enterprise-java-and-frameworks',
-    to: '/docs/java/enterprise-java-and-frameworks/jdbc/jdbc-intro',
-  },
-  {
-    label: 'Part 5: Architecture',
-    path: '/docs/java/architecture-and-design',
-    to: '/docs/java/architecture-and-design/design-patterns/intro-design-patterns',
-  },
-  {
-    label: 'Part 6: Practice',
-    path: '/docs/java/practice-and-resources',
-    to: '/docs/java/practice-and-resources/interview/java-interview-guide',
+    label: 'Part 4: Design & Practice',
+    path: '/docs/java/design-practice-prep',
+    to: '/docs/java/design-practice-prep/design-patterns/intro-design-patterns',
   },
 ];
 

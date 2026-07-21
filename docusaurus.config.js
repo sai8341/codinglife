@@ -86,7 +86,7 @@ const config = {
             label: ' Java Course',
           },
           {
-            to: '/docs/java/practice-and-resources/interview/java-interview-guide',
+            to: '/docs/java/design-practice-prep/interview/java-interview-guide',
             label: ' Interview Prep',
             position: 'left',
           },
