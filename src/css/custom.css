@@ -223,7 +223,8 @@ th {
 
 /* Sidebar Independent Sticky Position & Scroll Chaining Containment */
 .theme-doc-sidebar-container,
-aside[class*='docSidebarContainer'] {
+aside[class*='docSidebarContainer'],
+aside[class*='sidebar'] {
   position: sticky !important;
   top: var(--total-sticky-header-height) !important;
   height: calc(100vh - var(--total-sticky-header-height)) !important;
@@ -237,29 +238,30 @@ aside[class*='docSidebarContainer'] {
   overscroll-behavior: contain !important;
 }
 
-/* Right Table of Contents (TOC) Independent Sticky Position & Scroll Chaining Containment */
+/* Right Table of Contents (TOC) Desktop Independent Sticky Position & Scroll Containment */
 .theme-doc-toc-desktop,
-div[class*='tocCollapsible'] {
+div[class*='tocDesktop'],
+[class*='tocDesktop'],
+.table-of-contents,
+.tableOfContents {
   position: sticky !important;
   top: var(--total-sticky-header-height) !important;
+  height: calc(100vh - var(--total-sticky-header-height)) !important;
   max-height: calc(100vh - var(--total-sticky-header-height)) !important;
   overflow-y: auto !important;
   overscroll-behavior: contain !important;
 }
 
-.table-of-contents,
-.tableOfContents {
-  overscroll-behavior: contain !important;
-}
-
 /* Sleek Scrollbars for Sidebar & TOC */
 .theme-doc-sidebar-container::-webkit-scrollbar,
-.theme-doc-toc-desktop::-webkit-scrollbar {
+.theme-doc-toc-desktop::-webkit-scrollbar,
+div[class*='tocDesktop']::-webkit-scrollbar {
   width: 4px;
 }
 
 .theme-doc-sidebar-container::-webkit-scrollbar-thumb,
-.theme-doc-toc-desktop::-webkit-scrollbar-thumb {
+.theme-doc-toc-desktop::-webkit-scrollbar-thumb,
+div[class*='tocDesktop']::-webkit-scrollbar-thumb {
   background: var(--ifm-color-emphasis-300);
   border-radius: 4px;
 }
