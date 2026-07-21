@@ -214,3 +214,53 @@ th {
   border-radius: 50%;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
 }
+
+/* ─── Independent Layout & Scroll Isolation ───────────────────────────── */
+:root {
+  --sub-navbar-height: 45px;
+  --total-sticky-header-height: calc(var(--ifm-navbar-height) + var(--sub-navbar-height));
+}
+
+/* Sidebar Independent Sticky Position & Scroll Chaining Containment */
+.theme-doc-sidebar-container,
+aside[class*='docSidebarContainer'] {
+  position: sticky !important;
+  top: var(--total-sticky-header-height) !important;
+  height: calc(100vh - var(--total-sticky-header-height)) !important;
+  max-height: calc(100vh - var(--total-sticky-header-height)) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+}
+
+.theme-doc-sidebar-menu,
+.menu {
+  overscroll-behavior: contain !important;
+}
+
+/* Right Table of Contents (TOC) Independent Sticky Position & Scroll Chaining Containment */
+.theme-doc-toc-desktop,
+div[class*='tocCollapsible'] {
+  position: sticky !important;
+  top: var(--total-sticky-header-height) !important;
+  max-height: calc(100vh - var(--total-sticky-header-height)) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+}
+
+.table-of-contents,
+.tableOfContents {
+  overscroll-behavior: contain !important;
+}
+
+/* Sleek Scrollbars for Sidebar & TOC */
+.theme-doc-sidebar-container::-webkit-scrollbar,
+.theme-doc-toc-desktop::-webkit-scrollbar {
+  width: 4px;
+}
+
+.theme-doc-sidebar-container::-webkit-scrollbar-thumb,
+.theme-doc-toc-desktop::-webkit-scrollbar-thumb {
+  background: var(--ifm-color-emphasis-300);
+  border-radius: 4px;
+}
+
