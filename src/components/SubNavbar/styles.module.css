@@ -8,9 +8,8 @@
 }
 
 .subNavbar {
-  max-width: var(--ifm-container-width);
-  margin: 0 auto;
-  padding: 0 var(--ifm-spacing-horizontal);
+  width: 100%;
+  padding: 0 var(--ifm-navbar-padding);
   display: flex;
   overflow-x: auto;
   /* Hide scrollbar for a cleaner look */
