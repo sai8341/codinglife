@@ -214,3 +214,135 @@ th {
   border-radius: 50%;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
 }
+
+/* Download PDF Button Styling */
+.download-pdf-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  width: 100%;
+}
+
+.download-pdf-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--ifm-color-primary) !important;
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.download-pdf-button:hover {
+  background-color: var(--ifm-color-primary-lightest);
+  border-color: var(--ifm-color-primary-light);
+  color: var(--ifm-color-primary-dark) !important;
+  transform: translateY(-1px);
+}
+
+[data-theme='dark'] .download-pdf-button:hover {
+  background-color: rgba(56, 189, 248, 0.08);
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary-light) !important;
+}
+
+.download-pdf-button svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* Watermark & Print Settings */
+.print-watermark {
+  display: none;
+}
+
+@media print {
+  /* Force exact background color printing (for code blocks, headers, etc.) */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide Docusaurus and custom UI wrappers */
+  .navbar,
+  [class*="subNavbarContainer"],
+  .theme-doc-sidebar-container,
+  .theme-doc-toc-desktop,
+  .footer,
+  .custom-bottom-footer,
+  .pagination-nav,
+  .theme-doc-footer-edit-meta-row,
+  .clean-btn,
+  button,
+  .theme-back-to-top-button,
+  .print-hide,
+  .theme-doc-breadcrumbs,
+  .download-pdf-container {
+    display: none !important;
+  }
+
+  /* Expand the content container to full page width */
+  .col--9, 
+  .col--12,
+  main,
+  .container,
+  .row {
+    max-width: 100% !important;
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .theme-doc-markdown {
+    padding: 1cm !important;
+  }
+
+  /* Repeatable fixed watermark on every page */
+  .print-watermark {
+    display: block !important;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 5.5rem;
+    font-weight: 800;
+    font-family: var(--ifm-heading-font-family), sans-serif;
+    color: rgba(120, 120, 120, 0.05) !important; /* Extremely faint grey, won't obscure text */
+    z-index: -1000;
+    pointer-events: none;
+    user-select: none;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Print optimizations for code blocks and readability */
+  body {
+    background-color: #ffffff !important;
+    color: #0b0f19 !important;
+  }
+
+  pre {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid #e2e8f0 !important;
+    white-space: pre-wrap !important;
+    word-break: break-all !important;
+  }
+
+  code {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+  }
+}
+
