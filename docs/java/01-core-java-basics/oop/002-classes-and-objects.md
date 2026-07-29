@@ -9,8 +9,29 @@ keywords:
   - Objects
   - new keyword
   - Instance
+slug: /java/core-java-basics/oop/classes-and-objects
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Classes and Objects",
+  "description": "Understand how classes act as blueprints and objects as real instances, with syntax for creating and using them in Java.",
+  "url": "https://codinglife.in/java/core-java-basics/oop/classes-and-objects",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Classes and Objects
 
 > **Reading Time:** 9 Minutes

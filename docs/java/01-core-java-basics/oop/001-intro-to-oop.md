@@ -9,8 +9,29 @@ keywords:
   - Object-Oriented Programming
   - Four Pillars
   - Procedural vs OOP
+slug: /java/core-java-basics/oop/intro-to-oop
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Introduction to OOP",
+  "description": "Learn what Object-Oriented Programming is, why it was invented, and get an overview of its four pillars with real-world examples.",
+  "url": "https://codinglife.in/java/core-java-basics/oop/intro-to-oop",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Introduction to OOP
 
 > **Reading Time:** 8 Minutes

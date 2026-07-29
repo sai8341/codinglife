@@ -9,8 +9,29 @@ keywords:
   - Java Object-Oriented
   - Platform Independent
   - Java Secure
+slug: /java/core-java-basics/fundamentals/features-of-java
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Features of Java",
+  "description": "Explore all 12 key features of Java - Simple, Object-Oriented, Platform Independent, Secure, Robust, and more - explained with easy real-world analogies.",
+  "url": "https://codinglife.in/java/core-java-basics/fundamentals/features-of-java",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Features of Java
 
 > **Reading Time:** 8 Minutes

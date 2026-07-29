@@ -11,8 +11,29 @@ keywords:
   - ORM
   - MySQL
   - "@Entity"
+slug: /java/modern-java-and-enterprise/springboot/spring-data-jpa
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Spring Data JPA",
+  "description": "Learn ORM, JPA, Hibernate, and Spring Data JPA to persist data in MySQL with @Entity, @Id, JpaRepository, and a complete Student CRUD example.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/springboot/spring-data-jpa",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Spring Data JPA
 
 > **Reading Time:** 20 Minutes

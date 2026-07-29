@@ -9,8 +9,29 @@ keywords:
   - OOP Interview
   - Collections Interview
   - JVM Interview
+slug: /java/design-practice-prep/interview/java-interview-guide
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Java Interview Preparation Guide",
+  "description": "Complete starter guide for technical Java interviews, covering OOP, Collections, Multithreading, JVM, and warm-up questions.",
+  "url": "https://codinglife.in/java/design-practice-prep/interview/java-interview-guide",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Java Interview Preparation Guide
 
 > **Reading Time:** 10 Minutes

@@ -9,8 +9,29 @@ keywords:
   - Current Object
   - Constructor Chaining
   - Instance Variable
+slug: /java/core-java-basics/oop/this-keyword
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "The this Keyword",
+  "description": "Master the Java this keyword - how it refers to the current object, resolves naming conflicts, and enables constructor chaining.",
+  "url": "https://codinglife.in/java/core-java-basics/oop/this-keyword",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # The this Keyword
 
 > **Reading Time:** 8 Minutes

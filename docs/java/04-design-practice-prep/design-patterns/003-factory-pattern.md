@@ -10,8 +10,29 @@ keywords:
   - Abstract Factory
   - Design Patterns
   - Creational Patterns
+slug: /java/design-practice-prep/design-patterns/factory-pattern
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Factory Pattern",
+  "description": "Learn the Factory Method and Abstract Factory design patterns in Java - how to create objects without specifying the exact class, with a Shape factory and notification factory example.",
+  "url": "https://codinglife.in/java/design-practice-prep/design-patterns/factory-pattern",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Factory Pattern
 
 > **Reading Time:** 10 Minutes

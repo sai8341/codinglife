@@ -10,8 +10,29 @@ keywords:
   - ClassLoader
   - Execution Engine
   - Java Virtual Machine
+slug: /java/advanced-java-and-internals/jvm/jvm-architecture
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "JVM Architecture",
+  "description": "Understand the complete architecture of the Java Virtual Machine including ClassLoader, Runtime Data Areas, Execution Engine, and Native Interface.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/jvm/jvm-architecture",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # JVM Architecture
 
 > **Reading Time:** 10 Minutes

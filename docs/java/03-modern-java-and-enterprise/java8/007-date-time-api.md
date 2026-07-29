@@ -12,8 +12,29 @@ keywords:
   - DateTimeFormatter
   - Period
   - Duration
+slug: /java/modern-java-and-enterprise/java8/date-time-api
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Date and Time API",
+  "description": "Master Java 8s new Date-Time API with LocalDate, LocalDateTime, ZonedDateTime, DateTimeFormatter, Period, and Duration - replacing the broken old API.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/java8/date-time-api",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Date and Time API
 
 > **Reading Time:** 10 Minutes

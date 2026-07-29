@@ -9,8 +9,29 @@ keywords:
   - IoC
   - Dependency Injection
   - Spring Boot
+slug: /java/modern-java-and-enterprise/springboot/spring-framework
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "What is Spring Framework?",
+  "description": "Learn the Spring Framework core concepts - IoC, Dependency Injection, Spring modules, and how Spring differs from Spring Boot.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/springboot/spring-framework",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # What is Spring Framework?
 
 > **Reading Time:** 12 Minutes

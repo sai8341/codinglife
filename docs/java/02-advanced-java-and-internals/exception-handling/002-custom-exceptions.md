@@ -10,8 +10,29 @@ keywords:
   - throws
   - try-with-resources
   - InvalidAgeException
+slug: /java/advanced-java-and-internals/exception-handling/custom-exceptions
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Custom Exceptions",
+  "description": "Learn how to create your own custom exceptions in Java using throw, throws, try-with-resources, and extending Exception.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/exception-handling/custom-exceptions",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Custom Exceptions
 
 > **Reading Time:** 10 Minutes

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "@docusaurus/Link";
 import useDocusaurusContext from "@docusaurus/core/lib/client/exports/useDocusaurusContext";
 import Layout from "@theme/Layout";
+import Head from "@docusaurus/Head";
 
 // ─── Course Syllabus Directory Data ──────────────────────────────────────────
 const COURSE_GROUPS = [
@@ -126,8 +127,9 @@ const STATS = [
 function HeroSection() {
   return (
     <section
+      className="bg-grid-pattern"
       style={{
-        padding: "80px 24px 60px",
+        padding: "100px 24px 70px",
         textAlign: "center",
         position: "relative",
         overflow: "hidden",
@@ -138,99 +140,197 @@ function HeroSection() {
       <div
         style={{
           position: "absolute",
-          top: "10%",
+          top: "5%",
           left: "50%",
           transform: "translateX(-50%)",
-          width: "80%",
-          maxWidth: 900,
-          height: 350,
+          width: "90%",
+          maxWidth: 1000,
+          height: 400,
           background: "var(--hero-glow)",
           borderRadius: "50%",
           pointerEvents: "none",
-          zIndex: 0
+          zIndex: 0,
+          filter: "blur(40px)"
         }}
       />
 
-      <div style={{ position: "relative", zIndex: 1, maxWidth: 840, margin: "0 auto" }}>
-        {/* Badge */}
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            background: "rgba(37, 99, 235, 0.05)",
-            border: "1px solid var(--card-border)",
-            borderRadius: 999,
-            padding: "6px 18px",
-            marginBottom: 24,
-            color: "var(--ifm-color-primary)",
-            fontSize: 13,
-            fontWeight: 600,
-            letterSpacing: "0.05em"
-          }}
-        >
-           Free Online Tutorials & Interview Preparation
+      <div style={{ position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto" }}>
+        {/* Badges Bar */}
+        <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 10, marginBottom: 28 }}>
+          <span className="badge-pill">
+            Java 21 LTS Ready
+          </span>
+          <span className="badge-pill" style={{ borderColor: "rgba(245, 158, 11, 0.3)", background: "rgba(245, 158, 11, 0.08)", color: "#f59e0b" }}>
+            Built-in Compiler
+          </span>
+          <span className="badge-pill" style={{ borderColor: "rgba(16, 185, 129, 0.3)", background: "rgba(16, 185, 129, 0.08)", color: "#10b981" }}>
+            Free & Open Source
+          </span>
         </div>
 
         {/* Headline */}
         <h1
           style={{
-            fontSize: "clamp(2.5rem, 6vw, 4.2rem)",
+            fontSize: "clamp(2.8rem, 7vw, 4.8rem)",
             fontWeight: 800,
-            lineHeight: 1.15,
-            margin: "0 0 16px"
+            lineHeight: 1.1,
+            margin: "0 0 20px",
+            letterSpacing: "-0.03em"
           }}
         >
-          Coding Life
+          Master Java Engineering <br />
+          <span className="gradient-text">From Zero to Senior Developer</span>
         </h1>
 
         {/* Tagline */}
         <p
           style={{
-            fontSize: "clamp(1.1rem, 2.5vw, 1.3rem)",
+            fontSize: "clamp(1.15rem, 2.5vw, 1.35rem)",
             color: "var(--ifm-color-emphasis-700)",
-            maxWidth: 580,
-            margin: "0 auto 36px",
-            lineHeight: 1.6
+            maxWidth: 680,
+            margin: "0 auto 40px",
+            lineHeight: 1.65,
+            fontWeight: 400
           }}
         >
-          From Zero to Professional Java Developer. Master core concepts, advanced frameworks, and interview prep in one structured roadmap.
+          Structured roadmap, JVM memory deep dives, modern Java 8 to 21 features, and an interactive in-browser coding playground in one platform.
         </p>
 
-        {/* CTA Button */}
-        <div style={{ display: "flex", justifyContent: "center", gap: 16 }}>
+        {/* CTA Buttons */}
+        <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 16 }}>
           <Link
             to="/docs/intro"
             style={{
-              display: "inline-block",
-              background: "var(--ifm-color-primary)",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              background: "linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)",
               color: "#fff",
-              padding: "14px 36px",
-              borderRadius: 8,
+              padding: "15px 36px",
+              borderRadius: 12,
               fontWeight: 700,
-              fontSize: "1rem",
+              fontSize: "1.05rem",
               textDecoration: "none",
-              boxShadow: "0 4px 20px rgba(37, 99, 235, 0.25)"
+              boxShadow: "0 8px 30px rgba(14, 165, 233, 0.35)",
+              transition: "transform 0.2s, box-shadow 0.2s"
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = "translateY(-2px)";
+              e.currentTarget.style.boxShadow = "0 12px 35px rgba(14, 165, 233, 0.45)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = "translateY(0)";
+              e.currentTarget.style.boxShadow = "0 8px 30px rgba(14, 165, 233, 0.35)";
             }}
           >
-            Start Learning Now
+            Start Learning Free
           </Link>
+
           <Link
-            to="/docs/java-roadmap"
+            to="/java-online-compiler-by-coding-life"
+            target="_blank"
             style={{
-              display: "inline-block",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
               background: "var(--card-bg)",
               border: "1px solid var(--card-border)",
               color: "var(--ifm-heading-color)",
-              padding: "14px 36px",
-              borderRadius: 8,
+              padding: "15px 32px",
+              borderRadius: 12,
               fontWeight: 600,
-              fontSize: "1rem",
-              textDecoration: "none"
+              fontSize: "1.05rem",
+              textDecoration: "none",
+              boxShadow: "var(--card-shadow)",
+              transition: "all 0.2s"
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = "var(--ifm-color-primary)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = "var(--card-border)";
             }}
           >
-            View Roadmap
+            Open Java Playground
           </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CodeShowcaseSection() {
+  return (
+    <section style={{ padding: "60px 24px", borderBottom: "1px solid var(--card-border)" }}>
+      <div style={{ maxWidth: 900, margin: "0 auto" }}>
+        <div
+          className="glass-card"
+          style={{
+            borderRadius: 16,
+            overflow: "hidden",
+            border: "1px solid rgba(56, 189, 248, 0.2)",
+            boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)"
+          }}
+        >
+          {/* Window Header */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justify: "space-between",
+              padding: "12px 20px",
+              background: "rgba(15, 23, 42, 0.9)",
+              borderBottom: "1px solid rgba(255, 255, 255, 0.08)"
+            }}
+          >
+            <div style={{ display: "flex", gap: 8 }}>
+              <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#ef4444" }} />
+              <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#f59e0b" }} />
+              <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#10b981" }} />
+            </div>
+            <span style={{ fontSize: 13, color: "#94a3b8", fontFamily: "var(--ifm-font-family-monospace)" }}>
+              Main.java - Live Interactive Compiler
+            </span>
+            <Link
+              to="/java-online-compiler-by-coding-life"
+              target="_blank"
+              style={{
+                fontSize: 12,
+                fontWeight: 600,
+                color: "#38bdf8",
+                textDecoration: "none",
+                background: "rgba(56, 189, 248, 0.15)",
+                padding: "4px 10px",
+                borderRadius: 6
+              }}
+            >
+              Run Code
+            </Link>
+          </div>
+
+          {/* Code Body */}
+          <pre
+            style={{
+              margin: 0,
+              padding: 24,
+              background: "#090d16",
+              color: "#e2e8f0",
+              fontFamily: "var(--ifm-font-family-monospace)",
+              fontSize: "0.95rem",
+              lineHeight: 1.6,
+              overflowX: "auto"
+            }}
+          >
+            <code>
+              <span style={{ color: "#f43f5e" }}>public class</span> Main &#123;{"\n"}
+              {"    "}<span style={{ color: "#f43f5e" }}>public static void</span> main(String[] args) &#123;{"\n"}
+              {"        "}<span style={{ color: "#38bdf8" }}>// Welcome to Coding Life Java Masterclass</span>{"\n"}
+              {"        "}var course = <span style={{ color: "#10b981" }}>"Zero to Hero Java"</span>;{"\n"}
+              {"        "}System.out.println(<span style={{ color: "#10b981" }}>"Ready to code: "</span> + course);{"\n"}
+              {"    "}&#125;{"\n"}
+              &#125;
+            </code>
+          </pre>
         </div>
       </div>
     </section>
@@ -239,30 +339,31 @@ function HeroSection() {
 
 function StatsBar() {
   return (
-    <section style={{ padding: "40px 24px", borderBottom: "1px solid var(--card-border)", background: "var(--card-hover-bg)" }}>
+    <section style={{ padding: "50px 24px", borderBottom: "1px solid var(--card-border)", background: "var(--card-hover-bg)" }}>
       <div
         style={{
-          maxWidth: 900,
+          maxWidth: 1000,
           margin: "0 auto",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-          gap: 24,
+          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+          gap: 30,
           textAlign: "center"
         }}
       >
         {STATS.map((s) => (
-          <div key={s.label}>
+          <div key={s.label} style={{ padding: 12 }}>
             <div
               style={{
-                fontSize: "1.8rem",
+                fontSize: "2.2rem",
                 fontWeight: 800,
                 color: "var(--ifm-color-primary)",
-                lineHeight: 1.2
+                lineHeight: 1.2,
+                letterSpacing: "-0.02em"
               }}
             >
               {s.value}
             </div>
-            <div style={{ color: "var(--ifm-color-emphasis-600)", fontSize: "0.875rem", marginTop: 4 }}>
+            <div style={{ color: "var(--ifm-color-emphasis-700)", fontSize: "0.95rem", marginTop: 6, fontWeight: 500 }}>
               {s.label}
             </div>
           </div>
@@ -274,30 +375,30 @@ function StatsBar() {
 
 function LearningDirectory() {
   return (
-    <section style={{ padding: "80px 24px" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+    <section style={{ padding: "90px 24px" }} className="bg-grid-pattern">
+      <div style={{ maxWidth: 1150, margin: "0 auto" }}>
         {/* Section header */}
-        <div style={{ textAlign: "center", marginBottom: 60 }}>
-          <span style={{ color: "var(--ifm-color-primary)", fontWeight: 600, letterSpacing: "0.08em", fontSize: 13 }}>
+        <div style={{ textAlign: "center", marginBottom: 64 }}>
+          <span className="badge-pill" style={{ marginBottom: 12 }}>
             TUTORIAL DIRECTORY
           </span>
-          <h2 style={{ fontSize: "clamp(1.75rem, 4vw, 2.4rem)", fontWeight: 800, margin: "8px 0 12px" }}>
+          <h2 style={{ fontSize: "clamp(2rem, 5vw, 2.75rem)", fontWeight: 800, margin: "12px 0 16px", letterSpacing: "-0.02em" }}>
             Explore Our Learning Modules
           </h2>
-          <p style={{ color: "var(--ifm-color-emphasis-700)", maxWidth: 540, margin: "0 auto", lineHeight: 1.7 }}>
-            Jump into any core module below. Each contains structured lessons, practical code examples, and high-yield interview questions.
+          <p style={{ color: "var(--ifm-color-emphasis-700)", maxWidth: 600, margin: "0 auto", lineHeight: 1.7, fontSize: "1.05rem" }}>
+            Step-by-step curriculum with real-world code examples, JVM architecture deep-dives, and interview guides.
           </p>
         </div>
 
         {/* Groups Column */}
         {COURSE_GROUPS.map((group) => (
-          <div key={group.title} style={{ marginBottom: 60 }}>
+          <div key={group.title} style={{ marginBottom: 70 }}>
             {/* Group Header */}
-            <div style={{ borderLeft: "3px solid var(--ifm-color-primary)", paddingLeft: 16, marginBottom: 24 }}>
-              <h3 style={{ fontSize: "1.35rem", fontWeight: 700, margin: "0 0 4px" }}>
+            <div style={{ borderLeft: "4px solid var(--ifm-color-primary)", paddingLeft: 20, marginBottom: 28 }}>
+              <h3 style={{ fontSize: "1.5rem", fontWeight: 800, margin: "0 0 6px", letterSpacing: "-0.01em" }}>
                 {group.title}
               </h3>
-              <p style={{ color: "var(--ifm-color-emphasis-600)", fontSize: "0.9rem", margin: 0 }}>
+              <p style={{ color: "var(--ifm-color-emphasis-600)", fontSize: "0.95rem", margin: 0 }}>
                 {group.desc}
               </p>
             </div>
@@ -306,68 +407,33 @@ function LearningDirectory() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-                gap: 20
+                gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+                gap: 24
               }}
             >
               {group.items.map((item) => (
                 <Link
                   key={item.title}
                   to={item.path}
+                  className="glass-card"
                   style={{
-                    display: "block",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
                     textDecoration: "none",
-                    background: "var(--card-bg)",
-                    border: "1px solid var(--card-border)",
-                    borderRadius: 12,
-                    padding: "24px 20px",
-                    boxShadow: "var(--card-shadow)",
-                    transition: "transform 0.2s, border-color 0.2s, box-shadow 0.2s",
+                    padding: "28px 24px",
                     position: "relative"
                   }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = "translateY(-4px)";
-                    e.currentTarget.style.borderColor = "var(--ifm-color-primary)";
-                    e.currentTarget.style.boxShadow = "0 8px 24px rgba(37, 99, 235, 0.08)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = "translateY(0)";
-                    e.currentTarget.style.borderColor = "var(--card-border)";
-                    e.currentTarget.style.boxShadow = "var(--card-shadow)";
-                  }}
                 >
-                  <div style={{ display: "flex", gap: 16, alignItems: "start" }}>
-                    <div
-                      style={{
-                        fontSize: "2rem",
-                        lineHeight: 1,
-                        background: "var(--card-hover-bg)",
-                        padding: 10,
-                        borderRadius: 8
-                      }}
-                    >
-                      {item.icon}
-                    </div>
-                    <div style={{ flex: 1, paddingRight: 12 }}>
-                      <h4 style={{ margin: "0 0 6px", fontSize: "1.05rem", fontWeight: 700, color: "var(--ifm-heading-color)" }}>
+                  <div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+                      <h4 style={{ margin: 0, fontSize: "1.15rem", fontWeight: 700, color: "var(--ifm-heading-color)" }}>
                         {item.title}
                       </h4>
-                      <p style={{ margin: 0, color: "var(--ifm-color-emphasis-700)", fontSize: "0.85rem", lineHeight: 1.6 }}>
-                        {item.desc}
-                      </p>
                     </div>
-                    {/* Small link arrow */}
-                    <div
-                      style={{
-                        position: "absolute",
-                        right: 18,
-                        top: 20,
-                        color: "var(--ifm-color-primary)",
-                        fontSize: "1.1rem"
-                      }}
-                    >
-                      →
-                    </div>
+                    <p style={{ margin: 0, color: "var(--ifm-color-emphasis-700)", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                      {item.desc}
+                    </p>
                   </div>
                 </Link>
               ))}
@@ -388,11 +454,28 @@ export default function Home() {
       title={`${siteConfig.title}`}
       description="From Zero to Professional Java Developer. Structured online tutorials, roadmap, and interview prep."
     >
+      <Head>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": "Coding Life - Complete Java Masterclass",
+            "description": "Master Java from zero to professional developer. Free course with interactive playground, OOP, Data Structures, JVM, and Spring Boot.",
+            "provider": {
+              "@type": "Organization",
+              "name": "Coding Life",
+              "sameAs": "https://codinglife.in"
+            }
+          })}
+        </script>
+      </Head>
       <div style={{ minHeight: "100vh" }}>
         <HeroSection />
+        <CodeShowcaseSection />
         <StatsBar />
         <LearningDirectory />
       </div>
     </Layout>
   );
 }
+

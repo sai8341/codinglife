@@ -10,8 +10,29 @@ keywords:
   - Thread Safe Singleton
   - Enum Singleton
   - Double Checked Locking
+slug: /java/design-practice-prep/design-patterns/singleton-pattern
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Singleton Pattern",
+  "description": "Learn the Singleton design pattern in Java - how to ensure only one instance of a class exists using private constructors, thread-safe double-checked locking, and the best-practice Enum singleton.",
+  "url": "https://codinglife.in/java/design-practice-prep/design-patterns/singleton-pattern",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Singleton Pattern
 
 > **Reading Time:** 10 Minutes

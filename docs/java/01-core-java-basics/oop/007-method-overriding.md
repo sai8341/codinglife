@@ -9,8 +9,29 @@ keywords:
   - Runtime Polymorphism
   - Override annotation
   - Dynamic Dispatch
+slug: /java/core-java-basics/oop/method-overriding
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Method Overriding",
+  "description": "Master runtime polymorphism in Java by learning how child classes override parent methods using the @Override annotation and the rules that apply.",
+  "url": "https://codinglife.in/java/core-java-basics/oop/method-overriding",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Method Overriding
 
 > **Reading Time:** 9 Minutes

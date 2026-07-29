@@ -11,8 +11,29 @@ keywords:
   - API Gateway
   - Monolith
   - Feign Client
+slug: /java/modern-java-and-enterprise/springboot/microservices-intro
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Introduction to Microservices",
+  "description": "Learn what microservices are, how they compare to monoliths, service discovery with Eureka, API Gateway, inter-service communication, and Spring Cloud basics.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/springboot/microservices-intro",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Introduction to Microservices
 
 > **Reading Time:** 16 Minutes

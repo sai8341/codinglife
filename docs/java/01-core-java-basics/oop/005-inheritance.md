@@ -10,8 +10,29 @@ keywords:
   - Parent Class
   - Child Class
   - IS-A relationship
+slug: /java/core-java-basics/oop/inheritance
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Inheritance",
+  "description": "Learn how Java inheritance lets child classes reuse and extend parent class code using the extends keyword, with Animal to Dog examples.",
+  "url": "https://codinglife.in/java/core-java-basics/oop/inheritance",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Inheritance
 
 > **Reading Time:** 10 Minutes

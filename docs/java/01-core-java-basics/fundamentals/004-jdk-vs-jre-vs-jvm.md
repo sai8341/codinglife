@@ -10,8 +10,29 @@ keywords:
   - JVM
   - Java Virtual Machine
   - Java Development Kit
+slug: /java/core-java-basics/fundamentals/jdk-vs-jre-vs-jvm
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "JDK vs JRE vs JVM",
+  "description": "Understand the difference between JDK, JRE, and JVM in Java - what each one does, how they relate, and when you need each one. Explained with simple analogies.",
+  "url": "https://codinglife.in/java/core-java-basics/fundamentals/jdk-vs-jre-vs-jvm",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # JDK vs JRE vs JVM
 
 > **Reading Time:** 7 Minutes

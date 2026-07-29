@@ -12,8 +12,29 @@ keywords:
   - VisualVM
   - String interning
   - Autoboxing
+slug: /java/advanced-java-and-internals/jvm/performance-tuning
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "JVM Performance Tuning",
+  "description": "Master JVM performance tuning with heap flags (-Xms, -Xmx, -Xss), memory leak detection, profiling with VisualVM, and common performance pitfalls like autoboxing and String concatenation.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/jvm/performance-tuning",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # JVM Performance Tuning
 
 > **Reading Time:** 12 Minutes

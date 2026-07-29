@@ -9,8 +9,29 @@ keywords:
   - Bytecode
   - javac compiler
   - JVM execution
+slug: /java/core-java-basics/fundamentals/java-program-execution
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Java Program Execution Flow",
+  "description": "Learn exactly how a Java program runs - from writing source code to execution by the JVM. Includes step-by-step explanation and ASCII flow diagram.",
+  "url": "https://codinglife.in/java/core-java-basics/fundamentals/java-program-execution",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Java Program Execution Flow
 
 > **Reading Time:** 7 Minutes

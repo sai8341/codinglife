@@ -11,8 +11,29 @@ keywords:
   - put get remove
   - entrySet
   - word frequency
+slug: /java/advanced-java-and-internals/collections/hashmap
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "HashMap in Java",
+  "description": "Master Java HashMap - key-value pairs, core methods, iteration, word frequency counter, and how HashMap works internally.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/collections/hashmap",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # HashMap in Java
 
 > **Reading Time:** 12 Minutes

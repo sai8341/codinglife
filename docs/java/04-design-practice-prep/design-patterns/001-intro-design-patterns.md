@@ -10,8 +10,29 @@ keywords:
   - Creational Patterns
   - Structural Patterns
   - Behavioral Patterns
+slug: /java/design-practice-prep/design-patterns/intro-design-patterns
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Introduction to Design Patterns",
+  "description": "Learn what design patterns are, the Gang of Four (GoF), the three categories of patterns (Creational, Structural, Behavioral), and why every Java developer should know them.",
+  "url": "https://codinglife.in/java/design-practice-prep/design-patterns/intro-design-patterns",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Introduction to Design Patterns
 
 > **Reading Time:** 8 Minutes

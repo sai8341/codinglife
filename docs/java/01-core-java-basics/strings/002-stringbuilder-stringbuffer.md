@@ -10,8 +10,29 @@ keywords:
   - mutable string
   - thread safe
   - append
+slug: /java/core-java-basics/strings/stringbuilder-stringbuffer
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "StringBuilder and StringBuffer",
+  "description": "Learn mutable strings in Java - StringBuilder vs StringBuffer, key methods, thread safety, and when to use each.",
+  "url": "https://codinglife.in/java/core-java-basics/strings/stringbuilder-stringbuffer",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # StringBuilder and StringBuffer
 
 > **Reading Time:** 10 Minutes

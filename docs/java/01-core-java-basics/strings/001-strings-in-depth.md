@@ -10,8 +10,29 @@ keywords:
   - immutable
   - StringBuilder
   - String methods
+slug: /java/core-java-basics/strings/strings-in-depth
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Strings In Depth",
+  "description": "Master Java Strings - immutability, String pool, all key methods, and why StringBuilder beats String for performance.",
+  "url": "https://codinglife.in/java/core-java-basics/strings/strings-in-depth",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Strings In Depth
 
 > **Reading Time:** 12 Minutes

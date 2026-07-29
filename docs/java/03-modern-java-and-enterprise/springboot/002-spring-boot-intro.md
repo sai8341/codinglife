@@ -9,8 +9,29 @@ keywords:
   - Auto-configuration
   - Embedded Tomcat
   - Spring Initializr
+slug: /java/modern-java-and-enterprise/springboot/spring-boot-intro
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Introduction to Spring Boot",
+  "description": "Learn what Spring Boot is, how auto-configuration works, the embedded server, project structure, and how to build your first Spring Boot application.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/springboot/spring-boot-intro",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Introduction to Spring Boot
 
 > **Reading Time:** 14 Minutes

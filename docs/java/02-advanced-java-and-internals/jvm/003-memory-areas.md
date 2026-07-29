@@ -10,8 +10,29 @@ keywords:
   - Stack
   - Method Area
   - Java Memory Model
+slug: /java/advanced-java-and-internals/jvm/memory-areas
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "JVM Memory Areas",
+  "description": "Deep dive into the five JVM runtime data areas - Heap, Stack, Method Area, PC Register, and Native Method Stack - and what gets stored where.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/jvm/memory-areas",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # JVM Memory Areas
 
 > **Reading Time:** 10 Minutes

@@ -11,8 +11,29 @@ keywords:
   - Memory
   - Heap
   - Stack
+slug: /java/core-java-basics/fundamentals/data-types
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Java Data Types",
+  "description": "Explore Javas 8 primitive data types (integers, decimals, characters, booleans) and reference types, including memory sizes and Stack vs Heap allocation.",
+  "url": "https://codinglife.in/java/core-java-basics/fundamentals/data-types",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Java Data Types
 
 > **Reading Time:** 12 Minutes

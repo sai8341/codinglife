@@ -10,8 +10,29 @@ keywords:
   - Multithreading
   - Concurrency
   - Multitasking
+slug: /java/advanced-java-and-internals/multithreading/process-vs-thread
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Process vs Thread",
+  "description": "Understand the difference between processes and threads in Java - what they are, why threads exist, and how multithreading enables concurrent execution.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/multithreading/process-vs-thread",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Process vs Thread
 
 > **Reading Time:** 7 Minutes

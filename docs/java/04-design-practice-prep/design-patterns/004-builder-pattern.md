@@ -10,8 +10,29 @@ keywords:
   - Method Chaining
   - Lombok Builder
   - Creational Patterns
+slug: /java/design-practice-prep/design-patterns/builder-pattern
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Builder Pattern",
+  "description": "Learn the Builder design pattern in Java - constructing complex objects step by step using an inner static Builder class, with optional fields, method chaining, and a mention of Lombok @Builder.",
+  "url": "https://codinglife.in/java/design-practice-prep/design-patterns/builder-pattern",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Builder Pattern
 
 > **Reading Time:** 10 Minutes

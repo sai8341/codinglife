@@ -9,8 +9,29 @@ keywords:
   - James Gosling
   - Sun Microsystems
   - Oracle Java
+slug: /java/core-java-basics/fundamentals/history-of-java
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "History of Java",
+  "description": "Learn the complete history of Java - from James Goslings Oak language in 1991 to Java 21 LTS, covering Sun Microsystems, Oracle acquisition, and major versions.",
+  "url": "https://codinglife.in/java/core-java-basics/fundamentals/history-of-java",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # History of Java
 
 > **Reading Time:** 6 Minutes

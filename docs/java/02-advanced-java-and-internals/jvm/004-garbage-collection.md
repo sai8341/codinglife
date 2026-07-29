@@ -11,8 +11,29 @@ keywords:
   - Generational GC
   - Eden Space
   - JVM Memory
+slug: /java/advanced-java-and-internals/jvm/garbage-collection
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Garbage Collection in Java",
+  "description": "Learn how Javas Garbage Collector automatically frees memory, what makes objects eligible for GC, how mark-and-sweep works, and generational GC with Young, Old, and Metaspace regions.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/jvm/garbage-collection",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Garbage Collection in Java
 
 > **Reading Time:** 12 Minutes

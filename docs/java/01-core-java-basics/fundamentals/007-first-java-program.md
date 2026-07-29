@@ -9,8 +9,29 @@ keywords:
   - Compilation
   - Execution
   - JDK
+slug: /java/core-java-basics/fundamentals/first-java-program
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Your First Java Program",
+  "description": "Learn how to write, compile, and run a Java program from scratch, with a line-by-line code anatomy explanation.",
+  "url": "https://codinglife.in/java/core-java-basics/fundamentals/first-java-program",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Your First Java Program
 
 > **Reading Time:** 8 Minutes

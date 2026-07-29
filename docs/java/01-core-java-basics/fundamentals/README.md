@@ -1,8 +1,29 @@
 ---
 title: Java Fundamentals
 sidebar_position: 0
+slug: /java/core-java-basics/fundamentals
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Java Fundamentals",
+  "description": "Learn Java from scratch with this comprehensive tutorial.",
+  "url": "https://codinglife.in/java/core-java-basics/fundamentals",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Java Fundamentals
 
 Welcome to the **Java Fundamentals** module of Coding Life Docs.

@@ -395,6 +395,7 @@ export default function JavaPlayground() {
             value={selectedExample} 
             onChange={handleExampleChange}
             disabled={isLoading || isDebugging}
+            aria-label="Select Java Example Code"
           >
             <option value="default">Default Example</option>
             <option value="forLoop">For Loop</option>
@@ -406,18 +407,20 @@ export default function JavaPlayground() {
             className={styles.iconButton} 
             onClick={toggleFullscreen}
             title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+            aria-label={isFullscreen ? "Exit Fullscreen Mode" : "Enter Fullscreen Mode"}
           >
-            {isFullscreen ? '✖' : '⛶'}
+            {isFullscreen ? 'Exit' : 'Expand'}
           </button>
           <button 
             className={styles.runButton} 
             onClick={handleRunCode} 
             disabled={isLoading || isDebugging}
+            aria-label="Run Code"
           >
             {isLoading && !isDebugging ? (
               <><span className={styles.loadingSpinner}></span> Running</>
             ) : (
-              <>▶ Run</>
+              <>Run Code</>
             )}
           </button>
           <button 
@@ -425,17 +428,18 @@ export default function JavaPlayground() {
             onClick={isDebugging ? exitDebug : handleDebugCode} 
             disabled={isLoading && !isDebugging}
             title={isDebugging ? "Exit Debug Mode" : "Debug Step by Step"}
+            aria-label={isDebugging ? "Exit Debug Mode" : "Start Debugger"}
           >
             {isLoading && !isDebugging ? (
               <><span className={styles.loadingSpinner}></span> Loading</>
             ) : isDebugging ? (
-              <>✖ Exit Debug</>
+              <>Exit Debug</>
             ) : (
-              <>Debug</>
+              <>Debug Code</>
             )}
           </button>
           {!isDebugging && (
-            <button className={styles.clearButton} onClick={clearOutput}>
+            <button className={styles.clearButton} onClick={clearOutput} aria-label="Clear Output">
               Clear
             </button>
           )}
@@ -455,14 +459,14 @@ export default function JavaPlayground() {
           onClick={isDebugging ? undefined : handleRunCode} 
           disabled={isLoading || isDebugging}
         >
-          {isLoading ? '⏳' : '▶ Run'}
+          {isLoading ? 'Running' : 'Run'}
         </button>
         <button 
           className={`${styles.mobileTab} ${styles.mobileDebugTab}`}
           onClick={isDebugging ? exitDebug : handleDebugCode}
           disabled={isLoading && !isDebugging}
         >
-          {isDebugging ? '✖ Exit' : 'Debug'}
+          {isDebugging ? 'Exit' : 'Debug'}
         </button>
         <button 
           className={`${styles.mobileTab} ${activeTab === 'output' ? styles.mobileTabActive : ''}`} 
@@ -509,19 +513,19 @@ export default function JavaPlayground() {
           {isDebugging && (
             <div className={styles.debugControls}>
               <button onClick={prevDebugStep} disabled={debugStepIndex <= 0} title="Previous Step">
-                ⏮
+                Prev
               </button>
               <button 
                 onClick={() => setIsDebugPlaying(!isDebugPlaying)} 
                 title={isDebugPlaying ? "Pause" : "Auto Play"}
               >
-                {isDebugPlaying ? '⏸' : '▶'}
+                {isDebugPlaying ? 'Pause' : 'Play'}
               </button>
               <button onClick={nextDebugStep} disabled={isDebugComplete} title="Next Step">
-                ⏭
+                Next
               </button>
               <button onClick={resetDebug} title="Reset to Start">
-                ⏪
+                Reset
               </button>
             </div>
           )}

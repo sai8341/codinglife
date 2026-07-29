@@ -12,8 +12,29 @@ keywords:
   - Parallel GC
   - Shenandoah
   - JVM Flags
+slug: /java/advanced-java-and-internals/jvm/gc-algorithms
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Garbage Collection Algorithms",
+  "description": "Compare all major Java GC algorithms - Serial, Parallel, G1 GC, ZGC, and Shenandoah - and learn when to use each and how to configure them with JVM flags.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/jvm/gc-algorithms",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Garbage Collection Algorithms
 
 > **Reading Time:** 12 Minutes

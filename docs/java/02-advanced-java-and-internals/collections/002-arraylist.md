@@ -10,8 +10,29 @@ keywords:
   - List
   - Collections
   - add remove get sort
+slug: /java/advanced-java-and-internals/collections/arraylist
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "ArrayList in Java",
+  "description": "Master ArrayList - dynamic arrays, key methods, iteration, sorting, and comparing ArrayList with regular arrays.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/collections/arraylist",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # ArrayList in Java
 
 > **Reading Time:** 10 Minutes

@@ -10,8 +10,29 @@ keywords:
   - Queue
   - addFirst addLast
   - Deque
+slug: /java/advanced-java-and-internals/collections/linkedlist
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "LinkedList in Java",
+  "description": "Learn Java LinkedList - doubly-linked list, key methods, ArrayList vs LinkedList comparison, and Queue operations.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/collections/linkedlist",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # LinkedList in Java
 
 > **Reading Time:** 10 Minutes

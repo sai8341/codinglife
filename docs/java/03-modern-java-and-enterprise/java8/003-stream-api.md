@@ -11,8 +11,29 @@ keywords:
   - map
   - collect
   - reduce
+slug: /java/modern-java-and-enterprise/java8/stream-api
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Stream API",
+  "description": "Master Java 8 Stream API - learn to create streams, use filter/map/sorted and collect/reduce terminal operations with real examples.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/java8/stream-api",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Stream API
 
 > **Reading Time:** 12 Minutes

@@ -10,8 +10,29 @@ keywords:
   - Narrowing Casting
   - Type Conversion
   - Data Loss
+slug: /java/core-java-basics/fundamentals/type-casting
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Type Casting in Java",
+  "description": "Learn about implicit (widening) and explicit (narrowing) type casting in Java, including potential data loss, ASCII character conversion, and common mistakes.",
+  "url": "https://codinglife.in/java/core-java-basics/fundamentals/type-casting",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Type Casting in Java
 
 > **Reading Time:** 10 Minutes

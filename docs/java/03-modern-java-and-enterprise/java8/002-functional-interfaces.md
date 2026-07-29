@@ -11,8 +11,29 @@ keywords:
   - Consumer
   - Supplier
   - Java 8
+slug: /java/modern-java-and-enterprise/java8/functional-interfaces
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Functional Interfaces",
+  "description": "Understand Javas built-in functional interfaces - Predicate, Function, Consumer, Supplier, BiFunction - and how to create your own.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/java8/functional-interfaces",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Functional Interfaces
 
 > **Reading Time:** 9 Minutes

@@ -10,8 +10,29 @@ keywords:
   - Constant
   - final keyword
   - Initialization
+slug: /java/core-java-basics/fundamentals/variables
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Variables in Java",
+  "description": "Learn how to declare, initialize, and use variables in Java, including naming rules, local/instance/static scopes, and constants.",
+  "url": "https://codinglife.in/java/core-java-basics/fundamentals/variables",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Variables in Java
 
 > **Reading Time:** 10 Minutes

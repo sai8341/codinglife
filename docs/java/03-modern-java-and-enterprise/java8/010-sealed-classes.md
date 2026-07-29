@@ -10,8 +10,29 @@ keywords:
   - permits
   - Pattern Matching
   - sealed
+slug: /java/modern-java-and-enterprise/java8/sealed-classes
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Sealed Classes",
+  "description": "Master Java 17 sealed classes - restrict class hierarchies with sealed, permits, non-sealed, and final for safer, more expressive code.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/java8/sealed-classes",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Sealed Classes
 
 > **Reading Time:** 8 Minutes

@@ -10,8 +10,29 @@ keywords:
   - Getters
   - Setters
   - Data Hiding
+slug: /java/core-java-basics/oop/encapsulation
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Encapsulation",
+  "description": "Learn Java encapsulation - how private fields with public getters and setters protect data and enable validation in classes like BankAccount.",
+  "url": "https://codinglife.in/java/core-java-basics/oop/encapsulation",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Encapsulation
 
 > **Reading Time:** 9 Minutes

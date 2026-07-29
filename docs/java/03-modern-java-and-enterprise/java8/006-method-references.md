@@ -9,8 +9,29 @@ keywords:
   - Java 8
   - Lambda
   - Constructor Reference
+slug: /java/modern-java-and-enterprise/java8/method-references
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Method References",
+  "description": "Learn the 4 types of Java method references - static, instance, arbitrary instance, and constructor - as cleaner shorthand for lambdas.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/java8/method-references",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Method References
 
 > **Reading Time:** 7 Minutes

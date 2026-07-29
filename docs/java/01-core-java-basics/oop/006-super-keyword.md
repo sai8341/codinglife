@@ -9,8 +9,29 @@ keywords:
   - Parent Constructor
   - Inheritance
   - Method Override
+slug: /java/core-java-basics/oop/super-keyword
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "The super Keyword",
+  "description": "Learn how Javas super keyword calls parent constructors, accesses parent methods, and works with parent fields in inheritance hierarchies.",
+  "url": "https://codinglife.in/java/core-java-basics/oop/super-keyword",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # The super Keyword
 
 > **Reading Time:** 8 Minutes

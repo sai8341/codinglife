@@ -7,8 +7,29 @@ keywords:
   - Java
   - Java Basics
   - Programming Language
+slug: /java/core-java-basics/fundamentals/what-is-java
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "What is Java?",
+  "description": "Learn what Java is, why it is popular, and where it is used.",
+  "url": "https://codinglife.in/java/core-java-basics/fundamentals/what-is-java",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # What is Java?
 
 > **Reading Time:** 5 Minutes
@@ -170,37 +191,37 @@ Operating System
 
 ## Common Misconceptions
 
- Java and JavaScript are the same.
-
- They are completely different programming languages.
+- **Myth:** Java and JavaScript are the same programming language.
+- **Fact:** They are completely different languages. Java is a compiled object-oriented backend language, while JavaScript is primarily a web scripting language.
 
 ---
 
 ## Interview Questions
 
 ### What is Java?
+Java is a high-level, object-oriented, platform-independent programming language that runs on the Java Virtual Machine (JVM).
 
 ### Why is Java platform independent?
+Because Java source code compiles into platform-neutral Bytecode (`.class`), which runs on any system equipped with a compatible JVM.
 
 ### What is WORA?
+WORA stands for "Write Once, Run Anywhere", meaning Java code compiled once can run on Windows, Linux, macOS, and other operating systems without modification.
 
 ### What is JVM?
+JVM (Java Virtual Machine) is the execution engine that loads, verifies, and executes Java Bytecode on the host operating system.
 
 ### What are the main features of Java?
+Simple, Object-Oriented, Platform Independent, Secure, Robust, Architecture Neutral, Portable, High Performance, Multithreaded, and Dynamic.
 
 ---
 
 ## Quick Revision
 
- Java is a programming language.
+- Java is an object-oriented programming language.
+- Java is platform independent through Bytecode and JVM.
+- Java applications follow the WORA principle.
+- Java is widely used for enterprise backends, mobile apps, and cloud services.
 
- Java is platform independent.
-
- Java uses JVM.
-
- Java follows Object-Oriented Programming.
-
- Java is widely used in enterprise applications.
 
 ---
 

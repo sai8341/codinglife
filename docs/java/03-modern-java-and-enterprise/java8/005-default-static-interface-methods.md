@@ -10,8 +10,29 @@ keywords:
   - Java 8
   - Interface
   - Backward Compatibility
+slug: /java/modern-java-and-enterprise/java8/default-static-interface-methods
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Default and Static Interface Methods",
+  "description": "Learn how Java 8 added default and static methods to interfaces for backward compatibility, with conflict resolution and real examples.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/java8/default-static-interface-methods",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Default and Static Interface Methods
 
 > **Reading Time:** 7 Minutes

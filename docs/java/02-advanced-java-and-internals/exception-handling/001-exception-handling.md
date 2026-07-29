@@ -10,8 +10,29 @@ keywords:
   - checked exception
   - unchecked exception
   - NullPointerException
+slug: /java/advanced-java-and-internals/exception-handling/exception-handling
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Exception Handling",
+  "description": "Learn how Java handles runtime errors using try-catch-finally, exception hierarchy, and common exception types.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/exception-handling/exception-handling",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Exception Handling
 
 > **Reading Time:** 12 Minutes

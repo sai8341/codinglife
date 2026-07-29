@@ -10,8 +10,29 @@ keywords:
   - PreparedStatement
   - SQL injection
   - Database
+slug: /java/modern-java-and-enterprise/jdbc/jdbc-intro
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Java Database Connectivity (JDBC)",
+  "description": "Learn JDBC fundamentals - drivers, Connection, Statement, PreparedStatement, ResultSet - and how to perform CRUD operations on MySQL safely.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/jdbc/jdbc-intro",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Java Database Connectivity (JDBC)
 
 > **Reading Time:** 16 Minutes

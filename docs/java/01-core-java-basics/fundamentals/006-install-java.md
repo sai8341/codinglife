@@ -10,8 +10,29 @@ keywords:
   - Java Setup Windows
   - VS Code Java
   - IntelliJ IDEA
+slug: /java/core-java-basics/fundamentals/install-java
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Installing Java (JDK 21)",
+  "description": "Step-by-step guide to install Java JDK 21 on Windows, verify the installation, and set up VS Code or IntelliJ IDEA for Java development.",
+  "url": "https://codinglife.in/java/core-java-basics/fundamentals/install-java",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Installing Java (JDK 21)
 
 > **Reading Time:** 8 Minutes

@@ -67,6 +67,67 @@
   
   --ifm-pre-background: #090d16;
   --docusaurus-highlighted-code-line-bg: rgba(56, 189, 248, 0.1);
+
+  /* Modern Glass & Glow Tokens */
+  --glass-bg: rgba(19, 22, 37, 0.7);
+  --glass-border: rgba(56, 189, 248, 0.15);
+  --glow-cyan: rgba(56, 189, 248, 0.25);
+  --glow-amber: rgba(245, 158, 11, 0.25);
+}
+
+/* Background Grid Pattern */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-theme='light'] .bg-grid-pattern {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Gradient Text Effect */
+.gradient-text {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #f43f5e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme='light'] .gradient-text {
+  background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphic Cards */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.15);
+}
+
+/* Custom Pills & Badges */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
 }
 
 /* Header Typography Styles */
@@ -268,4 +329,33 @@ div[class*='tocDesktop']::-webkit-scrollbar-thumb {
   border-radius: 4px;
 }
 
+/* ─── Presentation Mode (For YouTube/OBS Screen Recording) ─── */
+body.presentation-mode .navbar,
+body.presentation-mode .theme-doc-sidebar-container,
+body.presentation-mode .theme-doc-toc-desktop,
+body.presentation-mode .footer,
+body.presentation-mode aside {
+  display: none !important;
+}
+
+body.presentation-mode main {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 2rem 4rem !important;
+}
+
+body.presentation-mode .container {
+  max-width: 1200px !important;
+  margin: 0 auto;
+}
+
+body.presentation-mode p, 
+body.presentation-mode li {
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+body.presentation-mode h1 { font-size: 2.8rem; }
+body.presentation-mode h2 { font-size: 2.2rem; }
+body.presentation-mode h3 { font-size: 1.6rem; }
 

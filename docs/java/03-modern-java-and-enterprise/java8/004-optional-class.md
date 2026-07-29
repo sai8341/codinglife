@@ -9,8 +9,29 @@ keywords:
   - NullPointerException
   - Java 8
   - Null Safety
+slug: /java/modern-java-and-enterprise/java8/optional-class
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Optional Class",
+  "description": "Learn how Javas Optional class eliminates NullPointerException by wrapping nullable values safely with orElse, map, and filter.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/java8/optional-class",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Optional Class
 
 > **Reading Time:** 8 Minutes

@@ -10,8 +10,29 @@ keywords:
   - "@RestController"
   - CRUD
   - HTTP methods
+slug: /java/modern-java-and-enterprise/springboot/rest-api
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Building REST APIs with Spring Boot",
+  "description": "Learn how to build a complete CRUD REST API using Spring Boot with @RestController, @GetMapping, @PostMapping, @PathVariable, @RequestBody, and @RequestParam.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/springboot/rest-api",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Building REST APIs with Spring Boot
 
 > **Reading Time:** 18 Minutes

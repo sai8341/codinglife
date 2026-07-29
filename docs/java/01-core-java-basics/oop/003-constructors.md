@@ -9,8 +9,29 @@ keywords:
   - Parameterized Constructor
   - Default Constructor
   - Constructor Chaining
+slug: /java/core-java-basics/oop/constructors
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Constructors",
+  "description": "Learn what constructors are in Java, how to write default and parameterized constructors, and how constructor chaining works with this().",
+  "url": "https://codinglife.in/java/core-java-basics/oop/constructors",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Constructors
 
 > **Reading Time:** 9 Minutes

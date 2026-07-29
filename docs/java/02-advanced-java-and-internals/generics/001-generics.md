@@ -10,8 +10,29 @@ keywords:
   - bounded type parameters
   - wildcards
   - generic class
+slug: /java/advanced-java-and-internals/generics/generics
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Generics in Java",
+  "description": "Learn Java Generics - type safety, generic classes, generic methods, bounded type parameters, wildcards, and the Pair example.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/generics/generics",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Generics in Java
 
 > **Reading Time:** 12 Minutes

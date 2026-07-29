@@ -9,8 +9,29 @@ keywords:
   - Java 10
   - Type Inference
   - Local Variable
+slug: /java/modern-java-and-enterprise/java8/var-keyword
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "The var Keyword",
+  "description": "Learn how Java 10s var keyword enables local variable type inference, its rules, and when to use or avoid it for cleaner code.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/java8/var-keyword",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # The var Keyword
 
 > **Reading Time:** 6 Minutes

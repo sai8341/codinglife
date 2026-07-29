@@ -9,8 +9,29 @@ keywords:
   - Java 8
   - Functional Programming
   - Anonymous Class
+slug: /java/modern-java-and-enterprise/java8/lambda-expressions
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Lambda Expressions",
+  "description": "Learn what lambda expressions are in Java 8, their syntax, and how they replace anonymous classes for cleaner code.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/java8/lambda-expressions",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Lambda Expressions
 
 > **Reading Time:** 8 Minutes

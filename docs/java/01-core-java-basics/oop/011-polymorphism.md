@@ -10,8 +10,29 @@ keywords:
   - Compile-time Polymorphism
   - Upcasting
   - Dynamic Dispatch
+slug: /java/core-java-basics/oop/polymorphism
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Polymorphism",
+  "description": "Master Java polymorphism - compile-time overloading vs runtime overriding, upcasting, dynamic method dispatch, and real shape examples.",
+  "url": "https://codinglife.in/java/core-java-basics/oop/polymorphism",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Polymorphism
 
 > **Reading Time:** 10 Minutes

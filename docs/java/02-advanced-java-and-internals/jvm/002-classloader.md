@@ -9,8 +9,29 @@ keywords:
   - Bootstrap ClassLoader
   - Delegation Model
   - Custom ClassLoader
+slug: /java/advanced-java-and-internals/jvm/classloader
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "ClassLoader in Java",
+  "description": "Learn how the Java ClassLoader works, the three built-in ClassLoaders, the parent delegation model, and how to write a custom ClassLoader.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/jvm/classloader",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # ClassLoader in Java
 
 > **Reading Time:** 10 Minutes

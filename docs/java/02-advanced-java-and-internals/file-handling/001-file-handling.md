@@ -11,8 +11,29 @@ keywords:
   - BufferedWriter
   - BufferedReader
   - File class
+slug: /java/advanced-java-and-internals/file-handling/file-handling
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "File Handling in Java",
+  "description": "Learn to read and write files in Java using File, FileWriter, FileReader, BufferedWriter, BufferedReader, and try-with-resources.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/file-handling/file-handling",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # File Handling in Java
 
 > **Reading Time:** 12 Minutes

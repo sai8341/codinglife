@@ -11,8 +11,29 @@ keywords:
   - Map
   - Queue
   - Collection hierarchy
+slug: /java/advanced-java-and-internals/collections/collections-overview
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Collections Framework Overview",
+  "description": "A complete overview of the Java Collections Framework - hierarchy, interfaces, and when to use List, Set, Queue, and Map.",
+  "url": "https://codinglife.in/java/advanced-java-and-internals/collections/collections-overview",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Collections Framework Overview
 
 > **Reading Time:** 10 Minutes

@@ -15,6 +15,38 @@ const config = {
     mermaid: true,
   },
   themes: ['@docusaurus/theme-mermaid'],
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {
+        type: 'application/ld+json',
+      },
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://codinglife.in/#organization",
+            "name": "Coding Life",
+            "url": "https://codinglife.in",
+            "logo": "https://codinglife.in/img/logo.jpg",
+            "sameAs": [
+              "https://instagram.com/codinglife.1"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://codinglife.in/#website",
+            "url": "https://codinglife.in",
+            "name": "Coding Life - Java Course",
+            "publisher": {
+              "@id": "https://codinglife.in/#organization"
+            }
+          }
+        ]
+      }),
+    }
+  ],
 
   url: "https://codinglife.in",
   baseUrl: "/",
@@ -64,8 +96,16 @@ const config = {
     ({
       image: 'img/codinglife-social-card.jpg',
       metadata: [
-        {name: 'keywords', content: 'java course, learn java, java programming, java tutorial, spring boot, coding life'},
+        {name: 'keywords', content: 'java course, learn java, java programming, java tutorial, spring boot, coding life, java online compiler, free java course'},
         {name: 'twitter:card', content: 'summary_large_image'},
+        {name: 'twitter:site', content: '@codinglife'},
+        {name: 'twitter:creator', content: '@codinglife'},
+        {name: 'twitter:title', content: 'Coding Life - Premium Free Java Course'},
+        {name: 'twitter:description', content: 'Master Java from zero to professional developer. Free course with interactive playground.'},
+        {property: 'og:type', content: 'website'},
+        {property: 'og:site_name', content: 'Coding Life'},
+        {property: 'og:title', content: 'Coding Life - Complete Java Masterclass'},
+        {property: 'og:description', content: 'Join the ultimate free Java course for beginners and advanced developers.'}
       ],
       colorMode: {
         defaultMode: 'dark',

@@ -11,8 +11,29 @@ keywords:
   - JWT
   - Basic Auth
   - CORS
+slug: /java/modern-java-and-enterprise/springboot/spring-security-basics
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Spring Security Basics",
+  "description": "Learn authentication vs authorization, Spring Security auto-configuration, SecurityFilterChain, Basic Auth, @PreAuthorize, CORS, and JWT concepts.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/springboot/spring-security-basics",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Spring Security Basics
 
 > **Reading Time:** 18 Minutes

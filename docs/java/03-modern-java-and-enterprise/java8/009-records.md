@@ -10,8 +10,29 @@ keywords:
   - Immutable
   - Data Class
   - Compact Constructor
+slug: /java/modern-java-and-enterprise/java8/records
 ---
 
+<head>
+  <script type="application/ld+json">
+    {`{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Records",
+  "description": "Learn Java 16 Records - immutable data classes that auto-generate constructors, getters, equals, hashCode, and toString with minimal code.",
+  "url": "https://codinglife.in/java/modern-java-and-enterprise/java8/records",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Coding Life",
+    "logo": "https://codinglife.in/img/logo.jpg",
+    "sameAs": [
+      "https://www.instagram.com/codinglife.1",
+      "https://www.youtube.com/@codinglife-one"
+    ]
+  }
+}`}
+  </script>
+</head>
 # Records
 
 > **Reading Time:** 8 Minutes
